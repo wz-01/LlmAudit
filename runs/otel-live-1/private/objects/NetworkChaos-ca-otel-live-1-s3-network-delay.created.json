@@ -1,0 +1,49 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T04:19:01Z",
+  "generation": 1,
+  "labels": {
+   "chaosaudit.io/run": "otel-live-1",
+   "chaosaudit.io/scenario": "s3"
+  },
+  "name": "ca-otel-live-1-s3-network-delay",
+  "namespace": "otel-demo-full",
+  "resourceVersion": "41826509",
+  "uid": "d3ca7573-a64e-445f-b7ea-dda36e7b3bb1"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "90s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "opentelemetry.io/name": "recommendation"
+   },
+   "namespaces": [
+    "otel-demo-full"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "opentelemetry.io/name": "frontend"
+    },
+    "namespaces": [
+     "otel-demo-full"
+    ]
+   }
+  }
+ },
+ "status": {
+  "experiment": {}
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "PodChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T05:30:50Z",
+  "generation": 1,
+  "labels": {
+   "chaosaudit.io/run": "tt-live-2",
+   "chaosaudit.io/scenario": "s2"
+  },
+  "name": "ca-tt-live-2-s2-pod-termination",
+  "namespace": "train-ticket",
+  "resourceVersion": "41841960",
+  "uid": "988f1dfc-b365-4994-8ae4-81b0c3abacff"
+ },
+ "spec": {
+  "action": "pod-kill",
+  "gracePeriod": 0,
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "ts-auth-service"
+   },
+   "namespaces": [
+    "train-ticket"
+   ]
+  }
+ },
+ "status": {
+  "experiment": {}
+ }
+}

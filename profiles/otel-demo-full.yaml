@@ -1,0 +1,275 @@
+system_id: otel-demo-full
+namespace: otel-demo-full
+source_root: src
+critical_services:
+- frontend
+- checkout
+- cart
+- payment
+- product-catalog
+- currency
+- shipping
+stateful_services:
+- astronomy-db
+- valkey-cart
+- kafka
+- opensearch
+infra_services:
+- flagd
+- image-provider
+- load-generator
+- jaeger
+- otel-collector
+- grafana
+- prometheus
+- agent
+- mcp
+- opamp-server
+- telemetry-docs
+write_operations:
+  cart:
+  - op: add_item
+    store: valkey-cart
+    idempotent: unknown
+  checkout:
+  - op: place_order
+    store: kafka+payment+cart-clear
+    idempotent: unknown
+  payment:
+  - op: charge
+    store: external-payment
+    idempotent: false
+  accounting:
+  - op: process_order
+    store: kafka-consume+astronomy-db
+    idempotent: unknown
+  fraud-detection:
+  - op: detect_fraud
+    store: kafka-consume
+    idempotent: unknown
+service_mapping:
+  accounting:
+    deployment: accounting
+    otel_name: accounting
+    source_dir: src/accounting
+  ad:
+    deployment: ad
+    otel_name: ad
+    source_dir: src/ad
+  agent:
+    deployment: agent
+    otel_name: agent
+    source_dir: src/agent
+  astronomy-db:
+    deployment: astronomy-db
+    otel_name: astronomy-db
+    source_dir: null
+  cart:
+    deployment: cart
+    otel_name: cart
+    source_dir: src/cart
+  chatbot:
+    deployment: chatbot
+    otel_name: chatbot
+    source_dir: src/chatbot
+  checkout:
+    deployment: checkout
+    otel_name: checkout
+    source_dir: src/checkout
+  currency:
+    deployment: currency
+    otel_name: currency
+    source_dir: src/currency
+  email:
+    deployment: email
+    otel_name: email
+    source_dir: src/email
+  flagd:
+    deployment: flagd
+    otel_name: flagd
+    source_dir: null
+  fraud-detection:
+    deployment: fraud-detection
+    otel_name: fraud-detection
+    source_dir: src/fraud-detection
+  frontend:
+    deployment: frontend
+    otel_name: frontend
+    source_dir: src/frontend
+  frontend-proxy:
+    deployment: frontend-proxy
+    otel_name: frontend-proxy
+    source_dir: src/frontend-proxy
+  grafana:
+    deployment: grafana
+    otel_name: grafana
+    source_dir: null
+  image-provider:
+    deployment: image-provider
+    otel_name: image-provider
+    source_dir: src/image-provider
+  jaeger:
+    deployment: jaeger
+    otel_name: jaeger
+    source_dir: null
+  kafka:
+    deployment: kafka
+    otel_name: kafka
+    source_dir: null
+  load-generator:
+    deployment: load-generator
+    otel_name: load-generator
+    source_dir: src/load-generator
+  mcp:
+    deployment: mcp
+    otel_name: mcp
+    source_dir: src/mcp
+  opamp-server:
+    deployment: opamp-server
+    otel_name: opamp-server
+    source_dir: src/opamp-server
+  payment:
+    deployment: payment
+    otel_name: payment
+    source_dir: src/payment
+  product-catalog:
+    deployment: product-catalog
+    otel_name: product-catalog
+    source_dir: src/product-catalog
+  prometheus:
+    deployment: prometheus
+    otel_name: prometheus
+    source_dir: null
+  quote:
+    deployment: quote
+    otel_name: quote
+    source_dir: src/quote
+  recommendation:
+    deployment: recommendation
+    otel_name: recommendation
+    source_dir: src/recommendation
+  shipping:
+    deployment: shipping
+    otel_name: shipping
+    source_dir: src/shipping
+  telemetry-docs:
+    deployment: telemetry-docs
+    otel_name: telemetry-docs
+    source_dir: src/telemetry-docs
+  valkey-cart:
+    deployment: valkey-cart
+    otel_name: valkey-cart
+    source_dir: null
+budget:
+  max_experiments: 16
+  max_wall_time_s: 28800
+  max_tokens: 2000000
+  lambda_cost: 0.15
+  mu_risk: 0.3
+safety:
+  allowed_namespaces:
+  - otel-demo-full
+  allowed_actions:
+  - POD_TERMINATION
+  - NETWORK_DELAY
+  - NETWORK_LOSS
+  - CPU_PRESSURE
+  - MEMORY_PRESSURE
+  - DEPENDENCY_UNAVAILABLE
+  - LOAD_VARIATION
+  - OBSERVATION_ONLY
+  - LOG_DEEP_DIVE
+  - TRACE_DRILLDOWN
+  - METRIC_DRILLDOWN
+  - CONFIG_AUDIT
+  - SOURCE_INSPECTION
+  max_fault_duration_s: 180
+  max_affected_pods: 1
+  protected_services:
+  - astronomy-db
+  - valkey-cart
+  - kafka
+  - opensearch
+  - flagd
+  - load-generator
+  - jaeger
+  - otel-collector
+  - grafana
+  - prometheus
+  - agent
+  - mcp
+  - opamp-server
+  - telemetry-docs
+  require_baseline: true
+  require_recovery_check: true
+workload:
+  users: 20
+  spawn_rate: 5
+  duration_s: 120
+system_version: simulation-5fe666d
+slo:
+  global:
+    restart_max: 0
+    recovery_time_s_max: 60
+    amplification_max: 3.0
+    invariant_violations_max: 0
+    broken_trace_ratio_max: 0.05
+    error_signal_required: true
+    metric_series_required: true
+    localization_accuracy_min: 0.8
+    scaling_gain_min: 1.5
+  services:
+    frontend:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 2000
+    checkout:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 3000
+    cart:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 1000
+    currency:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 1000
+    payment:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 2000
+    product-catalog:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 1000
+    shipping:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 2000
+    email:
+      error_rate_max: 0.02
+      p99_latency_ms_max: 3000
+    recommendation:
+      error_rate_max: 0.02
+      p99_latency_ms_max: 2000
+    ad:
+      error_rate_max: 0.02
+      p99_latency_ms_max: 2000
+    quote:
+      error_rate_max: 0.02
+      p99_latency_ms_max: 1000
+missing_slo:
+- accounting
+- agent
+- astronomy-db
+- chatbot
+- flagd
+- fraud-detection
+- frontend-proxy
+- grafana
+- image-provider
+- jaeger
+- kafka
+- load-generator
+- mcp
+- opamp-server
+- prometheus
+- telemetry-docs
+- valkey-cart
+image_digest: null
+manifest_revision: null
+rule_version: 5fe666d9a2be09f0c2754f353db18b0971e2f18a

@@ -1,0 +1,106 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T04:21:39Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 8,
+  "labels": {
+   "chaosaudit.io/run": "otel-live-1",
+   "chaosaudit.io/scenario": "s4"
+  },
+  "name": "ca-otel-live-1-s4-network-delay",
+  "namespace": "otel-demo-full",
+  "resourceVersion": "41827114",
+  "uid": "2aacb83a-b45c-4809-8d67-52b37fb3f8ab"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "180s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "opentelemetry.io/name": "cart"
+   },
+   "namespaces": [
+    "otel-demo-full"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "opentelemetry.io/name": "checkout"
+    },
+    "namespaces": [
+     "otel-demo-full"
+    ]
+   }
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "False",
+    "type": "Paused"
+   },
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:21:40Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "otel-demo-full/cart-59d657d5f9-5287l",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    },
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:21:40Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "otel-demo-full/checkout-59c58d898d-tv4xm",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": ".Target"
+    }
+   ],
+   "desiredPhase": "Run"
+  },
+  "instances": {
+   "otel-demo-full/cart-59d657d5f9-5287l": 5,
+   "otel-demo-full/checkout-59c58d898d-tv4xm": 7
+  }
+ }
+}

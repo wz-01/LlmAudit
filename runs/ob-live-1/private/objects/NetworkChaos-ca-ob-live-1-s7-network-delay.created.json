@@ -1,0 +1,49 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T04:05:35Z",
+  "generation": 1,
+  "labels": {
+   "chaosaudit.io/run": "ob-live-1",
+   "chaosaudit.io/scenario": "s7"
+  },
+  "name": "ca-ob-live-1-s7-network-delay",
+  "namespace": "online-boutique",
+  "resourceVersion": "41823621",
+  "uid": "08289468-fd2c-4de8-92b4-fa71df3e0740"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "90s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "currencyservice"
+   },
+   "namespaces": [
+    "online-boutique"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "app": "frontend"
+    },
+    "namespaces": [
+     "online-boutique"
+    ]
+   }
+  }
+ },
+ "status": {
+  "experiment": {}
+ }
+}

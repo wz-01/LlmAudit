@@ -1,0 +1,106 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T04:05:35Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 8,
+  "labels": {
+   "chaosaudit.io/run": "ob-live-1",
+   "chaosaudit.io/scenario": "s7"
+  },
+  "name": "ca-ob-live-1-s7-network-delay",
+  "namespace": "online-boutique",
+  "resourceVersion": "41823650",
+  "uid": "08289468-fd2c-4de8-92b4-fa71df3e0740"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "90s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "currencyservice"
+   },
+   "namespaces": [
+    "online-boutique"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "app": "frontend"
+    },
+    "namespaces": [
+     "online-boutique"
+    ]
+   }
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   },
+   {
+    "status": "True",
+    "type": "Selected"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:05:36Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "online-boutique/currencyservice-694d547548-sv6m4",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    },
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:05:36Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "online-boutique/frontend-646795c8f4-7jgwm",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": ".Target"
+    }
+   ],
+   "desiredPhase": "Run"
+  },
+  "instances": {
+   "online-boutique/currencyservice-694d547548-sv6m4": 9,
+   "online-boutique/frontend-646795c8f4-7jgwm": 9
+  }
+ }
+}

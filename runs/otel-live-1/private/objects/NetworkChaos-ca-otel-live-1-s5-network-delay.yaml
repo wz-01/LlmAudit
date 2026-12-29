@@ -1,0 +1,29 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: ca-otel-live-1-s5-network-delay
+  namespace: otel-demo-full
+  labels:
+    chaosaudit.io/run: otel-live-1
+    chaosaudit.io/scenario: s5
+spec:
+  selector:
+    namespaces:
+    - otel-demo-full
+    labelSelectors:
+      opentelemetry.io/name: currency
+  mode: one
+  duration: 180s
+  action: delay
+  delay:
+    latency: 3000ms
+    correlation: '100'
+    jitter: 0ms
+  direction: both
+  target:
+    selector:
+      namespaces:
+      - otel-demo-full
+      labelSelectors:
+        opentelemetry.io/name: checkout
+    mode: all

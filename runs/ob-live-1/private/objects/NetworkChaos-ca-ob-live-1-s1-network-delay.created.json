@@ -1,0 +1,49 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T03:49:31Z",
+  "generation": 1,
+  "labels": {
+   "chaosaudit.io/run": "ob-live-1",
+   "chaosaudit.io/scenario": "s1"
+  },
+  "name": "ca-ob-live-1-s1-network-delay",
+  "namespace": "online-boutique",
+  "resourceVersion": "41820087",
+  "uid": "fff25182-29a5-4d8c-9fba-3750166710fe"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "90s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "emailservice"
+   },
+   "namespaces": [
+    "online-boutique"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "app": "checkoutservice"
+    },
+    "namespaces": [
+     "online-boutique"
+    ]
+   }
+  }
+ },
+ "status": {
+  "experiment": {}
+ }
+}

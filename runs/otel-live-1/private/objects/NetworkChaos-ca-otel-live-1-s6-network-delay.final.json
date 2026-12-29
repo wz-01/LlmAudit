@@ -1,0 +1,106 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T04:29:40Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 8,
+  "labels": {
+   "chaosaudit.io/run": "otel-live-1",
+   "chaosaudit.io/scenario": "s6"
+  },
+  "name": "ca-otel-live-1-s6-network-delay",
+  "namespace": "otel-demo-full",
+  "resourceVersion": "41828818",
+  "uid": "e523ccf5-cab2-4c90-98e0-b8168cf433a6"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "180s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "opentelemetry.io/name": "payment"
+   },
+   "namespaces": [
+    "otel-demo-full"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "opentelemetry.io/name": "checkout"
+    },
+    "namespaces": [
+     "otel-demo-full"
+    ]
+   }
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   },
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:29:40Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "otel-demo-full/payment-86b45f647d-jcqdt",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    },
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:29:40Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "otel-demo-full/checkout-59c58d898d-tv4xm",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": ".Target"
+    }
+   ],
+   "desiredPhase": "Run"
+  },
+  "instances": {
+   "otel-demo-full/checkout-59c58d898d-tv4xm": 11,
+   "otel-demo-full/payment-86b45f647d-jcqdt": 5
+  }
+ }
+}

@@ -1,0 +1,162 @@
+system_id: online-boutique
+namespace: online-boutique
+source_root: src
+critical_services:
+- frontend
+- checkoutservice
+- cartservice
+- paymentservice
+- productcatalogservice
+- currencyservice
+- shippingservice
+stateful_services:
+- redis-cart
+infra_services:
+- loadgenerator
+write_operations:
+  cartservice:
+  - op: cart_add
+    store: redis-cart
+    idempotent: unknown
+  checkoutservice:
+  - op: place_order
+    store: email+payment+cart-clear
+    idempotent: unknown
+  paymentservice:
+  - op: charge_card
+    store: external-payment
+    idempotent: false
+service_mapping:
+  adservice:
+    deployment: adservice
+    otel_name: adservice
+    source_dir: src/adservice
+  cartservice:
+    deployment: cartservice
+    otel_name: cartservice
+    source_dir: src/cartservice
+  checkoutservice:
+    deployment: checkoutservice
+    otel_name: checkoutservice
+    source_dir: src/checkoutservice
+  currencyservice:
+    deployment: currencyservice
+    otel_name: currencyservice
+    source_dir: src/currencyservice
+  emailservice:
+    deployment: emailservice
+    otel_name: emailservice
+    source_dir: src/emailservice
+  frontend:
+    deployment: frontend
+    otel_name: frontend
+    source_dir: src/frontend
+  loadgenerator:
+    deployment: loadgenerator
+    otel_name: loadgenerator
+    source_dir: src/loadgenerator
+  paymentservice:
+    deployment: paymentservice
+    otel_name: paymentservice
+    source_dir: src/paymentservice
+  productcatalogservice:
+    deployment: productcatalogservice
+    otel_name: productcatalogservice
+    source_dir: src/productcatalogservice
+  recommendationservice:
+    deployment: recommendationservice
+    otel_name: recommendationservice
+    source_dir: src/recommendationservice
+  shippingservice:
+    deployment: shippingservice
+    otel_name: shippingservice
+    source_dir: src/shippingservice
+  redis-cart:
+    deployment: redis-cart
+    otel_name: redis-cart
+    source_dir: null
+budget:
+  max_experiments: 8
+  max_wall_time_s: 3600
+  max_tokens: 200000
+  lambda_cost: 0.15
+  mu_risk: 0.3
+safety:
+  allowed_namespaces:
+  - online-boutique
+  allowed_actions:
+  - POD_TERMINATION
+  - NETWORK_DELAY
+  - NETWORK_LOSS
+  - CPU_PRESSURE
+  - MEMORY_PRESSURE
+  - DEPENDENCY_UNAVAILABLE
+  - LOAD_VARIATION
+  - OBSERVATION_ONLY
+  - LOG_DEEP_DIVE
+  - TRACE_DRILLDOWN
+  - METRIC_DRILLDOWN
+  - CONFIG_AUDIT
+  - SOURCE_INSPECTION
+  max_fault_duration_s: 180
+  max_affected_pods: 1
+  protected_services:
+  - redis-cart
+  - loadgenerator
+  require_baseline: true
+  require_recovery_check: true
+workload:
+  users: 20
+  spawn_rate: 5
+  duration_s: 120
+system_version: simulation-5fe666d
+slo:
+  global:
+    restart_max: 0
+    recovery_time_s_max: 60
+    amplification_max: 3.0
+    invariant_violations_max: 0
+    broken_trace_ratio_max: 0.05
+    error_signal_required: true
+    metric_series_required: true
+    localization_accuracy_min: 0.8
+    scaling_gain_min: 1.5
+  services:
+    frontend:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 2000
+    checkoutservice:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 3000
+    cartservice:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 1000
+    currencyservice:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 1000
+    paymentservice:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 2000
+    productcatalogservice:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 1000
+    recommendationservice:
+      error_rate_max: 0.05
+      p99_latency_ms_max: 2000
+    shippingservice:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 1500
+    adservice:
+      error_rate_max: 0.05
+      p99_latency_ms_max: 2000
+    emailservice:
+      error_rate_max: 0.05
+      p99_latency_ms_max: 3000
+    redis-cart:
+      error_rate_max: 0.01
+      p99_latency_ms_max: 500
+missing_slo:
+- loadgenerator
+image_digest: null
+manifest_revision: null
+rule_version: 5fe666d9a2be09f0c2754f353db18b0971e2f18a

@@ -1,0 +1,38 @@
+# 只读集群连接与遥测定位。不进入系统画像摘要，摘要单独写入 manifest.live_hash。
+cluster:
+  # kube-system 命名空间 UID，用于防止连错集群。
+  uid: 2439d129-9e68-4fca-a9aa-613256686a6f
+  server: https://192.168.5.51:6443
+chaos_mesh:
+  namespace: chaos-mesh
+  controller: chaos-controller-manager
+  daemon: chaos-daemon
+  required_crds: [networkchaos.chaos-mesh.org, podchaos.chaos-mesh.org]
+  # 控制器按 Pod 维护的内部对象。spec 为空表示无生效规则，非空表示残留 tc/ipset/iptables。
+  internal_kinds: [podnetworkchaos, podhttpchaos, podiochaos]
+telemetry:
+  # 经 API Server 服务代理访问，只发 GET，不依赖 NodePort。
+  prometheus: /api/v1/namespaces/otel-demo-full/services/prometheus:9090/proxy
+  jaeger: /api/v1/namespaces/otel-demo-full/services/jaeger:16686/proxy/jaeger/ui
+  calls_metric: traces_span_metrics_calls_total
+  duration_metric: traces_span_metrics_duration_milliseconds_bucket
+collection:
+  window_s: 600
+  trace_limit: 50
+  usage_rounds: 4
+  usage_interval_s: 15
+  node_memory_warn: 0.85
+# 三个系统共用一套 Prometheus 与 Jaeger。按 k8s 命名空间标签区分来源，缺标签记为空串。
+# strict 中的服务名在多个系统重名，只接受带非空命名空间标签的数据。
+systems:
+  online-boutique:
+    namespace_values: [""]
+    strict: []
+  otel-demo-full:
+    namespace_values: [otel-demo-full, ""]
+    strict: [frontend]
+  train-ticket:
+    namespace_values: [train-ticket]
+    strict: []
+# 唯一允许写入的命名空间。Chaos Mesh 对象只在这里创建，选择器也只能指向本命名空间。
+write_namespaces: [online-boutique, otel-demo-full, train-ticket]

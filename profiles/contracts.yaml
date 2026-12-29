@@ -1,0 +1,1356 @@
+ARCH-002:
+  id: ARCH-002
+  name: Workload Configuration Standards
+  dimension: deployability
+  severity: high
+  applicability:
+    requires: []
+  static_check: workload_standards
+  static_evidence:
+  - probe_configuration
+  - resource_configuration
+  - security_context
+  - volume_configuration
+  - namespace_quotas
+  hypothesis:
+    statement: Check probes, requests, limits, security context, hostPath volumes
+      and namespace quotas.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-003:
+  id: ARCH-003
+  name: Dependency Priority and Correlation
+  dimension: resilience
+  severity: high
+  applicability:
+    requires: []
+  static_check: dependency_priority
+  static_evidence:
+  - service_dependency
+  - service_priority
+  - red_timeseries
+  check_params:
+    strong_calls: 100
+    correlation: 0.7
+    min_points: 3
+  hypothesis:
+    statement: Check availability priority against strong and weak dependencies and
+      examine aggregated metric correlation.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-004:
+  id: ARCH-004
+  name: Runtime Dependency Cycles
+  dimension: resilience
+  severity: high
+  applicability:
+    requires: []
+  static_check: runtime_dependency_cycles
+  static_evidence:
+  - service_dependency
+  hypothesis:
+    statement: Find cycles in observed inter-service calls.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-005:
+  id: ARCH-005
+  name: Monolithic Service Signals
+  dimension: architecture
+  severity: medium
+  applicability:
+    requires: []
+  static_check: monolithic_signals
+  static_evidence:
+  - service_dependency
+  - container_usage
+  check_params:
+    degree: 6
+    resource_multiplier: 3
+  hypothesis:
+    statement: Find excessive dependency degree and CPU or memory outliers.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-006:
+  id: ARCH-006
+  name: Single Points of Failure
+  dimension: resilience
+  severity: high
+  applicability:
+    requires:
+    - deployed_service
+  static_check: single_point
+  static_evidence:
+  - service_dependency
+  - replica_count
+  - resource_configuration
+  - service_priority
+  check_params:
+    criticality_share: 0.1
+    min_replicas: 2
+  hypothesis:
+    statement: Check availability guarantees of critical or dominating dependencies.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-007:
+  id: ARCH-007
+  name: Service Over-Decomposition
+  dimension: architecture
+  severity: medium
+  applicability:
+    requires: []
+  static_check: over_decomposition
+  static_evidence:
+  - service_dependency
+  - deployment_history
+  check_params:
+    path_services: 5
+    pipe_ratio: 0.3
+    amplification: 2
+    min_inbound_calls: 5
+    overlap: 0.8
+    window_s: 300
+    min_deploys: 3
+  hypothesis:
+    statement: Find long chains, pass-through services, co-deployment and call amplification.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-008:
+  id: ARCH-008
+  name: Inefficient Resource Utilization
+  dimension: scalability
+  severity: medium
+  applicability:
+    requires: []
+  static_check: resource_utilization
+  static_evidence:
+  - resource_configuration
+  - container_usage
+  - service_dependency
+  check_params:
+    waste_ratio: 0.3
+    limit_ratio: 0.7
+  hypothesis:
+    statement: Find missing resource requests, unused allocations and usage close
+      to limits.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-009:
+  id: ARCH-009
+  name: Persistent Manual Configuration Drift
+  dimension: deployability
+  severity: medium
+  applicability:
+    requires: []
+  static_check: persistent_config_drift
+  static_evidence:
+  - config_change
+  check_params:
+    age_hours: 24
+  hypothesis:
+    statement: Find manual changes to workload configuration that persist beyond the
+      intended correction window.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-010:
+  id: ARCH-010
+  name: Service Maintainability
+  dimension: deployability
+  severity: medium
+  applicability:
+    requires: []
+  static_check: service_maintainability
+  static_evidence:
+  - pod_status
+  - deployment_history
+  check_params:
+    startup_s: 30
+    rollback_ratio: 0.25
+    frequency_ratio: 0.5
+    overlap: 0.8
+    window_s: 300
+    min_deploys: 3
+  hypothesis:
+    statement: Check slow startup, low deployment frequency, rollback rate and co-deployment.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-011:
+  id: ARCH-011
+  name: Physical Failure Domain Isolation
+  dimension: resilience
+  severity: high
+  applicability:
+    requires: []
+  static_check: physical_isolation
+  static_evidence:
+  - pod_status
+  - service_priority
+  check_params:
+    min_replicas: 2
+  hypothesis:
+    statement: Check replica concentration by node or zone and colocation of P0 services.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-012:
+  id: ARCH-012
+  name: Docker Container Configuration Standards
+  dimension: deployability
+  severity: high
+  applicability:
+    requires: []
+  static_check: docker_standards
+  static_evidence:
+  - docker_configuration
+  hypothesis:
+    statement: Check Docker user, privilege, root filesystem and capability settings.
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+ARCH-001:
+  id: ARCH-001
+  name: No Dependency Cycles
+  dimension: resilience
+  severity: high
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - service_dependency
+  static_check: no_dependency_cycles
+  hypothesis:
+    statement: 'Cyclic service dependencies violate the predefined layered architecture
+      and create deadlock / cascading-failure paths.
+
+      '
+    missing_evidence: []
+  verification:
+    actions:
+    - OBSERVATION_ONLY
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+CONS-001:
+  id: CONS-001
+  name: Write Idempotency
+  dimension: consistency
+  severity: high
+  applicability:
+    requires:
+    - write_operations
+  static_evidence:
+  - business_write
+  - idempotency_evidence
+  static_check: idempotency_evidence_present
+  hypothesis:
+    statement: 'Write operations without idempotency keys or deduplication may duplicate
+      business records on replay.
+
+      '
+    missing_evidence:
+    - duplicate_write_under_replay
+    - business_invariant_result
+  verification:
+    actions:
+    - NETWORK_DELAY
+    - NETWORK_LOSS
+    - OBSERVATION_ONLY
+    workload: predefined_business_scenario
+  oracle:
+    type: business_invariant
+    metrics:
+      invariant_violations:
+        slo_key: global.invariant_violations_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+CONS-002:
+  id: CONS-002
+  name: Retry Consistency
+  dimension: consistency
+  severity: critical
+  applicability:
+    requires:
+    - write_operations
+    - retry_policy_present
+  static_evidence:
+  - retry_policy
+  - business_write
+  - idempotency_evidence
+  hypothesis:
+    statement: 'Retrying non-idempotent writes after timeout may create duplicate
+      charges/orders (retry-induced inconsistency).
+
+      '
+    missing_evidence:
+    - runtime_retry_behavior
+    - business_invariant_result
+  verification:
+    actions:
+    - NETWORK_DELAY
+    - NETWORK_LOSS
+    workload: predefined_business_scenario
+  oracle:
+    type: business_invariant
+    metrics:
+      invariant_violations:
+        slo_key: global.invariant_violations_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+CONS-003:
+  id: CONS-003
+  name: Partial Failure Data Constraints
+  dimension: consistency
+  severity: high
+  dynamic_only: true
+  applicability:
+    requires:
+    - critical_service
+    - write_operations
+  static_evidence:
+  - business_write
+  - transaction_evidence
+  - service_dependency
+  hypothesis:
+    statement: 'A multi-step business flow interrupted mid-way may leave data violating
+      cross-service invariants (e.g. order without payment).
+
+      '
+    missing_evidence:
+    - invariant_state_after_partial_failure
+  verification:
+    actions:
+    - DEPENDENCY_UNAVAILABLE
+    - POD_TERMINATION
+    - NETWORK_LOSS
+    workload: predefined_business_scenario
+  oracle:
+    type: business_invariant
+    metrics:
+      invariant_violations:
+        slo_key: global.invariant_violations_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+DEP-001:
+  id: DEP-001
+  name: Rolling Update Safety
+  dimension: deployability
+  severity: high
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - probe_configuration
+  - update_strategy
+  - replica_count
+  static_check: rolling_update_safe
+  hypothesis:
+    statement: 'Rolling updates without readiness gates may route traffic to not-ready
+      pods and violate availability.
+
+      '
+    missing_evidence:
+    - availability_during_rollout
+  verification:
+    actions:
+    - CONTROLLED_REDEPLOYMENT
+    - OBSERVATION_ONLY
+    workload: predefined_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      error_rate:
+        slo_key: services.{target}.error_rate_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+DEP-002:
+  id: DEP-002
+  name: Graceful Termination
+  dimension: deployability
+  severity: medium
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - termination_configuration
+  - signal_handling
+  static_check: graceful_termination
+  hypothesis:
+    statement: 'Without SIGTERM handling / preStop drain, in-flight requests are dropped
+      during pod termination.
+
+      '
+    missing_evidence:
+    - request_loss_during_termination
+  verification:
+    actions:
+    - POD_TERMINATION
+    workload: predefined_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      error_rate:
+        slo_key: services.{target}.error_rate_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+DEP-003:
+  id: DEP-003
+  name: Configuration Decoupling
+  dimension: deployability
+  severity: low
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - config_source
+  - hardcoded_config_evidence
+  static_check: config_externalized
+  hypothesis:
+    statement: 'Hardcoded endpoints/configuration require rebuilds for environment
+      changes and cause deployment drift.
+
+      '
+    missing_evidence: []
+  verification:
+    actions:
+    - OBSERVATION_ONLY
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+DEP-004:
+  id: DEP-004
+  name: Desired Observed Consistency
+  dimension: deployability
+  severity: medium
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - desired_config
+  - observed_config
+  static_check: desired_observed_consistency
+  hypothesis:
+    statement: 'Drift between Git manifests and live cluster state means the assessed
+      configuration is not the deployed one.
+
+      '
+    missing_evidence: []
+  verification:
+    actions:
+    - OBSERVATION_ONLY
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+OBS-001:
+  id: OBS-001
+  name: Trace Instrumentation And Propagation
+  dimension: observability
+  severity: high
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - trace_instrumentation
+  - trace_context_propagation
+  static_check: trace_instrumentation_present
+  hypothesis:
+    statement: 'Missing instrumentation or broken context propagation makes cross-service
+      failures untraceable.
+
+      '
+    missing_evidence:
+    - end_to_end_trace_continuity
+  verification:
+    actions:
+    - OBSERVATION_ONLY
+    - NETWORK_DELAY
+    - TRACE_DRILLDOWN
+    workload: predefined_business_scenario
+  oracle:
+    type: trace_continuity
+    metrics:
+      broken_trace_ratio:
+        slo_key: global.broken_trace_ratio_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+OBS-002:
+  id: OBS-002
+  name: Error Observability
+  dimension: observability
+  severity: medium
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - error_logging
+  - exception_handling
+  static_check: error_logging_present
+  hypothesis:
+    statement: 'Swallowed exceptions without logging/metrics make failures invisible
+      to operators.
+
+      '
+    missing_evidence:
+    - error_signal_during_fault
+  verification:
+    actions:
+    - DEPENDENCY_UNAVAILABLE
+    - NETWORK_DELAY
+    - NETWORK_LOSS
+    - OBSERVATION_ONLY
+    - LOG_DEEP_DIVE
+    workload: predefined_business_scenario
+  oracle:
+    type: error_signal_presence
+    metrics:
+      error_signal_detected:
+        slo_key: global.error_signal_required
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+OBS-003:
+  id: OBS-003
+  name: Metrics Coverage
+  dimension: observability
+  severity: medium
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - metrics_endpoint
+  - scrape_configuration
+  static_check: metrics_coverage
+  hypothesis:
+    statement: 'Services without RED metrics prevent SLO-based assessment and alerting.
+
+      '
+    missing_evidence:
+    - runtime_metric_availability
+  verification:
+    actions:
+    - OBSERVATION_ONLY
+    - METRIC_DRILLDOWN
+    workload: none
+  oracle:
+    type: metric_presence
+    metrics:
+      metric_series_present:
+        slo_key: global.metric_series_required
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+OBS-004:
+  id: OBS-004
+  name: Failure Localization
+  dimension: observability
+  severity: high
+  dynamic_only: true
+  applicability:
+    requires:
+    - critical_service
+    - downstream_dependency
+  static_evidence:
+  - trace_instrumentation
+  - service_dependency
+  hypothesis:
+    statement: 'During a dependency failure, traces may not localize the failing hop,
+      blocking diagnosis.
+
+      '
+    missing_evidence:
+    - error_span_attribution_during_fault
+  verification:
+    actions:
+    - NETWORK_DELAY
+    - NETWORK_LOSS
+    - DEPENDENCY_UNAVAILABLE
+    workload: predefined_business_scenario
+  oracle:
+    type: fault_localization
+    metrics:
+      localization_accuracy:
+        slo_key: global.localization_accuracy_min
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+RES-001:
+  id: RES-001
+  name: Inter-Service Call Timeout
+  dimension: resilience
+  severity: high
+  applicability:
+    requires:
+    - downstream_dependency
+  static_evidence:
+  - service_dependency
+  - timeout_configuration
+  static_check: timeout_on_client_calls
+  hypothesis:
+    statement: 'Calls to downstream dependencies without bounded timeouts may hang
+      and exhaust upstream resources when the dependency degrades.
+
+      '
+    missing_evidence:
+    - runtime_timeout_behavior
+    - upstream_slo_under_delay
+  verification:
+    actions:
+    - NETWORK_DELAY
+    - NETWORK_LOSS
+    - DEPENDENCY_UNAVAILABLE
+    - OBSERVATION_ONLY
+    workload: predefined_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      error_rate:
+        slo_key: services.{target}.error_rate_max
+      p99_latency:
+        slo_key: services.{target}.p99_latency_ms_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+RES-002:
+  id: RES-002
+  name: Dependency Exception Recovery
+  dimension: resilience
+  severity: high
+  applicability:
+    requires:
+    - downstream_dependency
+  static_evidence:
+  - exception_handling
+  - service_dependency
+  static_check: exception_handling_on_calls
+  hypothesis:
+    statement: 'Unhandled dependency exceptions may crash request handling or the
+      process instead of degrading gracefully.
+
+      '
+    missing_evidence:
+    - runtime_error_propagation
+    - pod_restart_under_fault
+  verification:
+    actions:
+    - DEPENDENCY_UNAVAILABLE
+    - NETWORK_LOSS
+    - NETWORK_DELAY
+    - POD_TERMINATION
+    workload: predefined_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      error_rate:
+        slo_key: services.{target}.error_rate_max
+      restart_count:
+        slo_key: global.restart_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+RES-003:
+  id: RES-003
+  name: Bounded Retry Policy
+  dimension: resilience
+  severity: medium
+  applicability:
+    requires:
+    - downstream_dependency
+  static_evidence:
+  - retry_policy
+  - timeout_configuration
+  static_check: retry_bounded
+  hypothesis:
+    statement: 'Unbounded or backoff-less retries may amplify load on a failing dependency
+      (retry storm) and worsen the outage.
+
+      '
+    missing_evidence:
+    - runtime_retry_behavior
+    - downstream_load_amplification
+  verification:
+    actions:
+    - NETWORK_DELAY
+    - NETWORK_LOSS
+    - OBSERVATION_ONLY
+    workload: predefined_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      request_amplification:
+        slo_key: global.amplification_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+RES-004:
+  id: RES-004
+  name: Pod Failure Recovery
+  dimension: resilience
+  severity: high
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - probe_configuration
+  - replica_count
+  static_check: probes_and_replicas
+  check_params:
+    min_replicas: 1
+  hypothesis:
+    statement: 'A service without proper health probes or redundancy may fail to recover
+      availability after pod loss.
+
+      '
+    missing_evidence:
+    - availability_during_pod_loss
+    - recovery_time
+  verification:
+    actions:
+    - POD_TERMINATION
+    workload: predefined_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      recovery_time_s:
+        slo_key: global.recovery_time_s_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+RES-005:
+  id: RES-005
+  name: Dependency Failure Isolation
+  dimension: resilience
+  severity: critical
+  applicability:
+    requires:
+    - critical_service
+    - downstream_dependency
+  static_evidence:
+  - service_dependency
+  - timeout_configuration
+  - retry_policy
+  - resource_isolation
+  hypothesis:
+    statement: 'Failure of a downstream dependency may violate the upstream critical
+      service SLO (no bulkhead / fallback isolation).
+
+      '
+    missing_evidence:
+    - upstream_slo_under_dependency_fault
+    - fallback_behavior
+  verification:
+    actions:
+    - NETWORK_DELAY
+    - NETWORK_LOSS
+    - DEPENDENCY_UNAVAILABLE
+    workload: predefined_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      error_rate:
+        slo_key: services.{target}.error_rate_max
+      p99_latency:
+        slo_key: services.{target}.p99_latency_ms_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCA-001:
+  id: SCA-001
+  name: Horizontal Scaling Capability
+  dimension: scalability
+  severity: medium
+  applicability:
+    requires:
+    - deployed_service
+    - stateless_expected
+  static_evidence:
+  - replica_count
+  - hpa_configuration
+  static_check: scaling_config_present
+  hypothesis:
+    statement: 'A stateless service pinned to a single replica without autoscaling
+      cannot absorb load growth.
+
+      '
+    missing_evidence:
+    - throughput_under_load_increase
+  verification:
+    actions:
+    - LOAD_VARIATION
+    - OBSERVATION_ONLY
+    workload: ramp_up_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      error_rate:
+        slo_key: services.{target}.error_rate_max
+      p99_latency:
+        slo_key: services.{target}.p99_latency_ms_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCA-002:
+  id: SCA-002
+  name: Resource Requests And Limits
+  dimension: scalability
+  severity: medium
+  applicability:
+    requires:
+    - deployed_service
+  static_evidence:
+  - resource_configuration
+  static_check: resource_limits_required
+  hypothesis:
+    statement: 'Missing resource requests/limits breaks scheduler guarantees and may
+      cause noisy-neighbour degradation under load.
+
+      '
+    missing_evidence:
+    - resource_usage_under_load
+  verification:
+    actions:
+    - LOAD_VARIATION
+    - CPU_PRESSURE
+    - OBSERVATION_ONLY
+    workload: predefined_business_scenario
+  oracle:
+    type: slo_violation
+    metrics:
+      error_rate:
+        slo_key: services.{target}.error_rate_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCA-003:
+  id: SCA-003
+  name: State Isolation For Scaling
+  dimension: scalability
+  severity: high
+  applicability:
+    requires:
+    - deployed_service
+    - stateless_expected
+  static_evidence:
+  - volume_configuration
+  - session_state_evidence
+  static_check: no_local_state
+  hypothesis:
+    statement: 'Local/in-process state in a horizontally scaled service causes inconsistent
+      behaviour across replicas.
+
+      '
+    missing_evidence:
+    - cross_replica_consistency_under_load
+  verification:
+    actions:
+    - LOAD_VARIATION
+    - POD_TERMINATION
+    workload: predefined_business_scenario
+  oracle:
+    type: business_invariant
+    metrics:
+      invariant_violations:
+        slo_key: global.invariant_violations_max
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCA-004:
+  id: SCA-004
+  name: Scaling Effectiveness
+  dimension: scalability
+  severity: medium
+  dynamic_only: true
+  applicability:
+    requires:
+    - deployed_service
+    - stateless_expected
+  static_evidence:
+  - replica_count
+  - hpa_configuration
+  hypothesis:
+    statement: 'Adding replicas may fail to improve throughput due to a shared downstream
+      bottleneck.
+
+      '
+    missing_evidence:
+    - throughput_before_after_scale_out
+  verification:
+    actions:
+    - LOAD_VARIATION
+    - OBSERVATION_ONLY
+    workload: ramp_up_business_scenario
+  oracle:
+    type: scaling_target
+    metrics:
+      throughput_gain_ratio:
+        slo_key: global.scaling_gain_min
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-001:
+  id: SCM-001
+  name: Repository Version Control Baseline
+  dimension: traceability
+  severity: medium
+  applicability:
+    requires: []
+  static_check: repo_baseline
+  static_evidence:
+  - repo_metadata
+  hypothesis:
+    statement: 'Shallow history, missing remotes or a dirty working tree break change
+      traceability of the assessed source snapshot.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-002:
+  id: SCM-002
+  name: Commit Message Hygiene
+  dimension: traceability
+  severity: low
+  applicability:
+    requires: []
+  static_check: commit_message_hygiene
+  static_evidence:
+  - commit_history
+  check_params:
+    min_conventional_ratio: 0.5
+    max_short_message_ratio: 0.3
+  hypothesis:
+    statement: 'Unstructured or empty commit messages prevent reconstructing why a
+      change was made when diagnosing regressions.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-003:
+  id: SCM-003
+  name: Branch And Release Management
+  dimension: traceability
+  severity: medium
+  applicability:
+    requires: []
+  static_check: branch_release_management
+  static_evidence:
+  - repo_metadata
+  - release_management
+  check_params:
+    max_commits_since_tag: 100
+  hypothesis:
+    statement: 'Missing or stale release tags make it impossible to map a deployed
+      version back to a named repository release.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-004:
+  id: SCM-004
+  name: CI Pipeline Configuration
+  dimension: traceability
+  severity: high
+  applicability:
+    requires: []
+  static_check: ci_pipeline_present
+  static_evidence:
+  - ci_configuration
+  hypothesis:
+    statement: 'Without tracked CI pipelines, changes reach deployment without automated
+      build and test gates.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-005:
+  id: SCM-005
+  name: Repository Hygiene And Secret Exposure
+  dimension: traceability
+  severity: high
+  applicability:
+    requires: []
+  static_check: repo_hygiene
+  static_evidence:
+  - repo_hygiene
+  hypothesis:
+    statement: 'Tracked credentials, oversized binaries or a missing .gitignore leak
+      secrets and bloat repository history.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-006:
+  id: SCM-006
+  name: Deployed Image Commit Traceability
+  dimension: traceability
+  severity: high
+  applicability:
+    requires: []
+  static_check: image_commit_traceability
+  static_evidence:
+  - container_image
+  - repo_metadata
+  check_params:
+    sha_min_len: 7
+  hypothesis:
+    statement: 'Deployed image tags that resolve to no git tag or commit break the
+      chain from running workload back to source revision.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-007:
+  id: SCM-007
+  name: GitOps Single Source Of Truth
+  dimension: traceability
+  severity: high
+  applicability:
+    requires: []
+  static_check: gitops_single_source
+  static_evidence:
+  - gitops_manifest_source
+  - container_image
+  hypothesis:
+    statement: 'Deployment manifests outside git or cluster workloads absent from
+      git manifests mean the repository is not the single source of truth.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-008:
+  id: SCM-008
+  name: Change Hotspot Concentration
+  dimension: traceability
+  severity: medium
+  applicability:
+    requires: []
+  static_check: change_hotspot_concentration
+  static_evidence:
+  - change_hotspots
+  - commit_history
+  check_params:
+    top_file_share: 0.2
+    top_author_share: 0.8
+    min_commits: 20
+  hypothesis:
+    statement: 'Changes concentrated in a single hotspot file or author indicate fragile
+      modules and knowledge bus-factor risk.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE
+SCM-009:
+  id: SCM-009
+  name: Service Maintenance Activity
+  dimension: traceability
+  severity: medium
+  applicability:
+    requires: []
+  static_check: service_maintenance_activity
+  static_evidence:
+  - change_hotspots
+  check_params:
+    stale_days: 180
+    min_repo_commits: 10
+  hypothesis:
+    statement: 'Critical service source left untouched while the repository stays
+      active signals unmaintained modules in the delivery chain.
+
+      '
+    missing_evidence: []
+  verification:
+    actions: []
+    workload: none
+  oracle:
+    type: static_only
+    metrics: {}
+  states:
+  - COMPLIANT
+  - VIOLATED
+  - RISK_UNCONFIRMED
+  - INCONCLUSIVE
+  - NOT_APPLICABLE

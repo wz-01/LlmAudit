@@ -1,0 +1,70 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "PodChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T06:07:58Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 6,
+  "labels": {
+   "chaosaudit.io/run": "tt-live-2",
+   "chaosaudit.io/scenario": "s8"
+  },
+  "name": "ca-tt-live-2-s8-pod-termination",
+  "namespace": "train-ticket",
+  "resourceVersion": "41849984",
+  "uid": "c2949b26-6c1f-42ea-bf26-6b0119d344a6"
+ },
+ "spec": {
+  "action": "pod-kill",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "ts-payment-service"
+   },
+   "namespaces": [
+    "train-ticket"
+   ]
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T06:07:58Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "train-ticket/ts-payment-service-69764c56cd-2cwrm",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    }
+   ],
+   "desiredPhase": "Run"
+  }
+ }
+}

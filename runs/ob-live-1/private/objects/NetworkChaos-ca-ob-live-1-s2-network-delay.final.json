@@ -1,0 +1,106 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T03:52:12Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 7,
+  "labels": {
+   "chaosaudit.io/run": "ob-live-1",
+   "chaosaudit.io/scenario": "s2"
+  },
+  "name": "ca-ob-live-1-s2-network-delay",
+  "namespace": "online-boutique",
+  "resourceVersion": "41820697",
+  "uid": "b91536c5-566a-48bb-ab3d-0a62974e2768"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "90s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "recommendationservice"
+   },
+   "namespaces": [
+    "online-boutique"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "app": "frontend"
+    },
+    "namespaces": [
+     "online-boutique"
+    ]
+   }
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   },
+   {
+    "status": "True",
+    "type": "Selected"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T03:52:13Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "online-boutique/recommendationservice-679646d5-4ptbf",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    },
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T03:52:13Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "online-boutique/frontend-646795c8f4-7jgwm",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": ".Target"
+    }
+   ],
+   "desiredPhase": "Run"
+  },
+  "instances": {
+   "online-boutique/frontend-646795c8f4-7jgwm": 5,
+   "online-boutique/recommendationservice-679646d5-4ptbf": 7
+  }
+ }
+}

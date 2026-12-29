@@ -1,0 +1,105 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T04:58:58Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 8,
+  "labels": {
+   "chaosaudit.io/run": "otel-live-1",
+   "chaosaudit.io/scenario": "s15"
+  },
+  "name": "ca-otel-live-1-s15-network-loss",
+  "namespace": "otel-demo-full",
+  "resourceVersion": "41835182",
+  "uid": "49b4ccce-caa0-4972-8479-d892edca3ede"
+ },
+ "spec": {
+  "action": "loss",
+  "direction": "both",
+  "duration": "180s",
+  "loss": {
+   "correlation": "100",
+   "loss": "60"
+  },
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "opentelemetry.io/name": "email"
+   },
+   "namespaces": [
+    "otel-demo-full"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "opentelemetry.io/name": "checkout"
+    },
+    "namespaces": [
+     "otel-demo-full"
+    ]
+   }
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:58:58Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "otel-demo-full/email-867d944d8d-zwnsk",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    },
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:58:58Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "otel-demo-full/checkout-59c58d898d-tv4xm",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": ".Target"
+    }
+   ],
+   "desiredPhase": "Run"
+  },
+  "instances": {
+   "otel-demo-full/checkout-59c58d898d-tv4xm": 19,
+   "otel-demo-full/email-867d944d8d-zwnsk": 7
+  }
+ }
+}

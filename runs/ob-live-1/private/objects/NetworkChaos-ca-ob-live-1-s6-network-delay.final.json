@@ -1,0 +1,106 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T04:02:55Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 8,
+  "labels": {
+   "chaosaudit.io/run": "ob-live-1",
+   "chaosaudit.io/scenario": "s6"
+  },
+  "name": "ca-ob-live-1-s6-network-delay",
+  "namespace": "online-boutique",
+  "resourceVersion": "41823063",
+  "uid": "b57913f3-08c3-435c-94fa-7c5120ff83e2"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "90s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "checkoutservice"
+   },
+   "namespaces": [
+    "online-boutique"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "app": "frontend"
+    },
+    "namespaces": [
+     "online-boutique"
+    ]
+   }
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:02:55Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "online-boutique/checkoutservice-59bf6d6994-5kx95",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    },
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T04:02:56Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "online-boutique/frontend-646795c8f4-7jgwm",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": ".Target"
+    }
+   ],
+   "desiredPhase": "Run"
+  },
+  "instances": {
+   "online-boutique/checkoutservice-59bf6d6994-5kx95": 17,
+   "online-boutique/frontend-646795c8f4-7jgwm": 7
+  }
+ }
+}

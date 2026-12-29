@@ -1,0 +1,8 @@
+five-v1: [resilience, deployability, observability, scalability, consistency]
+all-v1: [resilience, deployability, observability, scalability, consistency, architecture, traceability]
+pilot-v1: [RES-001, OBS-002, RES-004]
+states: [VIOLATED, COMPLIANT, RISK_UNCONFIRMED, INCONCLUSIVE, NOT_APPLICABLE]
+min_samples: 20
+levels: {}
+scale-v1: [SCA-004]
+consistency-v1: [CONS-001]

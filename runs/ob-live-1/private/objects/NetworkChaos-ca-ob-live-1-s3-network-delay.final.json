@@ -1,0 +1,106 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T03:54:49Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 9,
+  "labels": {
+   "chaosaudit.io/run": "ob-live-1",
+   "chaosaudit.io/scenario": "s3"
+  },
+  "name": "ca-ob-live-1-s3-network-delay",
+  "namespace": "online-boutique",
+  "resourceVersion": "41821584",
+  "uid": "24779859-8747-4581-ae49-f9a67ddc1f8f"
+ },
+ "spec": {
+  "action": "delay",
+  "delay": {
+   "correlation": "100",
+   "jitter": "0ms",
+   "latency": "3000ms"
+  },
+  "direction": "both",
+  "duration": "90s",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "currencyservice"
+   },
+   "namespaces": [
+    "online-boutique"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "app": "checkoutservice"
+    },
+    "namespaces": [
+     "online-boutique"
+    ]
+   }
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T03:54:50Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "online-boutique/currencyservice-694d547548-sv6m4",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    },
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T03:54:50Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "online-boutique/checkoutservice-59bf6d6994-5kx95",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": ".Target"
+    }
+   ],
+   "desiredPhase": "Stop"
+  },
+  "instances": {
+   "online-boutique/checkoutservice-59bf6d6994-5kx95": 11,
+   "online-boutique/currencyservice-694d547548-sv6m4": 7
+  }
+ }
+}

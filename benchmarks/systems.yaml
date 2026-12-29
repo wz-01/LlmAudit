@@ -1,0 +1,16 @@
+online-boutique:
+  profile: online_boutique
+  repo: online-boutique
+  flow: [frontend, productcatalogservice]
+  write_flow: [checkoutservice, paymentservice]
+otel-demo-full:
+  profile: otel_demo_full
+  repo: opentelemetry-demo
+  flow: [frontend, product-catalog]
+  write_flow: [checkout, payment]
+  additional_targets: [otel-collector-agent]
+train-ticket:
+  profile: train_ticket
+  repo: train-ticket
+  flow: [ts-travel-service, ts-route-service]
+  write_flow: [ts-payment-service, ts-inside-payment-service]

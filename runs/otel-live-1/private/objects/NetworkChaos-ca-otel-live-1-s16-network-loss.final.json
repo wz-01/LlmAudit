@@ -1,0 +1,105 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T05:03:00Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 8,
+  "labels": {
+   "chaosaudit.io/run": "otel-live-1",
+   "chaosaudit.io/scenario": "s16"
+  },
+  "name": "ca-otel-live-1-s16-network-loss",
+  "namespace": "otel-demo-full",
+  "resourceVersion": "41836056",
+  "uid": "44ff3642-7b2d-420d-99f3-c00372a73939"
+ },
+ "spec": {
+  "action": "loss",
+  "direction": "both",
+  "duration": "90s",
+  "loss": {
+   "correlation": "100",
+   "loss": "60"
+  },
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "opentelemetry.io/name": "ad"
+   },
+   "namespaces": [
+    "otel-demo-full"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "opentelemetry.io/name": "frontend"
+    },
+    "namespaces": [
+     "otel-demo-full"
+    ]
+   }
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T05:03:01Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "otel-demo-full/ad-664ddd77db-c5bkl",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    },
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T05:03:02Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "otel-demo-full/frontend-6f7c55d877-xs4rl",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": ".Target"
+    }
+   ],
+   "desiredPhase": "Run"
+  },
+  "instances": {
+   "otel-demo-full/ad-664ddd77db-c5bkl": 7,
+   "otel-demo-full/frontend-6f7c55d877-xs4rl": 19
+  }
+ }
+}

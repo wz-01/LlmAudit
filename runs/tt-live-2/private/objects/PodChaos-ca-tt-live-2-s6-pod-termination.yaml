@@ -1,0 +1,17 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: ca-tt-live-2-s6-pod-termination
+  namespace: train-ticket
+  labels:
+    chaosaudit.io/run: tt-live-2
+    chaosaudit.io/scenario: s6
+spec:
+  action: pod-kill
+  mode: one
+  gracePeriod: 0
+  selector:
+    namespaces:
+    - train-ticket
+    labelSelectors:
+      app: ts-order-other-service

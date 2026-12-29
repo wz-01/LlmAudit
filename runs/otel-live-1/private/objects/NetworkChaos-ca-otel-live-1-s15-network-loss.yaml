@@ -1,0 +1,28 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: ca-otel-live-1-s15-network-loss
+  namespace: otel-demo-full
+  labels:
+    chaosaudit.io/run: otel-live-1
+    chaosaudit.io/scenario: s15
+spec:
+  selector:
+    namespaces:
+    - otel-demo-full
+    labelSelectors:
+      opentelemetry.io/name: email
+  mode: one
+  duration: 180s
+  action: loss
+  loss:
+    loss: '60'
+    correlation: '100'
+  direction: both
+  target:
+    selector:
+      namespaces:
+      - otel-demo-full
+      labelSelectors:
+        opentelemetry.io/name: checkout
+    mode: all

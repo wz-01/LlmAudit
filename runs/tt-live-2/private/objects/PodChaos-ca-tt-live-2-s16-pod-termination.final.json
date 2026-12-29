@@ -1,0 +1,70 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "PodChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T06:57:27Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 6,
+  "labels": {
+   "chaosaudit.io/run": "tt-live-2",
+   "chaosaudit.io/scenario": "s16"
+  },
+  "name": "ca-tt-live-2-s16-pod-termination",
+  "namespace": "train-ticket",
+  "resourceVersion": "41860580",
+  "uid": "64cbadcb-792a-4768-8dcd-6d755acf0e73"
+ },
+ "spec": {
+  "action": "pod-kill",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "ts-admin-route-service"
+   },
+   "namespaces": [
+    "train-ticket"
+   ]
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T06:57:27Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "train-ticket/ts-admin-route-service-86b45d76bd-ww8sd",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    }
+   ],
+   "desiredPhase": "Run"
+  }
+ }
+}

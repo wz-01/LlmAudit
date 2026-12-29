@@ -1,0 +1,48 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "NetworkChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T04:58:58Z",
+  "generation": 1,
+  "labels": {
+   "chaosaudit.io/run": "otel-live-1",
+   "chaosaudit.io/scenario": "s15"
+  },
+  "name": "ca-otel-live-1-s15-network-loss",
+  "namespace": "otel-demo-full",
+  "resourceVersion": "41835158",
+  "uid": "49b4ccce-caa0-4972-8479-d892edca3ede"
+ },
+ "spec": {
+  "action": "loss",
+  "direction": "both",
+  "duration": "180s",
+  "loss": {
+   "correlation": "100",
+   "loss": "60"
+  },
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "opentelemetry.io/name": "email"
+   },
+   "namespaces": [
+    "otel-demo-full"
+   ]
+  },
+  "target": {
+   "mode": "all",
+   "selector": {
+    "labelSelectors": {
+     "opentelemetry.io/name": "checkout"
+    },
+    "namespaces": [
+     "otel-demo-full"
+    ]
+   }
+  }
+ },
+ "status": {
+  "experiment": {}
+ }
+}

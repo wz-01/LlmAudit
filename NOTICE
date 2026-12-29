@@ -1,0 +1,12 @@
+Attribution Notice
+ChaosAudit modifies RepoAudit's maturity evaluation modules for sealed offline
+evidence, independent scoring, and contract-based evaluation.
+Copyright © 2025 Purdue University. Developed by Jinyao Guo, Chengpeng Wang,
+and Xiangyu Zhang. Purdue Research Foundation Reference Number: 2026-ZHAN-71405.
+RepoAudit Non-Commercial Open Source Software License applies. See LICENSE.
+
+new-sesora rules, contracts, fixtures and metrics
+Copyright (c) 2026 CNAA Contributors. See licenses/new-sesora.txt.
+
+Online Boutique example manifests from chaos-eater
+Copyright 2018 Google LLC. See licenses/Apache-2.0.txt.

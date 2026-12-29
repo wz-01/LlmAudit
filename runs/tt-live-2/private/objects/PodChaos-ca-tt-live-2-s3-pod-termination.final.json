@@ -1,0 +1,70 @@
+{
+ "apiVersion": "chaos-mesh.org/v1alpha1",
+ "kind": "PodChaos",
+ "metadata": {
+  "creationTimestamp": "2026-12-22T05:36:28Z",
+  "finalizers": [
+   "chaos-mesh/records"
+  ],
+  "generation": 6,
+  "labels": {
+   "chaosaudit.io/run": "tt-live-2",
+   "chaosaudit.io/scenario": "s3"
+  },
+  "name": "ca-tt-live-2-s3-pod-termination",
+  "namespace": "train-ticket",
+  "resourceVersion": "41843193",
+  "uid": "d0427d33-a9a4-4ddb-a576-6d892626decc"
+ },
+ "spec": {
+  "action": "pod-kill",
+  "mode": "one",
+  "selector": {
+   "labelSelectors": {
+    "app": "ts-contacts-service"
+   },
+   "namespaces": [
+    "train-ticket"
+   ]
+  }
+ },
+ "status": {
+  "conditions": [
+   {
+    "status": "True",
+    "type": "Selected"
+   },
+   {
+    "status": "True",
+    "type": "AllInjected"
+   },
+   {
+    "status": "False",
+    "type": "AllRecovered"
+   },
+   {
+    "status": "False",
+    "type": "Paused"
+   }
+  ],
+  "experiment": {
+   "containerRecords": [
+    {
+     "events": [
+      {
+       "operation": "Apply",
+       "timestamp": "2026-12-22T05:36:28Z",
+       "type": "Succeeded"
+      }
+     ],
+     "id": "train-ticket/ts-contacts-service-798b9c96cb-9hxw9",
+     "injectedCount": 1,
+     "phase": "Injected",
+     "recoveredCount": 0,
+     "selectorKey": "."
+    }
+   ],
+   "desiredPhase": "Run"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+# 真实集群版本登记：维护者确认集群部署与冻结 GT 对应的系统版本一致后，方可用该 GT 计分。
+# system_version 为采集时由工作负载镜像与配置计算的指纹（见 experiment/collect.collect_config）。
+# 2026-12-22 由维护者口头确认（"真实部署和 GT 的版本是对应的"），集群 kube-system UID 2439d129。
+online-boutique:
+  - system_version: live-0ae43b9dfa19
+    confirmed: 2026-12-22
+    note: 集群 online-boutique 命名空间，对应 boutique_ground_truth.yaml
+otel-demo-full:
+  - system_version: live-324b8c716f18
+    confirmed: 2026-12-22
+    note: 集群 otel-demo-full 命名空间
+train-ticket:
+  - system_version: live-3d98b410403f
+    confirmed: 2026-12-22
+    note: 集群 train-ticket 命名空间

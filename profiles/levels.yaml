@@ -1,0 +1,11 @@
+# 维度成熟度等级（服务 × 维度）。门槛按契约严重度划分，等级按 order 累积：
+# baseline 要求本维度适用的 critical/high 契约全部 COMPLIANT；advanced 另要求 medium/low 契约全部 COMPLIANT。
+# 该划分为暂定方案，对应 RepoAudit 成熟度版 rubric 的 gates 结构，可按评审需要修改；不参与 GT 计分。
+default:
+  order: [baseline, advanced]
+  gates:
+    baseline: [critical, high]
+    advanced: [medium, low]
+dimensions: {}
+budget:
+  max_bounce: 1      # 结论与第一层复核不一致或输出不合规时，打回重做的最多次数（最终结论以 Judge 为准）
