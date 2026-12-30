@@ -1,8 +1,8 @@
 """任务级 Judge：输入脱敏、输出解析与网络重试。
 
 默认端点为 DeepSeek 官方 API；设置 CHAOSAUDIT_LLM_BASE_URL 可指向任意
-OpenAI 兼容服务（如本地 vLLM 的 http://127.0.0.1:8000/v1），此时密钥取
-CHAOSAUDIT_LLM_API_KEY（缺省 local，vLLM 不校验密钥）。
+OpenAI 兼容服务（如本地 vLLM / MLX / Ollama / LM Studio 的 http://127.0.0.1:8000/v1），
+此时密钥取 CHAOSAUDIT_LLM_API_KEY（缺省 local，本地服务通常不校验密钥）。
 """
 import json
 import os
@@ -65,6 +65,11 @@ PROMPT_TASK = """你是微服务成熟度评审员。只根据给出的契约、
 等级按 levels 顺序累积：某级 gates 中的契约全部为 COMPLIANT 才达到该级，任一 VIOLATED、RISK_UNCONFIRMED 或 INCONCLUSIVE 即停止；首级未达到时 level_id 为 null。
 如收到 issues，表示上一轮输出或结论可能存在问题；issues 不会指出具体契约、方向或证据，请自行重新核对契约与全部证据后给出完整的新答案。
 仅输出 JSON：{"checks":[{"contract_id","state","evidence_ids","counter_evidence","basis","gaps"}],"level_id","summary"}。"""
+# deepseek-review（task-review）版提示词：issues 指出具体契约与应核对的证据 ID，但不给出复算结论。
+PROMPT_TASK_REVIEW = PROMPT_TASK.replace(
+    "如收到 issues，表示上一轮输出或结论可能存在问题；issues 不会指出具体契约、方向或证据，请自行重新核对契约与全部证据后给出完整的新答案。",
+    "如收到 issues，表示上一轮输出或结论存在问题；issues 会指出契约与应核对的证据 ID，但不给出复算结论。"
+    "请按 issues 重新核对契约与全部证据后给出完整的新答案。")
 TASK_STATES = {"VIOLATED", "COMPLIANT", "RISK_UNCONFIRMED", "INCONCLUSIVE"}
 USAGE = []      # 每次模型调用的 token 用量，评估结束时汇总写入 usage.json
 KINDS = set()   # 本轮证据中出现的全部证据类型，由流水线在评估开始时填入
@@ -102,22 +107,20 @@ def endpoint():
     return "https://api.deepseek.com/chat/completions", os.environ["DEEPSEEK_API_KEY"], False
 
 
-def online_task(model, target, contracts, evidence, config, levels, issues=None, previous=None, downstream=()):
+def online_task(model, target, contracts, evidence, config, levels, issues=None, previous=None, downstream=(),
+                prompt=PROMPT_TASK):
     """返回 (解析后的答案, 格式问题列表)。格式问题与复核 issues 一样交回 Judge 修正。"""
     url, key, custom = endpoint()
-    # 本地端点与 CNAA 对齐（common/llm.py + config.yaml）：temperature=0.1、
-    # 开启 thinking（服务端 --reasoning-parser qwen3 分离思考与答案）；
+    # 本地端点与 CNAA 对齐：temperature=0.1、开启 thinking（服务端分离思考与答案）；
     # 在线 DeepSeek 保持 temp=0 不变。
     temperature = float(os.getenv("CHAOSAUDIT_LLM_TEMPERATURE", "0.1")) if custom else 0
     body = dict(model=model, temperature=temperature, response_format={"type": "json_object"},
-                messages=[dict(role="system", content=PROMPT_TASK),
+                messages=[dict(role="system", content=prompt),
                           dict(role="user", content=encode(task_payload(target, contracts, evidence, config,
                                                                          levels, issues, previous, downstream)))])
     if custom:
-        # 与 CNAA 一致：默认开启思考段且不设 max_tokens 上限（CNAA 的
-        # ChatOpenAI 不传 max_tokens）。思考段计入上下文且长度波动大
-        # （实测 18k–20k+ token），任务 payload 最大 ≈8.8k，vLLM 需
-        # --max-model-len 49152；如需关思考/限额可用环境变量覆盖。
+        # 与 CNAA 一致：默认开启思考段且不设 max_tokens 上限；思考段计入上下文且长度波动大，
+        # 任务 payload 最大 ≈8.8k，服务端上下文需 ≥49152；可用环境变量覆盖。
         if os.getenv("CHAOSAUDIT_LLM_MAX_TOKENS"):
             body["max_tokens"] = int(os.environ["CHAOSAUDIT_LLM_MAX_TOKENS"])
         body["chat_template_kwargs"] = dict(
@@ -125,7 +128,7 @@ def online_task(model, target, contracts, evidence, config, levels, issues=None,
     req = Request(url, data=encode(body).encode(),
                   headers={"Content-Type": "application/json",
                            "Authorization": "Bearer " + key})
-    # 思考段实测单任务 ≈200s，8 并发排队下放宽到 1200s。
+    # 本地思考段单任务耗时远高于在线模型，默认放宽到 1200s。
     timeout = int(os.getenv("CHAOSAUDIT_LLM_TIMEOUT", "1200" if custom else "180"))
     for attempt in range(3):
         try:
@@ -140,8 +143,7 @@ def online_task(model, target, contracts, evidence, config, levels, issues=None,
     try:
         answer = json.loads(reply["choices"][0]["message"]["content"])
     except (KeyError, IndexError, ValueError, TypeError):
-        # content 为 None：思考段吃满上下文致答案段被截断（finish=length），
-        # 按格式问题打回重做。
+        # content 为 None：思考段吃满上下文致答案段被截断，按格式问题打回重做。
         return None, ["输出不是合法 JSON"]
     problems = []
     checks = answer.get("checks")

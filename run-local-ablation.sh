@@ -29,7 +29,7 @@ for round in 1 2; do
       echo "[orch] $aid 已存在，跳过评估"
     else
       python -m cli assess --run "$run" --profile five-v1 \
-        --online-model qwen3.8-27b --assessment-id "$aid" \
+        --online-model qwen3.8-27b --assessment-id "$aid" --judge-mode task-review \
         > "runs/$run-assess-$aid.log" 2>&1
       if [ ! -f "runs/$run/assessments/$aid/findings.jsonl" ]; then
         echo "[orch] ERROR: $run/$aid 评估失败，见 runs/$run-assess-$aid.log"; continue
