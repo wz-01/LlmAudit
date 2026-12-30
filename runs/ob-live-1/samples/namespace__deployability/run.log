@@ -1,0 +1,5 @@
+[2026-12-30 20:53:43] start run=ob-live-1 target=namespace/online-boutique dimension=deployability model=/Users/wz/models/Qwen3.8-27B-4bit mode=stub
+[2026-12-30 20:53:43] contracts=1: ['ARCH-002']
+[2026-12-30 20:53:43] round=1 contracts=['ARCH-002'] issues={"ARCH-002": "ARCH-002: 结论 COMPLIANT 与全部事实复算不符，请重新核对证据 ['E151']"} level_issue=None
+[2026-12-30 20:53:43] round=2 contracts=['ARCH-002'] issues={} level_issue=None
+[2026-12-30 20:53:43] done rounds=2 reviews=['accepted'] repairs=[1] reexplore=[0]

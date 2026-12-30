@@ -1,0 +1,7 @@
+[2026-12-30 20:53:49] start run=ob-live-1 target=adservice dimension=scalability model=/Users/wz/models/Qwen3.8-27B-4bit mode=stub
+[2026-12-30 20:53:49] contracts=5: ['ARCH-008', 'SCA-001', 'SCA-002', 'SCA-003', 'SCA-004']
+[2026-12-30 20:53:49] round=1 contracts=['ARCH-008', 'SCA-001', 'SCA-002', 'SCA-003', 'SCA-004'] issues={"ARCH-008": "ARCH-008: 结论 COMPLIANT 与全部事实复算不符，请重新核对证据 ['E7', 'E194']", "SCA-001": "SCA-001: 结论 COMPLIANT 与全部事实复算不符，请重新核对证据 ['E1']", "SCA-002": "SCA-002: 合规结论需引用全部相关证据，缺少 ['E7']", "SCA-003": "SCA-003: 合规结论需引用全部相关证据，缺少 ['E11']"} level_issue=None
+[2026-12-30 20:53:49] round=2 contracts=['ARCH-008', 'SCA-001', 'SCA-002', 'SCA-003'] issues={} level_issue=None
+[2026-12-30 20:53:49] round=3 contracts=['SCA-004'] issues={"SCA-004": "SCA-004: 结论 COMPLIANT 不被现有事实支撑（未生效、样本不足或缺少契约所需证据），请复核"} level_issue=None
+[2026-12-30 20:53:49] round=4 contracts=['SCA-004'] issues={} level_issue=None
+[2026-12-30 20:53:49] done rounds=4 reviews=['accepted'] repairs=[2] reexplore=[1]

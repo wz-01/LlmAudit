@@ -1,0 +1,22 @@
+{
+  "run_id": "ob-live-1",
+  "system_id": "online-boutique",
+  "system_version": "live-0ae43b9dfa19",
+  "target": "namespace/online-boutique",
+  "dimension": "deployability",
+  "profile": "five-v1",
+  "model": "/Users/wz/models/Qwen3.8-27B-4bit",
+  "mode": "stub",
+  "judge_mode": "task-review",
+  "contracts": [
+    {
+      "contract_id": "ARCH-002",
+      "severity": "high",
+      "expected_state": "VIOLATED",
+      "expected_reason": "命名空间无 ResourceQuota",
+      "support_evidence": [
+        "E151"
+      ]
+    }
+  ]
+}

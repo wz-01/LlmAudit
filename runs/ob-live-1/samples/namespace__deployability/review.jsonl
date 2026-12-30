@@ -1,0 +1,2 @@
+{"contracts": ["ARCH-002"], "dimension": "deployability", "issues": {"ARCH-002": "ARCH-002: 结论 COMPLIANT 与全部事实复算不符，请重新核对证据 ['E151']"}, "level_issue": null, "round": 1, "states": {"ARCH-002": "COMPLIANT"}, "target": "namespace/online-boutique"}
+{"contracts": ["ARCH-002"], "dimension": "deployability", "issues": {}, "level_issue": null, "round": 2, "states": {"ARCH-002": "VIOLATED"}, "target": "namespace/online-boutique"}

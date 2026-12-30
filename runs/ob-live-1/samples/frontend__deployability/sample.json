@@ -1,0 +1,79 @@
+{
+  "run_id": "ob-live-1",
+  "system_id": "online-boutique",
+  "system_version": "live-0ae43b9dfa19",
+  "target": "frontend",
+  "dimension": "deployability",
+  "profile": "five-v1",
+  "model": "/Users/wz/models/Qwen3.8-27B-4bit",
+  "mode": "stub",
+  "judge_mode": "task-review",
+  "contracts": [
+    {
+      "contract_id": "ARCH-002",
+      "severity": "high",
+      "expected_state": "COMPLIANT",
+      "expected_reason": "未发现问题",
+      "support_evidence": [
+        "E63",
+        "E62",
+        "E60",
+        "E66"
+      ]
+    },
+    {
+      "contract_id": "ARCH-009",
+      "severity": "medium",
+      "expected_state": "INCONCLUSIVE",
+      "expected_reason": "缺少审计日志",
+      "support_evidence": []
+    },
+    {
+      "contract_id": "ARCH-010",
+      "severity": "medium",
+      "expected_state": "INCONCLUSIVE",
+      "expected_reason": "证据不足",
+      "support_evidence": []
+    },
+    {
+      "contract_id": "ARCH-012",
+      "severity": "high",
+      "expected_state": "INCONCLUSIVE",
+      "expected_reason": "缺少容器运行时快照",
+      "support_evidence": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "severity": "high",
+      "expected_state": "COMPLIANT",
+      "expected_reason": "滚动更新有 readiness 门禁，未验证发布过程",
+      "support_evidence": [
+        "E63",
+        "E57"
+      ]
+    },
+    {
+      "contract_id": "DEP-002",
+      "severity": "medium",
+      "expected_state": "RISK_UNCONFIRMED",
+      "expected_reason": "无 preStop，宽限期 30 秒，缺少源码信号处理证据",
+      "support_evidence": []
+    },
+    {
+      "contract_id": "DEP-003",
+      "severity": "low",
+      "expected_state": "COMPLIANT",
+      "expected_reason": "部署通过 env/envFrom 注入配置",
+      "support_evidence": [
+        "E65"
+      ]
+    },
+    {
+      "contract_id": "DEP-004",
+      "severity": "medium",
+      "expected_state": "INCONCLUSIVE",
+      "expected_reason": "缺少期望清单，无法比对漂移",
+      "support_evidence": []
+    }
+  ]
+}
