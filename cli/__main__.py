@@ -36,6 +36,8 @@ def build_parser():
     assess.add_argument("--online-model", default="deepseek-flash")
     assess.add_argument("--assessment-id", help="省略时自动生成，不覆盖旧报告")
     assess.add_argument("--static-only", action="store_true", help="只使用配置证据")
+    assess.add_argument("--judge-mode", choices=("task-judge-bounce", "task-review"), default="task-judge-bounce",
+                        help="task-judge-bounce：打回一次、Judge 终判；task-review：Validator 复算为准、issues 修正与补证")
     return parser
 
 

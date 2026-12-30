@@ -60,6 +60,11 @@ PROMPT_TASK = """你是微服务成熟度评审员。只根据给出的契约、
 等级按 levels 顺序累积：某级 gates 中的契约全部为 COMPLIANT 才达到该级，任一 VIOLATED、RISK_UNCONFIRMED 或 INCONCLUSIVE 即停止；首级未达到时 level_id 为 null。
 如收到 issues，表示上一轮输出或结论可能存在问题；issues 不会指出具体契约、方向或证据，请自行重新核对契约与全部证据后给出完整的新答案。
 仅输出 JSON：{"checks":[{"contract_id","state","evidence_ids","counter_evidence","basis","gaps"}],"level_id","summary"}。"""
+# deepseek-review（task-review）版提示词：issues 指出具体契约与应核对的证据 ID，但不给出复算结论。
+PROMPT_TASK_REVIEW = PROMPT_TASK.replace(
+    "如收到 issues，表示上一轮输出或结论可能存在问题；issues 不会指出具体契约、方向或证据，请自行重新核对契约与全部证据后给出完整的新答案。",
+    "如收到 issues，表示上一轮输出或结论存在问题；issues 会指出契约与应核对的证据 ID，但不给出复算结论。"
+    "请按 issues 重新核对契约与全部证据后给出完整的新答案。")
 TASK_STATES = {"VIOLATED", "COMPLIANT", "RISK_UNCONFIRMED", "INCONCLUSIVE"}
 USAGE = []      # 每次模型调用的 token 用量，评估结束时汇总写入 usage.json
 KINDS = set()   # 本轮证据中出现的全部证据类型，由流水线在评估开始时填入
@@ -89,10 +94,11 @@ def task_payload(target, contracts, evidence, config, levels, issues=None, previ
     return payload
 
 
-def online_task(model, target, contracts, evidence, config, levels, issues=None, previous=None, downstream=()):
+def online_task(model, target, contracts, evidence, config, levels, issues=None, previous=None, downstream=(),
+                prompt=PROMPT_TASK):
     """返回 (解析后的答案, 格式问题列表)。格式问题与复核 issues 一样交回 Judge 修正。"""
     body = dict(model=model, temperature=0, response_format={"type": "json_object"},
-                messages=[dict(role="system", content=PROMPT_TASK),
+                messages=[dict(role="system", content=prompt),
                           dict(role="user", content=encode(task_payload(target, contracts, evidence, config,
                                                                          levels, issues, previous, downstream)))])
     req = Request("https://api.deepseek.com/chat/completions", data=encode(body).encode(),
