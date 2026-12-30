@@ -8,4 +8,6 @@ default:
     advanced: [medium, low]
 dimensions: {}
 budget:
-  max_bounce: 1      # 结论与第一层复核不一致或输出不合规时，打回重做的最多次数（最终结论以 Judge 为准）
+  max_bounce: 1      # task-judge-bounce：结论与第一层复核不一致或输出不合规时，打回重做的最多次数（最终结论以 Judge 为准）
+  max_repair: 2      # task-review：按 issues 反馈修正的最多轮数（Validator 复算为准）
+  max_reexplore: 1   # task-review：双方均缺证时 Explorer 补证的最多轮数

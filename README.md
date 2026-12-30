@@ -2,7 +2,7 @@
 
 LlmAudit 是一个**基于 LLM-as-a-Judge 的微服务成熟度评估**原型：先在真实 Kubernetes 集群上用 Chaos Mesh 注入受控故障并封存观测，再由大模型（DeepSeek）按契约对每个"服务 × 维度"给出成熟度判定，程序复核（Validator）只负责发现可疑结论并打回一次，最终结论以模型输出为准，最后与冻结的 Ground Truth（GT）逐条对照计分。
 
-本目录只包含最新一版实验（评估号 `deepseek-review2`，模型 `deepseek-flash`）的代码与数据，已从开发仓库中移除模拟后端、变体套件、旧版判定方案和旧运行结果。
+本目录只包含最新一版实验（评估号 `deepseek-review2`，模型 `deepseek-flash`）的代码与数据，已从开发仓库中移除模拟后端、变体套件、旧版判定方案和旧运行结果。另保留了上一版判定方案 `deepseek-review`（`task-review`：Validator 复算为准、issues 反馈修正 2 轮、双方缺证补证 1 轮）的代码实现与三系统实验结果，通过 `assess --judge-mode task-review` 启用；默认仍为 `task-judge-bounce`（`deepseek-review2`）。
 
 | 系统 | 运行 ID | 故障类型 | 场景数 / 生效数 |
 |---|---|---|---|
@@ -186,7 +186,7 @@ python -m unittest discover -s tests -v
 
 代码：`assessment/pipeline/review.py`、`assessment/pipeline/live.py`
 
-**第一层：程序复算（只作打回依据，不决定最终结论）**
+> 以上为默认的 `task-judge-bounce`（`deepseek-review2`）。`--judge-mode task-review`（`deepseek-review`，代码在 `assessment/pipeline/review_loop.py`）下，Validator 复算为准：issues 逐契约指出不成立之处与应核对的证据 ID，交回 Judge 按 `max_repair: 2` 修正（已通过契约锁定）；双方均缺证的契约由 Explorer 补证一轮（`max_reexplore: 1`，本服务其余证据与以本服务为故障或观测对象的全部窗口），补证后仍未通过则退回补证前结论；预算用尽仍未通过的契约记 `INCONCLUSIVE`（`review=rejected`）。
 
 - `profiles/rules.py::evaluate` 根据配置证据给出静态结论；
 - `live.py::oracle` / `validate` / `expect` 根据实验窗口（基线、故障期、恢复期）和 SLO 给出动态结论；
@@ -322,7 +322,7 @@ python -m unittest discover -s tests -v
 
 ## 数据说明与注意事项
 
-- `runs/` 中只保留最新一版评估 `deepseek-review2` 的公开观测、实验端原始记录和判定结果；旧版评估（`deepseek-flash`、`deepseek-flash-v2`、`deepseek-review`、`replay`）和旧运行（pilot、plan、`tt-live-1`）未包含。
+- `runs/` 中只保留最新一版评估 `deepseek-review2` 以及上一版 `deepseek-review`（`task-review`）的公开观测、实验端原始记录和判定结果；其余旧版评估（`deepseek-flash`、`deepseek-flash-v2`、`replay`）和旧运行（pilot、plan、`tt-live-1`）未包含。`deepseek-review` 结果由开发仓库原样复制，其中 `config_hash` 为原开发仓库指纹。
 - 本目录从开发仓库精简而来，删除了模拟后端和变体套件，配置指纹 `fingerprint(config)` 不再包含变体配置。因此复制过来的 `runs/*/public/manifest.json` 与 `assessments/deepseek-review2/assessment.json` 中的 `config_hash` 按新指纹重算，并相应更新了 `seal.json`；`evidence.jsonl`、`findings.jsonl`、`units.jsonl` 等观测与判定内容未改动，重新计分得到的 `gt_status.jsonl`、`metrics.json` 与原始一致（`gt_status.md`、`metrics.md` 的标题由"真实集群只读证据"改为"真实集群证据"）。
 - `profiles/live.yaml` 中登记的集群身份（`cluster.uid`、`cluster.server`）和遥测地址属于实验环境配置；在别的集群复现时请先修改。`runs/*/public/manifest.json` 中的 `cluster_uid` 和 `private/preflight.json` 中的集群地址是当时实验的记录。
 - 本仓库不包含 kubeconfig、任何密钥或环境变量值；`DEEPSEEK_API_KEY` 只在运行时从环境读取，计分子进程不继承该变量。

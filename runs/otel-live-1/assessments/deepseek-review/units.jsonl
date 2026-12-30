@@ -1,0 +1,901 @@
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U1"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U2"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U3"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U4"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U5"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U6"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U7"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U8"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U9"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U10"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U11"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U12"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U13"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U14"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U15"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U16"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U17"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U18"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U19"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "namespace/otel-demo-full", "target_kind": "namespace", "unit_id": "U20"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U21"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U22"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U23"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U24"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U25"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U26"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U27"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U28"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U29"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U30"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U31"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U32"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U33"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U34"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U35"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U36"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U37"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U38"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U39"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U40"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U41"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U42"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U43"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U44"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U45"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U46"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U47"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U48"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U49"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U50"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U51"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U52"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U53"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U54"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U55"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U56"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U57"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U58"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U59"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U60"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U61"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U62"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U63"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U64"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U65"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U66"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U67"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U68"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U69"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U70"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U71"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U72"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U73"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U74"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U75"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U76"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U77"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U78"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U79"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U80"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U81"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U82"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U83"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U84"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U85"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U86"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U87"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U88"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U89"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U90"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U91"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U92"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U93"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U94"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U95"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U96"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U97"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U98"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U99"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U100"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U101"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U102"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U103"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U104"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U105"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U106"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U107"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U108"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U109"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U110"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U111"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U112"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U113"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U114"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U115"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U116"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U117"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U118"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U119"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U120"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U121"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U122"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U123"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U124"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U125"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U126"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U127"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U128"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U129"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U130"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U131"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U132"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U133"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U134"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U135"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U136"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U137"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U138"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U139"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U140"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U141"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U142"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U143"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U144"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U145"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U146"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U147"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U148"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U149"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U150"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U151"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U152"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U153"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U154"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U155"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U156"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U157"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U158"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U159"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U160"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U161"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U162"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U163"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U164"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U165"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U166"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U167"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U168"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U169"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U170"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U171"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U172"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U173"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U174"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U175"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U176"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U177"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U178"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U179"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U180"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U181"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U182"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U183"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U184"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U185"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U186"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U187"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U188"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U189"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U190"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U191"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U192"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U193"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U194"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U195"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U196"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U197"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U198"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U199"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U200"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U201"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U202"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U203"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U204"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U205"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U206"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U207"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U208"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U209"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U210"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U211"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U212"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U213"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U214"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U215"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U216"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U217"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U218"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U219"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U220"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U221"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U222"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U223"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U224"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U225"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U226"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U227"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U228"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U229"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U230"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U231"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U232"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U233"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U234"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U235"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U236"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U237"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U238"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U239"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U240"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U241"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U242"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U243"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U244"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U245"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U246"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U247"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U248"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U249"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U250"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U251"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U252"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U253"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U254"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U255"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U256"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U257"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U258"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U259"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U260"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U261"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U262"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U263"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U264"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U265"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U266"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U267"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U268"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U269"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U270"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U271"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U272"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U273"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U274"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U275"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U276"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U277"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U278"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U279"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U280"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U281"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U282"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U283"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U284"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U285"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U286"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U287"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U288"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U289"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U290"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U291"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U292"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U293"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U294"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U295"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U296"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U297"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U298"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U299"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U300"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U301"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U302"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U303"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U304"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U305"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U306"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U307"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U308"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U309"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U310"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U311"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U312"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U313"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U314"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U315"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U316"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U317"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U318"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U319"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U320"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U321"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U322"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U323"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U324"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U325"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U326"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U327"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U328"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U329"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U330"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U331"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "accounting", "target_kind": "service", "unit_id": "U332"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "ad", "target_kind": "service", "unit_id": "U333"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "agent", "target_kind": "service", "unit_id": "U334"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "astronomy-db", "target_kind": "service", "unit_id": "U335"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "cart", "target_kind": "service", "unit_id": "U336"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "chatbot", "target_kind": "service", "unit_id": "U337"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "checkout", "target_kind": "service", "unit_id": "U338"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "currency", "target_kind": "service", "unit_id": "U339"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "email", "target_kind": "service", "unit_id": "U340"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "flagd", "target_kind": "service", "unit_id": "U341"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "fraud-detection", "target_kind": "service", "unit_id": "U342"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "frontend", "target_kind": "service", "unit_id": "U343"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U344"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "grafana", "target_kind": "service", "unit_id": "U345"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "image-provider", "target_kind": "service", "unit_id": "U346"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "jaeger", "target_kind": "service", "unit_id": "U347"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "kafka", "target_kind": "service", "unit_id": "U348"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "load-generator", "target_kind": "service", "unit_id": "U349"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "mcp", "target_kind": "service", "unit_id": "U350"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "opamp-server", "target_kind": "service", "unit_id": "U351"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "opensearch", "target_kind": "service", "unit_id": "U352"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U353"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "payment", "target_kind": "service", "unit_id": "U354"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "product-catalog", "target_kind": "service", "unit_id": "U355"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "prometheus", "target_kind": "service", "unit_id": "U356"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "quote", "target_kind": "service", "unit_id": "U357"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "recommendation", "target_kind": "service", "unit_id": "U358"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "shipping", "target_kind": "service", "unit_id": "U359"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U360"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "valkey-cart", "target_kind": "service", "unit_id": "U361"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U362"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U363"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U364"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U365"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U366"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U367"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U368"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U369"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U370"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U371"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U372"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U373"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U374"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U375"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U376"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U377"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U378"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U379"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U380"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U381"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U382"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U383"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U384"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U385"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U386"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U387"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U388"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U389"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U390"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U391"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U392"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U393"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U394"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U395"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U396"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U397"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U398"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U399"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U400"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U401"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U402"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U403"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U404"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U405"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U406"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U407"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U408"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U409"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U410"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U411"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U412"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U413"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U414"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U415"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U416"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U417"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U418"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U419"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U420"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U421"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U422"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U423"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U424"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U425"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U426"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U427"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U428"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U429"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U430"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U431"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U432"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U433"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U434"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U435"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U436"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U437"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U438"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U439"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U440"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U441"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U442"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U443"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U444"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U445"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U446"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U447"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U448"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U449"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U450"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U451"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "accounting", "target_kind": "service", "unit_id": "U452"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "ad", "target_kind": "service", "unit_id": "U453"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "agent", "target_kind": "service", "unit_id": "U454"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "astronomy-db", "target_kind": "service", "unit_id": "U455"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "cart", "target_kind": "service", "unit_id": "U456"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "chatbot", "target_kind": "service", "unit_id": "U457"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "checkout", "target_kind": "service", "unit_id": "U458"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "currency", "target_kind": "service", "unit_id": "U459"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "email", "target_kind": "service", "unit_id": "U460"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "flagd", "target_kind": "service", "unit_id": "U461"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "fraud-detection", "target_kind": "service", "unit_id": "U462"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "frontend", "target_kind": "service", "unit_id": "U463"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U464"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "grafana", "target_kind": "service", "unit_id": "U465"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "image-provider", "target_kind": "service", "unit_id": "U466"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "jaeger", "target_kind": "service", "unit_id": "U467"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "kafka", "target_kind": "service", "unit_id": "U468"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "load-generator", "target_kind": "service", "unit_id": "U469"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "mcp", "target_kind": "service", "unit_id": "U470"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "opamp-server", "target_kind": "service", "unit_id": "U471"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "opensearch", "target_kind": "service", "unit_id": "U472"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U473"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "payment", "target_kind": "service", "unit_id": "U474"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "product-catalog", "target_kind": "service", "unit_id": "U475"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "prometheus", "target_kind": "service", "unit_id": "U476"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "quote", "target_kind": "service", "unit_id": "U477"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "recommendation", "target_kind": "service", "unit_id": "U478"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "shipping", "target_kind": "service", "unit_id": "U479"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U480"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "valkey-cart", "target_kind": "service", "unit_id": "U481"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U482"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U483"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U484"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U485"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U486"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U487"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U488"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U489"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U490"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U491"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U492"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U493"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U494"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U495"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U496"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U497"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U498"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U499"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U500"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U501"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U502"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U503"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U504"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U505"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U506"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U507"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U508"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U509"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U510"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U511"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U512"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U513"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U514"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U515"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U516"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U517"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U518"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U519"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U520"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U521"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U522"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U523"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U524"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U525"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U526"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U527"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U528"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U529"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U530"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U531"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U532"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U533"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U534"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U535"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U536"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U537"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U538"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U539"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U540"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U541"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U542"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U543"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U544"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U545"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U546"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U547"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U548"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U549"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U550"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U551"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U552"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U553"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U554"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U555"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U556"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U557"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U558"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U559"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U560"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U561"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U562"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U563"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U564"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U565"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U566"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U567"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U568"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U569"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U570"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U571"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U572"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U573"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U574"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U575"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U576"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U577"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U578"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U579"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U580"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U581"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U582"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U583"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U584"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U585"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U586"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U587"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U588"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U589"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U590"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U591"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U592"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U593"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U594"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U595"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U596"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U597"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U598"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U599"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U600"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U601"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U602"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U603"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U604"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U605"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U606"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U607"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U608"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U609"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U610"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U611"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U612"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U613"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U614"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U615"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U616"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U617"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U618"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U619"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U620"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U621"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U622"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U623"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U624"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U625"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U626"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U627"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U628"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U629"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U630"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U631"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U632"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U633"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U634"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U635"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U636"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U637"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U638"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U639"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U640"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U641"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U642"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U643"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U644"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U645"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U646"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U647"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U648"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U649"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U650"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U651"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U652"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U653"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U654"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U655"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U656"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U657"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U658"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U659"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U660"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U661"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U662"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U663"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U664"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U665"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U666"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U667"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U668"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U669"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U670"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U671"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U672"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U673"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U674"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U675"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U676"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U677"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U678"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U679"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U680"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U681"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U682"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U683"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U684"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U685"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U686"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U687"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U688"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U689"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U690"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U691"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U692"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U693"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U694"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U695"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U696"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U697"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U698"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U699"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U700"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U701"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U702"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U703"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U704"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U705"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U706"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U707"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U708"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U709"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U710"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U711"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U712"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U713"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U714"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U715"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U716"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U717"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U718"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U719"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U720"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U721"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U722"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U723"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U724"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U725"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U726"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U727"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U728"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U729"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U730"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U731"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U732"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U733"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U734"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U735"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U736"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U737"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U738"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U739"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U740"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U741"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U742"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U743"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U744"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U745"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U746"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U747"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U748"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U749"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U750"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U751"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "accounting", "target_kind": "service", "unit_id": "U752"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "ad", "target_kind": "service", "unit_id": "U753"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "agent", "target_kind": "service", "unit_id": "U754"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "astronomy-db", "target_kind": "service", "unit_id": "U755"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "cart", "target_kind": "service", "unit_id": "U756"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "chatbot", "target_kind": "service", "unit_id": "U757"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "checkout", "target_kind": "service", "unit_id": "U758"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "currency", "target_kind": "service", "unit_id": "U759"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "email", "target_kind": "service", "unit_id": "U760"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "flagd", "target_kind": "service", "unit_id": "U761"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "fraud-detection", "target_kind": "service", "unit_id": "U762"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "frontend", "target_kind": "service", "unit_id": "U763"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U764"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "grafana", "target_kind": "service", "unit_id": "U765"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "image-provider", "target_kind": "service", "unit_id": "U766"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "jaeger", "target_kind": "service", "unit_id": "U767"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "kafka", "target_kind": "service", "unit_id": "U768"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "load-generator", "target_kind": "service", "unit_id": "U769"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "mcp", "target_kind": "service", "unit_id": "U770"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "opamp-server", "target_kind": "service", "unit_id": "U771"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "opensearch", "target_kind": "service", "unit_id": "U772"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U773"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "payment", "target_kind": "service", "unit_id": "U774"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "product-catalog", "target_kind": "service", "unit_id": "U775"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "prometheus", "target_kind": "service", "unit_id": "U776"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "quote", "target_kind": "service", "unit_id": "U777"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "recommendation", "target_kind": "service", "unit_id": "U778"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "shipping", "target_kind": "service", "unit_id": "U779"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U780"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "valkey-cart", "target_kind": "service", "unit_id": "U781"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U782"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U783"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U784"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U785"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U786"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U787"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U788"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U789"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U790"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U791"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U792"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U793"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U794"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U795"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U796"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U797"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U798"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U799"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U800"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U801"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U802"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U803"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U804"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U805"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U806"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U807"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U808"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U809"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U810"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U811"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U812"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U813"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U814"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U815"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U816"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U817"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U818"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U819"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U820"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U821"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U822"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U823"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U824"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U825"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U826"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U827"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U828"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U829"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U830"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U831"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U832"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U833"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U834"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U835"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U836"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U837"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U838"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U839"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U840"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U841"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "accounting", "target_kind": "service", "unit_id": "U842"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "ad", "target_kind": "service", "unit_id": "U843"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "agent", "target_kind": "service", "unit_id": "U844"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "astronomy-db", "target_kind": "service", "unit_id": "U845"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "cart", "target_kind": "service", "unit_id": "U846"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "chatbot", "target_kind": "service", "unit_id": "U847"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "checkout", "target_kind": "service", "unit_id": "U848"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "currency", "target_kind": "service", "unit_id": "U849"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "email", "target_kind": "service", "unit_id": "U850"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "flagd", "target_kind": "service", "unit_id": "U851"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "fraud-detection", "target_kind": "service", "unit_id": "U852"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U853"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U854"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "grafana", "target_kind": "service", "unit_id": "U855"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "image-provider", "target_kind": "service", "unit_id": "U856"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "jaeger", "target_kind": "service", "unit_id": "U857"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "kafka", "target_kind": "service", "unit_id": "U858"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "load-generator", "target_kind": "service", "unit_id": "U859"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "mcp", "target_kind": "service", "unit_id": "U860"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "opamp-server", "target_kind": "service", "unit_id": "U861"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "opensearch", "target_kind": "service", "unit_id": "U862"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U863"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "payment", "target_kind": "service", "unit_id": "U864"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "product-catalog", "target_kind": "service", "unit_id": "U865"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "prometheus", "target_kind": "service", "unit_id": "U866"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "quote", "target_kind": "service", "unit_id": "U867"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "recommendation", "target_kind": "service", "unit_id": "U868"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "shipping", "target_kind": "service", "unit_id": "U869"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U870"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "valkey-cart", "target_kind": "service", "unit_id": "U871"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "accounting", "target_kind": "service", "unit_id": "U872"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "ad", "target_kind": "service", "unit_id": "U873"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "agent", "target_kind": "service", "unit_id": "U874"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "astronomy-db", "target_kind": "service", "unit_id": "U875"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "cart", "target_kind": "service", "unit_id": "U876"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "chatbot", "target_kind": "service", "unit_id": "U877"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "checkout", "target_kind": "service", "unit_id": "U878"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "currency", "target_kind": "service", "unit_id": "U879"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "email", "target_kind": "service", "unit_id": "U880"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "flagd", "target_kind": "service", "unit_id": "U881"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "fraud-detection", "target_kind": "service", "unit_id": "U882"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U883"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "frontend-proxy", "target_kind": "service", "unit_id": "U884"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "grafana", "target_kind": "service", "unit_id": "U885"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "image-provider", "target_kind": "service", "unit_id": "U886"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "jaeger", "target_kind": "service", "unit_id": "U887"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "kafka", "target_kind": "service", "unit_id": "U888"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "load-generator", "target_kind": "service", "unit_id": "U889"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "mcp", "target_kind": "service", "unit_id": "U890"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "opamp-server", "target_kind": "service", "unit_id": "U891"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "opensearch", "target_kind": "service", "unit_id": "U892"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "otel-collector-agent", "target_kind": "service", "unit_id": "U893"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "payment", "target_kind": "service", "unit_id": "U894"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "product-catalog", "target_kind": "service", "unit_id": "U895"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "prometheus", "target_kind": "service", "unit_id": "U896"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "quote", "target_kind": "service", "unit_id": "U897"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "recommendation", "target_kind": "service", "unit_id": "U898"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "shipping", "target_kind": "service", "unit_id": "U899"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "telemetry-docs", "target_kind": "service", "unit_id": "U900"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "valkey-cart", "target_kind": "service", "unit_id": "U901"}

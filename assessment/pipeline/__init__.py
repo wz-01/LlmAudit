@@ -13,14 +13,19 @@ from uuid import uuid4
 from profiles import RUNS, PREDICTIONS, CONTRACTS, identifier, save, write_rows, seal, digest
 from profiles.evidence import EvidenceGraph
 from profiles.rules import evaluate
-from assessment.judge import PROMPT_TASK, USAGE, KINDS
+from assessment.judge import PROMPT_TASK, PROMPT_TASK_REVIEW, USAGE, KINDS
 from .initiator import initiate, units
 from .live import LiveExplorer
 from .report import report
 from .review import Reviewer
+from .review_loop import Reviewer as LoopReviewer
+
+JUDGE_MODES = ("task-judge-bounce", "task-review")
 
 
-def assess(run_id, profile, online_model, assessment_id, static_only=False):
+def assess(run_id, profile, online_model, assessment_id, static_only=False, judge_mode="task-judge-bounce"):
+    if judge_mode not in JUDGE_MODES:
+        raise ValueError(f"未知 judge_mode {judge_mode}")
     run = RUNS / identifier(run_id)
     manifest, cfg, data = initiate(run / "public")
     if manifest["backend"] != "live":
@@ -34,8 +39,9 @@ def assess(run_id, profile, online_model, assessment_id, static_only=False):
                    system_version=manifest["system_version"])
     meta = dict(context=context, suite=manifest["suite"], profile=profile, provider="deepseek",
                 config_hash=manifest["config_hash"], public_hash=digest(run / "public/seal.json"),
-                model=online_model, prompt_hash=hashlib.sha256(PROMPT_TASK.encode()).hexdigest(),
-                judge_mode="task-judge-bounce", mode="static" if static_only else "combined", backend="live")
+                model=online_model, prompt_hash=hashlib.sha256(
+                    (PROMPT_TASK if judge_mode == "task-judge-bounce" else PROMPT_TASK_REVIEW).encode()).hexdigest(),
+                judge_mode=judge_mode, mode="static" if static_only else "combined", backend="live")
     save(folder / "assessment.json", meta)
     tasks = list(units(cfg, profile, manifest["suite"]))
     write_rows(folder / "units.jsonl", tasks)
@@ -46,7 +52,8 @@ def assess(run_id, profile, online_model, assessment_id, static_only=False):
     KINDS.update(e["kind"] for e in data)
 
     # 任务粒度：服务 × 维度。最终结论以 Judge 输出为准，第一层 Validator 仅作打回依据。
-    reviewer = Reviewer(seeker, graph, CONTRACTS, cfg, online_model)
+    reviewer = (Reviewer if judge_mode == "task-judge-bounce" else LoopReviewer)(
+        seeker, graph, CONTRACTS, cfg, online_model)
     reviewed, review_log = {}, []
     groups = defaultdict(list)
     for unit in tasks:
