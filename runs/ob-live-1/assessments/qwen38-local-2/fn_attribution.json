@@ -1,0 +1,838 @@
+{
+  "context": {
+    "assessment_id": "qwen38-local-2",
+    "run_id": "ob-live-1",
+    "system_id": "online-boutique",
+    "system_version": "live-0ae43b9dfa19"
+  },
+  "model": "qwen3.8-27b",
+  "bucket_counts": {
+    "evidence_kind_absent": 32,
+    "out_of_scope": 2
+  },
+  "judgment_gap_by_state": {},
+  "by_contract": {
+    "ARCH-006": 8,
+    "ARCH-011": 7,
+    "DEP-002": 2,
+    "DEP-004": 1,
+    "OBS-002": 1,
+    "OBS-004": 2,
+    "RES-001": 1,
+    "RES-002": 3,
+    "RES-005": 1,
+    "SCA-001": 5,
+    "SCA-004": 1,
+    "SCM-001": 1,
+    "SCM-003": 1
+  },
+  "excluded_contracts": [
+    "ARCH-006",
+    "ARCH-011",
+    "DEP-002",
+    "DEP-004",
+    "OBS-002",
+    "OBS-004",
+    "RES-001",
+    "RES-002",
+    "RES-005",
+    "SCA-001",
+    "SCA-004",
+    "SCM-001",
+    "SCM-003"
+  ],
+  "full_gt": {
+    "ours": {
+      "ground_truth_entries": 151,
+      "tp": 53,
+      "fp": 1,
+      "fn": 9,
+      "precision": 0.9815,
+      "recall": 0.8548,
+      "f1": 0.9138,
+      "false_compliant": 6,
+      "na_claims": 0,
+      "coverage_of_gt": 0.8828,
+      "missed_defects": [
+        [
+          "ARCH-008",
+          "currencyservice"
+        ],
+        [
+          "DEP-002",
+          "currencyservice"
+        ],
+        [
+          "DEP-002",
+          "frontend"
+        ],
+        [
+          "DEP-004",
+          "redis-cart"
+        ],
+        [
+          "OBS-002",
+          "frontend"
+        ],
+        [
+          "RES-002",
+          "checkoutservice"
+        ],
+        [
+          "RES-002",
+          "frontend"
+        ],
+        [
+          "RES-002",
+          "recommendationservice"
+        ],
+        [
+          "SCA-004",
+          "frontend"
+        ]
+      ],
+      "false_positives": [
+        [
+          "SCA-004",
+          "checkoutservice"
+        ]
+      ],
+      "distinct_issues": 54
+    },
+    "baseline": {
+      "ground_truth_entries": 151,
+      "tp": 28,
+      "fp": 27,
+      "fn": 34,
+      "precision": 0.5091,
+      "recall": 0.4516,
+      "f1": 0.4786,
+      "false_compliant": 4,
+      "na_claims": 0,
+      "coverage_of_gt": 0.4621,
+      "missed_defects": [
+        [
+          "ARCH-006",
+          "cartservice"
+        ],
+        [
+          "ARCH-006",
+          "checkoutservice"
+        ],
+        [
+          "ARCH-006",
+          "currencyservice"
+        ],
+        [
+          "ARCH-006",
+          "frontend"
+        ],
+        [
+          "ARCH-006",
+          "paymentservice"
+        ],
+        [
+          "ARCH-006",
+          "productcatalogservice"
+        ],
+        [
+          "ARCH-006",
+          "recommendationservice"
+        ],
+        [
+          "ARCH-006",
+          "shippingservice"
+        ],
+        [
+          "ARCH-011",
+          "cartservice"
+        ],
+        [
+          "ARCH-011",
+          "checkoutservice"
+        ],
+        [
+          "ARCH-011",
+          "currencyservice"
+        ],
+        [
+          "ARCH-011",
+          "frontend"
+        ],
+        [
+          "ARCH-011",
+          "paymentservice"
+        ],
+        [
+          "ARCH-011",
+          "productcatalogservice"
+        ],
+        [
+          "ARCH-011",
+          "shippingservice"
+        ],
+        [
+          "DEP-002",
+          "currencyservice"
+        ],
+        [
+          "DEP-002",
+          "frontend"
+        ],
+        [
+          "DEP-004",
+          "redis-cart"
+        ],
+        [
+          "OBS-002",
+          "recommendationservice"
+        ],
+        [
+          "OBS-004",
+          "checkoutservice"
+        ],
+        [
+          "OBS-004",
+          "frontend"
+        ],
+        [
+          "RES-001",
+          "recommendationservice"
+        ],
+        [
+          "RES-002",
+          "checkoutservice"
+        ],
+        [
+          "RES-002",
+          "frontend"
+        ],
+        [
+          "RES-002",
+          "recommendationservice"
+        ],
+        [
+          "RES-005",
+          "frontend"
+        ],
+        [
+          "SCA-001",
+          "cartservice"
+        ],
+        [
+          "SCA-001",
+          "emailservice"
+        ],
+        [
+          "SCA-001",
+          "frontend"
+        ],
+        [
+          "SCA-001",
+          "paymentservice"
+        ],
+        [
+          "SCA-001",
+          "shippingservice"
+        ],
+        [
+          "SCA-004",
+          "frontend"
+        ],
+        [
+          "SCM-001",
+          "repo/online-boutique"
+        ],
+        [
+          "SCM-003",
+          "repo/online-boutique"
+        ]
+      ],
+      "false_positives": [
+        [
+          "ARCH-002",
+          "adservice"
+        ],
+        [
+          "ARCH-002",
+          "cartservice"
+        ],
+        [
+          "ARCH-002",
+          "checkoutservice"
+        ],
+        [
+          "ARCH-002",
+          "currencyservice"
+        ],
+        [
+          "ARCH-002",
+          "emailservice"
+        ],
+        [
+          "ARCH-002",
+          "frontend"
+        ],
+        [
+          "ARCH-002",
+          "productcatalogservice"
+        ],
+        [
+          "ARCH-002",
+          "recommendationservice"
+        ],
+        [
+          "ARCH-002",
+          "shippingservice"
+        ],
+        [
+          "ARCH-010",
+          "checkoutservice"
+        ],
+        [
+          "ARCH-010",
+          "currencyservice"
+        ],
+        [
+          "ARCH-010",
+          "emailservice"
+        ],
+        [
+          "ARCH-010",
+          "paymentservice"
+        ],
+        [
+          "ARCH-010",
+          "productcatalogservice"
+        ],
+        [
+          "ARCH-010",
+          "shippingservice"
+        ],
+        [
+          "OBS-001",
+          "adservice"
+        ],
+        [
+          "OBS-001",
+          "cartservice"
+        ],
+        [
+          "OBS-001",
+          "currencyservice"
+        ],
+        [
+          "OBS-001",
+          "frontend"
+        ],
+        [
+          "OBS-001",
+          "paymentservice"
+        ],
+        [
+          "OBS-001",
+          "productcatalogservice"
+        ],
+        [
+          "OBS-001",
+          "recommendationservice"
+        ],
+        [
+          "OBS-002",
+          "currencyservice"
+        ],
+        [
+          "OBS-002",
+          "paymentservice"
+        ],
+        [
+          "OBS-002",
+          "productcatalogservice"
+        ],
+        [
+          "OBS-003",
+          "currencyservice"
+        ],
+        [
+          "OBS-003",
+          "productcatalogservice"
+        ]
+      ],
+      "distinct_issues": 55
+    }
+  },
+  "common_evidence_subset": {
+    "gt_entries": 85,
+    "ours": {
+      "ground_truth_entries": 85,
+      "tp": 17,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9444,
+      "f1": 0.9714,
+      "false_compliant": 1,
+      "na_claims": 0,
+      "coverage_of_gt": 0.9259,
+      "missed_defects": [
+        [
+          "ARCH-008",
+          "currencyservice"
+        ]
+      ],
+      "false_positives": [],
+      "distinct_issues": 17
+    },
+    "baseline": {
+      "ground_truth_entries": 85,
+      "tp": 18,
+      "fp": 11,
+      "fn": 0,
+      "precision": 0.6207,
+      "recall": 1.0,
+      "f1": 0.766,
+      "false_compliant": 0,
+      "na_claims": 0,
+      "coverage_of_gt": 0.6543,
+      "missed_defects": [],
+      "false_positives": [
+        [
+          "ARCH-002",
+          "adservice"
+        ],
+        [
+          "ARCH-002",
+          "cartservice"
+        ],
+        [
+          "ARCH-002",
+          "checkoutservice"
+        ],
+        [
+          "ARCH-002",
+          "currencyservice"
+        ],
+        [
+          "ARCH-002",
+          "emailservice"
+        ],
+        [
+          "ARCH-002",
+          "frontend"
+        ],
+        [
+          "ARCH-002",
+          "productcatalogservice"
+        ],
+        [
+          "ARCH-002",
+          "recommendationservice"
+        ],
+        [
+          "ARCH-002",
+          "shippingservice"
+        ],
+        [
+          "OBS-003",
+          "currencyservice"
+        ],
+        [
+          "OBS-003",
+          "productcatalogservice"
+        ]
+      ],
+      "distinct_issues": 29
+    }
+  },
+  "rows": [
+    {
+      "contract_id": "SCA-001",
+      "target": "frontend",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "cartservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "paymentservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "shippingservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "emailservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "DEP-004",
+      "target": "redis-cart",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "desired_config",
+        "observed_config"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCM-001",
+      "target": "repo/online-boutique",
+      "predicted_state": null,
+      "bucket": "out_of_scope",
+      "missing_kinds_global": [
+        "repo_metadata"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCM-003",
+      "target": "repo/online-boutique",
+      "predicted_state": null,
+      "bucket": "out_of_scope",
+      "missing_kinds_global": [
+        "repo_metadata",
+        "release_management"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "frontend",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "timeout_configuration",
+        "retry_policy",
+        "resource_isolation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "currencyservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "signal_handling"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "checkoutservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "exception_handling"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "OBS-004",
+      "target": "frontend",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "trace_instrumentation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "recommendationservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "frontend",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "signal_handling"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "frontend",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "exception_handling"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "recommendationservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "exception_handling"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "OBS-004",
+      "target": "checkoutservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "trace_instrumentation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-004",
+      "target": "frontend",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "frontend",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "checkoutservice",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "productcatalogservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [
+        "service_dependency"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "recommendationservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "cartservice",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "checkoutservice",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "currencyservice",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "frontend",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "paymentservice",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "productcatalogservice",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "shippingservice",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "OBS-002",
+      "target": "recommendationservice",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "error_logging",
+        "exception_handling"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "cartservice",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [
+        "service_dependency"
+      ],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "currencyservice",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [
+        "service_dependency"
+      ],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "paymentservice",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [
+        "service_dependency"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "shippingservice",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [
+        "service_dependency"
+      ],
+      "false_compliant": true
+    }
+  ]
+}

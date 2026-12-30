@@ -1,0 +1,715 @@
+{
+  "context": {
+    "assessment_id": "deepseek-review2",
+    "run_id": "otel-live-1",
+    "system_id": "otel-demo-full",
+    "system_version": "live-324b8c716f18"
+  },
+  "model": "deepseek-flash",
+  "bucket_counts": {
+    "no_effective_window": 1,
+    "evidence_kind_absent": 12,
+    "out_of_scope": 2
+  },
+  "judgment_gap_by_state": {},
+  "by_contract": {
+    "ARCH-006": 3,
+    "ARCH-011": 6,
+    "DEP-001": 1,
+    "OBS-002": 2,
+    "RES-005": 1,
+    "SCM-001": 1,
+    "SCM-003": 1
+  },
+  "excluded_contracts": [
+    "ARCH-006",
+    "ARCH-011",
+    "OBS-002",
+    "RES-005",
+    "SCM-001",
+    "SCM-003"
+  ],
+  "full_gt": {
+    "ours": {
+      "ground_truth_entries": 246,
+      "tp": 135,
+      "fp": 5,
+      "fn": 2,
+      "precision": 0.9643,
+      "recall": 0.9854,
+      "f1": 0.9747,
+      "false_compliant": 0,
+      "na_claims": 1,
+      "coverage_of_gt": 0.8634,
+      "missed_defects": [
+        [
+          "SCM-001",
+          "repo/opentelemetry-demo"
+        ],
+        [
+          "SCM-003",
+          "repo/opentelemetry-demo"
+        ]
+      ],
+      "false_positives": [
+        [
+          "OBS-003",
+          "chatbot"
+        ],
+        [
+          "OBS-004",
+          "checkout"
+        ],
+        [
+          "OBS-004",
+          "frontend"
+        ],
+        [
+          "OBS-004",
+          "shipping"
+        ],
+        [
+          "RES-005",
+          "frontend"
+        ]
+      ],
+      "distinct_issues": 140
+    },
+    "baseline": {
+      "ground_truth_entries": 246,
+      "tp": 122,
+      "fp": 70,
+      "fn": 15,
+      "precision": 0.6354,
+      "recall": 0.8905,
+      "f1": 0.7416,
+      "false_compliant": 1,
+      "na_claims": 6,
+      "coverage_of_gt": 0.7357,
+      "missed_defects": [
+        [
+          "ARCH-006",
+          "cart"
+        ],
+        [
+          "ARCH-006",
+          "checkout"
+        ],
+        [
+          "ARCH-006",
+          "product-catalog"
+        ],
+        [
+          "ARCH-011",
+          "cart"
+        ],
+        [
+          "ARCH-011",
+          "checkout"
+        ],
+        [
+          "ARCH-011",
+          "frontend"
+        ],
+        [
+          "ARCH-011",
+          "payment"
+        ],
+        [
+          "ARCH-011",
+          "product-catalog"
+        ],
+        [
+          "ARCH-011",
+          "shipping"
+        ],
+        [
+          "DEP-001",
+          "payment"
+        ],
+        [
+          "OBS-002",
+          "frontend-proxy"
+        ],
+        [
+          "OBS-002",
+          "shipping"
+        ],
+        [
+          "RES-005",
+          "shipping"
+        ],
+        [
+          "SCM-001",
+          "repo/opentelemetry-demo"
+        ],
+        [
+          "SCM-003",
+          "repo/opentelemetry-demo"
+        ]
+      ],
+      "false_positives": [
+        [
+          "ARCH-001",
+          "frontend-proxy"
+        ],
+        [
+          "ARCH-001",
+          "payment"
+        ],
+        [
+          "ARCH-001",
+          "recommendation"
+        ],
+        [
+          "ARCH-004",
+          "frontend-proxy"
+        ],
+        [
+          "ARCH-004",
+          "payment"
+        ],
+        [
+          "ARCH-004",
+          "recommendation"
+        ],
+        [
+          "ARCH-006",
+          "accounting"
+        ],
+        [
+          "ARCH-006",
+          "astronomy-db"
+        ],
+        [
+          "ARCH-006",
+          "email"
+        ],
+        [
+          "ARCH-006",
+          "fraud-detection"
+        ],
+        [
+          "ARCH-006",
+          "kafka"
+        ],
+        [
+          "ARCH-006",
+          "valkey-cart"
+        ],
+        [
+          "ARCH-010",
+          "ad"
+        ],
+        [
+          "ARCH-010",
+          "chatbot"
+        ],
+        [
+          "ARCH-010",
+          "flagd"
+        ],
+        [
+          "ARCH-010",
+          "grafana"
+        ],
+        [
+          "ARCH-010",
+          "prometheus"
+        ],
+        [
+          "ARCH-011",
+          "accounting"
+        ],
+        [
+          "ARCH-011",
+          "kafka"
+        ],
+        [
+          "ARCH-012",
+          "ad"
+        ],
+        [
+          "ARCH-012",
+          "otel-collector-agent"
+        ],
+        [
+          "DEP-001",
+          "opensearch"
+        ],
+        [
+          "DEP-002",
+          "chatbot"
+        ],
+        [
+          "DEP-002",
+          "email"
+        ],
+        [
+          "DEP-002",
+          "frontend-proxy"
+        ],
+        [
+          "DEP-002",
+          "quote"
+        ],
+        [
+          "DEP-003",
+          "ad"
+        ],
+        [
+          "DEP-003",
+          "chatbot"
+        ],
+        [
+          "DEP-004",
+          "ad"
+        ],
+        [
+          "OBS-001",
+          "ad"
+        ],
+        [
+          "OBS-001",
+          "astronomy-db"
+        ],
+        [
+          "OBS-001",
+          "checkout"
+        ],
+        [
+          "OBS-001",
+          "currency"
+        ],
+        [
+          "OBS-001",
+          "frontend"
+        ],
+        [
+          "OBS-001",
+          "frontend-proxy"
+        ],
+        [
+          "OBS-001",
+          "product-catalog"
+        ],
+        [
+          "OBS-001",
+          "valkey-cart"
+        ],
+        [
+          "OBS-002",
+          "ad"
+        ],
+        [
+          "OBS-002",
+          "checkout"
+        ],
+        [
+          "OBS-002",
+          "currency"
+        ],
+        [
+          "OBS-002",
+          "product-catalog"
+        ],
+        [
+          "OBS-002",
+          "recommendation"
+        ],
+        [
+          "OBS-003",
+          "chatbot"
+        ],
+        [
+          "OBS-003",
+          "quote"
+        ],
+        [
+          "OBS-004",
+          "checkout"
+        ],
+        [
+          "OBS-004",
+          "frontend"
+        ],
+        [
+          "RES-001",
+          "frontend-proxy"
+        ],
+        [
+          "RES-001",
+          "recommendation"
+        ],
+        [
+          "RES-002",
+          "frontend-proxy"
+        ],
+        [
+          "RES-003",
+          "checkout"
+        ],
+        [
+          "RES-003",
+          "frontend"
+        ],
+        [
+          "RES-004",
+          "accounting"
+        ],
+        [
+          "RES-004",
+          "chatbot"
+        ],
+        [
+          "RES-004",
+          "checkout"
+        ],
+        [
+          "RES-004",
+          "fraud-detection"
+        ],
+        [
+          "RES-004",
+          "frontend"
+        ],
+        [
+          "RES-004",
+          "frontend-proxy"
+        ],
+        [
+          "RES-004",
+          "kafka"
+        ],
+        [
+          "RES-004",
+          "opensearch"
+        ],
+        [
+          "RES-004",
+          "payment"
+        ],
+        [
+          "RES-004",
+          "quote"
+        ],
+        [
+          "RES-004",
+          "shipping"
+        ],
+        [
+          "RES-004",
+          "valkey-cart"
+        ],
+        [
+          "RES-005",
+          "frontend"
+        ],
+        [
+          "SCA-002",
+          "kafka"
+        ],
+        [
+          "SCA-002",
+          "opensearch"
+        ],
+        [
+          "SCA-002",
+          "otel-collector-agent"
+        ],
+        [
+          "SCA-002",
+          "recommendation"
+        ],
+        [
+          "SCA-003",
+          "otel-collector-agent"
+        ],
+        [
+          "SCA-003",
+          "shipping"
+        ]
+      ],
+      "distinct_issues": 192
+    }
+  },
+  "common_evidence_subset": {
+    "gt_entries": 217,
+    "ours": {
+      "ground_truth_entries": 217,
+      "tp": 116,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_compliant": 0,
+      "na_claims": 1,
+      "coverage_of_gt": 0.8687,
+      "missed_defects": [],
+      "false_positives": [],
+      "distinct_issues": 116
+    },
+    "baseline": {
+      "ground_truth_entries": 217,
+      "tp": 115,
+      "fp": 17,
+      "fn": 1,
+      "precision": 0.8712,
+      "recall": 0.9914,
+      "f1": 0.9274,
+      "false_compliant": 0,
+      "na_claims": 6,
+      "coverage_of_gt": 0.7778,
+      "missed_defects": [
+        [
+          "DEP-001",
+          "payment"
+        ]
+      ],
+      "false_positives": [
+        [
+          "ARCH-001",
+          "frontend-proxy"
+        ],
+        [
+          "ARCH-001",
+          "payment"
+        ],
+        [
+          "ARCH-001",
+          "recommendation"
+        ],
+        [
+          "DEP-004",
+          "ad"
+        ],
+        [
+          "OBS-003",
+          "quote"
+        ],
+        [
+          "RES-004",
+          "accounting"
+        ],
+        [
+          "RES-004",
+          "chatbot"
+        ],
+        [
+          "RES-004",
+          "checkout"
+        ],
+        [
+          "RES-004",
+          "fraud-detection"
+        ],
+        [
+          "RES-004",
+          "frontend"
+        ],
+        [
+          "RES-004",
+          "frontend-proxy"
+        ],
+        [
+          "RES-004",
+          "kafka"
+        ],
+        [
+          "RES-004",
+          "payment"
+        ],
+        [
+          "RES-004",
+          "quote"
+        ],
+        [
+          "RES-004",
+          "shipping"
+        ],
+        [
+          "RES-004",
+          "valkey-cart"
+        ],
+        [
+          "SCA-002",
+          "recommendation"
+        ]
+      ],
+      "distinct_issues": 132
+    }
+  },
+  "rows": [
+    {
+      "contract_id": "DEP-001",
+      "target": "payment",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "checkout",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "cart",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "product-catalog",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [
+        "service_dependency"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "frontend",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "checkout",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "cart",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "payment",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "product-catalog",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "shipping",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCM-001",
+      "target": "repo/opentelemetry-demo",
+      "predicted_state": null,
+      "bucket": "out_of_scope",
+      "missing_kinds_global": [
+        "repo_metadata"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCM-003",
+      "target": "repo/opentelemetry-demo",
+      "predicted_state": null,
+      "bucket": "out_of_scope",
+      "missing_kinds_global": [
+        "repo_metadata",
+        "release_management"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "shipping",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "timeout_configuration",
+        "retry_policy",
+        "resource_isolation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "OBS-002",
+      "target": "shipping",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "error_logging",
+        "exception_handling"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "OBS-002",
+      "target": "frontend-proxy",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "error_logging",
+        "exception_handling"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    }
+  ]
+}

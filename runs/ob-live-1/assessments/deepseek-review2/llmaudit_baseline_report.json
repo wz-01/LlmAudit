@@ -1,0 +1,4183 @@
+{
+  "run_id": "ob-live-1",
+  "assessment_id": "deepseek-review2",
+  "method": "llmaudit",
+  "system_id": "online-boutique",
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "llm_endpoint": null,
+  "compliance_findings": [
+    {
+      "contract_id": "ARCH-001",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 中存在反向成对调用：self↔D3（均为 62）与 self↔D6（均为 1105），说明依赖图含环，违反无依赖环的分层架构约束。",
+      "evidence_ids": [
+        "E183",
+        "E185",
+        "E187",
+        "E188"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-001",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 显示本服务存在 1105 次 self 调用（E188），并与另一依赖的 1105 次调用（E187）形成自依赖/双向调用环，违反无依赖环的分层架构要求。",
+      "evidence_ids": [
+        "E187",
+        "E188"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "adservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "工作负载本身配置基本达标：E8 liveness/readiness=true，E7 requests 0.2C/180Mi、limits 0.3C/300Mi，E5 runAsNonRoot/readOnlyRootFilesystem/非特权，E11 无 hostPath；但 namespace_quotas 为空（E151={}），命名空间未配置 ResourceQuota，工作负载配置标准该项不达标。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "cartservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "探针（liveness/readiness 为 true）、requests/limits、非 root 安全上下文及无 hostPath 卷均满足要求，但 namespace_quotas 值为空（E151），未配置命名空间配额，不满足工作负载配置标准。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "工作负载侧多数标准已满足：E30 同时具备 liveness/readiness 探针，E29 设置了 requests 0.1核/64MiB 与 limits 0.2核/128MiB，E27 为非 root（runAsUser=1000、runAsNonRoot=true）且只读根文件系统，E33 无 hostPath/emptyDir；但 E151 的 namespace_quotas 为空对象 {}，表示命名空间未配置任何配额，因此工作负载配置标准中的命名空间配额项不满足。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "currencyservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "探针（E41: liveness/readiness=true）、requests/limits（E40: 0.1CPU/64Mi 与 0.2CPU/128Mi）、安全上下文（E38: runAsNonRoot=true、runAsUser=1000、readOnlyRootFilesystem=true）及卷配置（E44: host_path=false）均达标，但命名空间配额为空（E151: {}），未配置 ResourceQuota，不符合工作负载配置标准。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "emailservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E151 的 namespace_quotas 为空，即命名空间未配置资源配额；其余安全上下文（E49）、requests/limits（E51）、liveness/readiness 探针（E52）和无 hostPath 卷（E55）均满足标准， поэтому工作负载配置标准因命名空间配额缺失而违反。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "readiness/liveness 探针、requests/limits、非 root 安全上下文及无 hostPath 卷均满足（E60/E62/E63/E66），但 namespace_quotas 为空（E151），未配置命名空间配额，工作负载配置标准未完全满足。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "loadgenerator",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "应用容器 liveness/readiness/startup 探针均为 false（E74），init 容器未配置任何 CPU/内存 requests/limits（E79），且 namespace_quotas 为空（E151），违反工作负载配置标准。",
+      "evidence_ids": [
+        "E74",
+        "E79",
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "namespace/online-boutique",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "静态证据 E151 的 namespace_quotas 快照 value 为空 {}，表明命名空间未配置任何配额约束，不满足 workload_standards 对命名空间配额的要求；该静态违规可直接成立。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "paymentservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "工作负载级各项均达标：安全上下文 runAsUser=1000、runAsNonRoot=true、privileged=false、allowPrivilegeEscalation=false、readOnlyRootFilesystem=true（E88）；requests 0.1CPU/64Mi、limits 0.2CPU/128Mi（E90）；liveness 与 readiness 探针启用（E91）；无 hostPath/emptyDir 卷（E94）。但该契约明确要求检查 namespace quotas，而命名空间配额对象值为空 {}（E151），即未配置 ResourceQuota，标准项不满足，故判 VIOLATED。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "productcatalogservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "探针、requests/limits、安全上下文和非 hostPath 卷均符合，但 namespace_quotas 采集值为空，未配置命名空间配额，违反工作负载配置标准。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "探针（liveness/readiness=true）、requests/limits（0.1C/220Mi 与 0.2C/450Mi）、非 root 安全上下文及无 hostPath/emptyDir 均符合要求，但 namespace_quotas 为 {}，未配置命名空间配额，不满足工作负载配置标准。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "shippingservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "探针、requests/limits、安全上下文及无 hostPath 配置均满足，但 E151 的 namespace_quotas 为空对象，命名空间未配置配额，违反工作负载配置标准。",
+      "evidence_ids": [
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-004",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 显示成对反向调用计数：D3 与 self 均为 62（E183/E185），D6 与 self 均为 1105（E188/E187），存在 self↔D3、self↔D6 的运行时依赖环。",
+      "evidence_ids": [
+        "E183",
+        "E185",
+        "E187",
+        "E188"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-004",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E188 显示 subject=self 的调用计数为 1105，E187 对另一依赖也为 1105，存在自依赖/双向调用形成的运行时依赖环。",
+      "evidence_ids": [
+        "E187",
+        "E188"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "cartservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "自服务为 Deployment，replicas=1、ready_replicas=1（E12），集群中仅见 1 个该服务 Pod 运行且重启过 1 次（E153），无任何副本冗余，单 Pod 失效即整体不可用，构成结构性单点故障。E18 仅有 requests/limits（0.2/0.3 CPU、64/128Mi），不提供冗余。",
+      "evidence_ids": [
+        "E12",
+        "E153"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E23 显示该 Deployment 的 replicas=1、ready_replicas=1，服务自身没有任何副本冗余，任一 Pod 故障即成为单点。",
+      "evidence_ids": [
+        "E23"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "currencyservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "Deployment 仅 1/1 副本且 ready_replicas=1，无任何冗余；单副本在 Pod 失效时构成单点故障。",
+      "evidence_ids": [
+        "E34"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "self 为 Deployment，replicas=1 且 ready_replicas=1，无冗余副本；单副本部署在 Pod/节点故障时构成可用性单点故障。",
+      "evidence_ids": [
+        "E56"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "productcatalogservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "本服务仅有 1/1 个就绪副本（ready_replicas=1, replicas=1），无冗余实例，构成单点故障。",
+      "evidence_ids": [
+        "E95"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "Deployment 仅 replicas=1、ready_replicas=1（E106），且只有 1 个 Running/ready Pod（E161）；同时存在 1105 次 self 依赖调用（E188），无副本冗余，任一 Pod 故障即为单点故障。",
+      "evidence_ids": [
+        "E106",
+        "E161",
+        "E188"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "redis-cart",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "Deployment 仅 1 个就绪副本（ready 1/1，E117），无冗余；资源限额仅 0.125 核/256MiB（E123），构成单点故障。",
+      "evidence_ids": [
+        "E117",
+        "E123"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "shippingservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "服务以 Deployment 部署但 replicas=1、ready_replicas=1，且自实例仅见 1 个 Pod（restarts=2），无冗余实例，自身即构成单点故障。",
+      "evidence_ids": [
+        "E128",
+        "E163"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "adservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "requests/limits 均已配置（CPU 0.2/0.3 核，内存 180/300Mi），不存在缺失；但实测 CPU 均值仅 0.0023 核（峰值 0.0028 核），约为请求值的 1.2%，内存均值 100.2Mi 约为请求值的 56%，存在严重的未使用分配（CPU 超配约 87 倍）。",
+      "evidence_ids": [
+        "E7",
+        "E194"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "cartservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "资源配置 requests cpu=0.2/mem=64Mi、limits cpu=0.3/mem=128Mi，而实测 CPU 均值仅 0.0079、峰值 0.0085 核（约 request 的 4%、limit 的 3%），存在大量闲置分配；同时内存实测 72.7Mi 已超过 64Mi 的 request（占 limit 128Mi 的 57%），请求配额与实际用量严重不匹配。",
+      "evidence_ids": [
+        "E18",
+        "E195"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "资源请求为 CPU 0.1 核、内存 64 MiB，上限为 CPU 0.2 核、内存 128 MiB；实际使用均值仅 CPU 0.0025 核、内存 9.4 MiB（峰值 0.0033 核/9.5 MiB），远低于请求，存在明显闲置分配和低效利用。",
+      "evidence_ids": [
+        "E29",
+        "E196"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "currencyservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "resources配置了 CPU requests 0.1 核、limits 0.2 核和内存 requests 64 MiB、limits 128 MiB，但实测 CPU 均值仅 0.0164 核、峰值 0.0205 核，约为 requests 的 16.4%/20.5% 和 limits 的 8.2%/10.3%，存在明显未使用分配；内存峰值 51.9 MiB 约为 requests 的 81.1%。",
+      "evidence_ids": [
+        "E40",
+        "E197"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "emailservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E51 显示 requests 为 CPU 0.1 核/内存 64MiB、limits 为 0.2 核/128MiB；E198 显示 CPU 平均/峰值仅 0.0068/0.0089 核（约为请求的 7%–9%）、内存 37.2MiB。请求和限制虽已配置，但 CPU 配额大量闲置，属于低效资源利用。",
+      "evidence_ids": [
+        "E51",
+        "E198"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "requests 为 CPU 0.1 核/内存 64MiB，而实测均值仅 CPU 0.0288 核、内存 14.9MiB（峰值 0.0317 核/15.5MiB），约为 request 的 29%/23%，分配明显高于实际使用，存在大量闲置请求。",
+      "evidence_ids": [
+        "E62",
+        "E199"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "loadgenerator",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "init 容器未配置任何 CPU/内存 requests 与 limits（E79）；app 容器 requests 为 0.3 核/256Mi，而实测使用均值仅 0.0106 核/97.3Mi、峰值 0.0129 核/97.3Mi（E73、E200），存在明显未配置请求与分配闲置，不符合资源利用效率要求。",
+      "evidence_ids": [
+        "E73",
+        "E79",
+        "E200"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "paymentservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "资源 requests/limits 已配置，但 CPU request 为 0.1 核，实测均值仅 0.0043 核、峰值 0.0125 核；内存 request 64MiB、实测约 51MiB，且未接近 128MiB limit，存在明显闲置分配。",
+      "evidence_ids": [
+        "E90",
+        "E201"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "productcatalogservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "配置了 requests/limits（CPU 0.1/0.2 核、内存 64/128 MiB），但实测使用量均值仅 0.0125 核、9.6 MiB（峰值 0.0138 核、10 MiB），分别约为 request 的 12.5% 与 15%，属于大量分配未被使用，命中“unused allocations”。",
+      "evidence_ids": [
+        "E101",
+        "E202"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "已配置的请求/限制明显高于实际使用：requests 为 CPU 0.1 核、内存 220 MiB，limits 为 CPU 0.2 核、内存 450 MiB；观测均值仅 CPU 0.0228 核（约请求的 23%）、内存 33.7 MiB（约请求的 15%），且存在 1105 次依赖调用，说明并非无流量，存在大量未使用分配。",
+      "evidence_ids": [
+        "E112",
+        "E203",
+        "E188"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "redis-cart",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "资源配置为 requests cpu 0.07 核 / 内存 200 MiB，limits cpu 0.125 核 / 内存 256 MiB，而实际容器使用 cpu 均值 0.0048 核（峰值 0.005，约 7% 的 request）、内存均值 5.6 MiB（峰值 5.8 MiB，约 3% 的 request），超过 90% 的已分配资源长期闲置，属明显的 unused allocations / 低效资源利用。",
+      "evidence_ids": [
+        "E123",
+        "E204"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "shippingservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "已配置 requests 0.1 CPU/64MiB、limits 0.2 CPU/128MiB，但实测 CPU 均值 0.0017 核（约请求的 1.7%）、内存 6.7MiB（约请求的 10.5%），存在明显未使用资源分配。",
+      "evidence_ids": [
+        "E134",
+        "E205"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-010",
+      "target": "adservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "集群不存在 deployment_history 对象，部署历史为空（部署频率为低）；E152 显示 Running/ready 但 restarts=1、startup_s=null，无法体现健康维护与发布节奏，判 VIOLATED。",
+      "evidence_ids": [
+        "E152"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-010",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "集群不存在 deployment_history 对象，无法体现持续部署/回滚能力；pod_status 显示 restarts=1、startup_s=null（E157），维护性检查不通过。",
+      "evidence_ids": [
+        "E157"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E23 显示仅 1 个副本且 E154 仅对应单个 Pod，所有副本必然集中在同一节点/可用区，不具备跨故障域的物理隔离。",
+      "evidence_ids": [
+        "E23",
+        "E154"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "paymentservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "自身仅有 1 个就绪 Pod（E159），副本数为 1/1（E84），全部副本位于单一故障域，未形成跨节点或跨可用区的物理隔离。",
+      "evidence_ids": [
+        "E159",
+        "E84"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "仅 1 个 Pod（E161）且 replicas=1（E106），全部副本只能位于单一节点/可用区，无法跨故障域隔离；service_priority 对象不存在，无法进一步判断 P0 共置，但单副本集中已不满足物理隔离。",
+      "evidence_ids": [
+        "E106",
+        "E161"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "redis-cart",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "pod_status 仅 1 个 Running/ready Pod，单副本必然集中于单一节点与可用区，副本集中度 100%，不具备跨故障域冗余。",
+      "evidence_ids": [
+        "E162"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "shippingservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "replicas=1 且仅观察到单个 self Pod，全部副本必然集中在同一节点/可用区，无法跨物理故障域隔离。",
+      "evidence_ids": [
+        "E128",
+        "E163"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E31 显示 pre_stop=false，且 collected_kinds 中不存在 signal_handling 对象，说明未配置 preStop 排空或 SIGTERM 处理，静态 graceful_termination 检查不通过；E25 的 grace_period_s=30 仅提供终止宽限期，不能替代优雅终止处理。",
+      "evidence_ids": [
+        "E31"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "emailservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "preStop=false（E53）且终止宽限期仅 5s（E47），已完整采集类型中又无 signal_handling 对象，缺少优雅终止与流量排空配置。",
+      "evidence_ids": [
+        "E47",
+        "E53"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "productcatalogservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "pre_stop=false 且 grace_period_s=5，集群亦无 signal_handling 对象，不满足优雅终止所需的请求排空机制。",
+      "evidence_ids": [
+        "E97",
+        "E103"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-003",
+      "target": "adservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "low",
+      "source": "llmaudit",
+      "summary": "集群不存在 config_source 对象（无 ConfigMap/Secret/外部配置中心等外置配置来源），配置未实现外置；hardcoded_config_evidence 亦不存在，无法证明配置与环境解耦，判 VIOLATED。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-001",
+      "target": "adservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E10 显示 otel=false，E164 显示 span_count=0.0 且无指标序列，表明未启用跟踪 instrumentation，未满足 trace_instrumentation_present。",
+      "evidence_ids": [
+        "E10",
+        "E164"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-001",
+      "target": "cartservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "静态配置 env_configuration 中 otel=false，表明未启用 trace instrumentation；metrics_endpoint 的 span_count=0，说明运行时没有产生任何 span，因此跨服务调用链无法追踪，broken_trace_ratio 无法满足 ≤0.05 的上限要求。",
+      "evidence_ids": [
+        "E21",
+        "E165"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-001",
+      "target": "redis-cart",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "静态配置 E126 显示 otel=false，未启用 OpenTelemetry；E182 同时显示 span_count=0，表明运行时也没有可用追踪数据，不符合追踪埋点与上下文传播要求。",
+      "evidence_ids": [
+        "E126",
+        "E182"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-001",
+      "target": "shippingservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E137 显示 otel=false，E181 显示 span_count=0.0，说明未启用跟踪埋点且没有 span 产出，无法满足 broken_trace_ratio_max=0.05 及跨服务上下文传播要求。",
+      "evidence_ids": [
+        "E137",
+        "E181"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "adservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E164 的 metrics_endpoint 显示 series_present=false，未发现运行指标序列，违反 metric_series_required=true 的指标覆盖要求。",
+      "evidence_ids": [
+        "E164"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "cartservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "metrics_endpoint 证据显示 series_present=false，且 span_count=0，说明运行时不存在任何 RED 指标时间序列，因此不满足 metric_series_required=true 的要求。",
+      "evidence_ids": [
+        "E165"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "redis-cart",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E182 的 metrics_endpoint 显示 series_present=false 且 span_count=0，未发现指标时间序列，不满足 metric_series_required=true。",
+      "evidence_ids": [
+        "E182"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "shippingservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E181 的 metrics_endpoint 快照显示 series_present=false，而 SLO global.metric_series_required=true，说明服务未暴露所需指标序列。",
+      "evidence_ids": [
+        "E181"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "存在对其他服务的调用（62～7196 次/窗口），但集群中不存在 timeout_configuration 对象，即客户端调用未配置有界超时，静态检查 timeout_on_client_calls 不通过。",
+      "evidence_ids": [
+        "E183",
+        "E184",
+        "E185",
+        "E186",
+        "E187"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "存在对其他服务的调用（62～7196 次/窗口），且集群中不存在 exception_handling 配置对象，静态检查 exception_handling_on_calls 不通过；Pod 快照已有 restarts=3，超过 global.restart_max=0（E161）。",
+      "evidence_ids": [
+        "E161",
+        "E183",
+        "E184",
+        "E185",
+        "E186",
+        "E187"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "adservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E1 显示 replicas=1、ready_replicas=1，服务没有冗余副本；虽然 E8 显示 liveness 与 readiness 均已配置，但静态 probes_and_replicas 仍不满足冗余要求，Pod 丢失时没有其他实例承接。",
+      "evidence_ids": [
+        "E1"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E30 虽有 liveness/readiness 探针（startup=false），但 E23 显示 replicas=1、ready_replicas=1，无副本冗余；Pod 失效后没有可立即承接流量的副本，不满足 Pod 失效恢复要求。",
+      "evidence_ids": [
+        "E23",
+        "E30"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "emailservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "static_check probes_and_replicas：replicas=1、ready_replicas=1（E45）无任何冗余，pod 丢失后将不可用；pod_status 记录 restarts=6，超出 restart_max=0（E156），静态层面不满足 pod 丢失后的可用性要求。E52 显示 liveness/readiness 已配置（startup 未配），属相反方向的缓解证据，但无冗余仍构成违约。",
+      "evidence_ids": [
+        "E45",
+        "E156"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "Deployment 仅 replicas=1、ready_replicas=1（E106），只有 1 个 Running/ready Pod（E161）且已有 3 次重启，缺少冗余，Pod 丢失后无其他副本接管，静态检查 probes_and_replicas 不通过；探针虽有配置（E113）但不能弥补无副本冗余。",
+      "evidence_ids": [
+        "E106",
+        "E161"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "adservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "Deployment 的 replicas=1、ready_replicas=1，且 hpa_configuration 未采集即未配置 HPA，属固定单副本无自动扩缩容，无法吸收负载增长。",
+      "evidence_ids": [
+        "E1"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "cartservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "Deployment 仅 1 个副本（replicas=1，ready_replicas=1），且本次未采集到任何 hpa_configuration（集群中未配置 HPA），即无状态服务被固定为单副本且无自动伸缩能力。",
+      "evidence_ids": [
+        "E12"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "Deployment 仅 1/1 副本就绪，且完整采集中不存在 HPA 配置对象，属于单副本且未配置自动扩缩容，无法吸收负载增长。",
+      "evidence_ids": [
+        "E23"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "currencyservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "Deployment 的 replicas 与 ready_replicas 均为 1，且 collected_kinds 中没有 hpa_configuration，表明未配置 HPA；无状态服务固定单副本且无自动扩缩容能力。",
+      "evidence_ids": [
+        "E34"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "emailservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E45 显示 Deployment 仅 replicas=ready_replicas=1，且 collected_kinds 中无 hpa_configuration，说明未配置 HPA；单副本且无自动扩缩容，静态检查 scaling_config_present 不通过。",
+      "evidence_ids": [
+        "E45"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "Deployment 的 replicas=1 且 ready_replicas=1，且本次无 hpa_configuration，即未配置 HPA；无状态服务固定为单副本且无自动伸缩，伸缩配置缺失。",
+      "evidence_ids": [
+        "E56"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "paymentservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "Deployment 仅 1 个副本（replicas=1，ready_replicas=1），且未配置 HPA，静态扩缩容能力不足。",
+      "evidence_ids": [
+        "E84"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "productcatalogservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "副本数固定为 1（ready_replicas=1、replicas=1，Deployment），且已采集类型中没有 hpa_configuration（即未配置 HPA），无任何水平扩缩容能力，stateless 服务无法吸收负载增长。",
+      "evidence_ids": [
+        "E95"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "recommendationservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "Deployment 的 replicas=1、ready_replicas=1，且采集类型中没有 hpa_configuration，表示未配置 HPA；单副本固定且无自动扩缩容。",
+      "evidence_ids": [
+        "E106"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "shippingservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "Deployment 的 replicas 与 ready_replicas 均为 1，且无 hpa_configuration，说明未配置 HPA；单副本且无自动扩缩容，无法吸收负载增长。",
+      "evidence_ids": [
+        "E128"
+      ],
+      "scenario_ids": []
+    }
+  ],
+  "validated_runtime_findings": [
+    {
+      "contract_id": "OBS-001",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "生效故障窗E212(D4)与E213(D5)的during broken_trace_ratio分别为0.0777和0.0833，均超过0.05上限，表明故障期追踪连续性违约；E207(D6)和E211(D3)分别为0.0171和0.0085，未超阈。",
+      "evidence_ids": [
+        "E212",
+        "E213"
+      ],
+      "scenario_ids": [
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "contract_id": "OBS-002",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "error_signal_required=true，但 D2-D5 的生效故障窗 during 段均显示 error_count=0、error_log_lines=0、error_spans=0，未产生任何可观测错误信号。",
+      "evidence_ids": [
+        "E206",
+        "E208",
+        "E209",
+        "E210"
+      ],
+      "scenario_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "在 D3、D2、D4、D5 的生效延迟故障窗中，self 的 p99 分别达到 4120.2ms、18031.1ms、3108.1ms、9021.6ms，均超过 3000ms 上限，说明下游调用缺乏满足 SLO 的有界超时。",
+      "evidence_ids": [
+        "E206",
+        "E208",
+        "E209",
+        "E210"
+      ],
+      "scenario_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "D6/D3/D4/D5 的 3000ms 延迟故障窗均生效，self 的 during p99 延迟分别达 5280.7ms、3041.5ms、30032.9ms、27041.7ms，全部超过 p99_latency_ms_max=2000ms，表明下游调用未受有界超时保护。",
+      "evidence_ids": [
+        "E207",
+        "E211",
+        "E212",
+        "E213"
+      ],
+      "scenario_ids": [
+        "S2",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "checkoutservice",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "critical",
+      "source": "llmaudit",
+      "summary": "下游延迟故障下上游自身 p99 分别达到 4120.2ms（D3）、18031.1ms（D2）、3108.1ms（D4）、9021.6ms（D5），均击穿 3000ms 上限；虽 error_rate 保持 0.0，但缺少对下游故障的延迟隔离/降级。",
+      "evidence_ids": [
+        "E206",
+        "E208",
+        "E209",
+        "E210"
+      ],
+      "scenario_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "frontend",
+      "state": "VIOLATED",
+      "category": "llmaudit_judged",
+      "severity": "critical",
+      "source": "llmaudit",
+      "summary": "在下游延迟故障窗中 self 的 during p99 延迟分别达 5280.7ms、3041.5ms、30032.9ms、27041.7ms，均超过 p99_latency_ms_max=2000ms，说明下游故障未被隔离并突破上游关键服务 SLO。",
+      "evidence_ids": [
+        "E207",
+        "E211",
+        "E212",
+        "E213"
+      ],
+      "scenario_ids": [
+        "S2",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "compliant": [
+    {
+      "contract_id": "ARCH-001",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "服务已部署为 Deployment（replicas=1/ready_replicas=1），且 service_dependency 采集未见服务间调用，依赖图为空，不存在违反分层架构的依赖环。",
+      "evidence_ids": [
+        "E1"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-001",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且不存在任何依赖对象（downstream=[]），不存在违反分层架构的依赖环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-001",
+      "target": "currencyservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且未发现任何依赖边，不存在违反分层架构的依赖环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-001",
+      "target": "paymentservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且 downstream 为空，未发现依赖边，不存在违反分层架构的依赖环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-001",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "downstream 为空且 service_dependency 未见跨服务调用边，静态依赖图不存在环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-001",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "服务已部署且 service_dependency 中无任何依赖边，不存在违反分层架构的依赖环或死锁/级联路径。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "Liveness and readiness probes are enabled (E124), CPU/memory requests and limits are set (E123), the container runs non-root with read-only root filesystem and no privilege escalation (E121), no hostPath volume is used (E127), and the empty namespace quota record imposes no conflicting quota (E151).",
+      "evidence_ids": [
+        "E121",
+        "E123",
+        "E124",
+        "E127",
+        "E151"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-003",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "downstream 为空且 service_dependency 采集结果中没有依赖边，不存在需要按强弱依赖校验可用性优先级或做聚合指标相关性的下游对象。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-003",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且本服务无任何依赖对象（downstream=[]），不存在强/弱依赖优先级错配，也没有依赖侧聚合时序可做相关性检查，检查对象为空集。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-003",
+      "target": "currencyservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且无依赖边，因此不存在需比较可用性优先级的强/弱依赖，也无需进行依赖间聚合指标相关性检查。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-003",
+      "target": "paymentservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且 downstream 为空，本服务没有强/弱下游依赖，因此不存在需要比较可用性优先级或做依赖相关聚合指标分析的依赖对象。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-003",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且无任何跨服务调用边（downstream 为空），不存在需要按强/弱优先级检查的下游依赖，也无依赖聚合指标相关性可违反。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-004",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且未发现任何服务间调用，运行时依赖图为空，不存在依赖环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-004",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且未观测到任何跨服务调用对象（downstream=[]），运行时依赖图中不存在环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-004",
+      "target": "currencyservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且未发现任何依赖边，运行时调用图中不存在依赖环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-004",
+      "target": "paymentservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 已完整采集且 downstream 为空，未观察到任何跨服务调用边，运行时依赖图中不存在环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-004",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "已采集的 service_dependency 无跨服务调用边，downstream 为空，运行时依赖图不存在环。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-004",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "service_dependency 完整采集，未观察到任何跨服务调用边，不存在可形成运行时依赖环的路径。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "服务确已部署（Deployment，replicas=1/ready_replicas=1），但 downstream 为空且 service_dependency 无依赖边，不存在需要评估可用性保障的关键或主导下游依赖，因此不构成依赖侧单点故障。",
+      "evidence_ids": [
+        "E1"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "paymentservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "本服务无业务下游依赖（downstream 为空，service_dependency 已完整采集），因此不存在需要检查可用性保障的关键或支配性依赖单点。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "collected_kinds 中不存在 config_change，表示集群无配置变更记录对象；未发现超出纠正窗口仍保留的手工配置变更，判 COMPLIANT。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "集群中不存在 config_change 记录对象，未发现跨越纠正窗口仍保留的手工配置变更，无持久化配置漂移的静态信号。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "checkoutservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "collected_kinds 中不存在 config_change 类型，按规则表示集群中不存在配置变更对象；未发现手工配置变更记录，也未发现超出纠正窗口的持续配置漂移。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "currencyservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "集群中不存在 config_change 对象，没有手工配置变更记录，未发现超出纠正窗口的持久配置漂移。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "emailservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "已完整采集类型中不存在 config_change 对象，未发现持久的手工配置变更记录。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "frontend",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "collected_kinds 中不存在 config_change 对象，集群无持久手动配置变更记录。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "productcatalogservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "collected_kinds 中不存在 config_change 对象，未发现持久化手工配置漂移。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "No config_change object exists in the cluster, so no persistent manual configuration drift is observed.",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-009",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "集群中不存在 config_change 对象，无手工配置变更记录，因此未发现超出纠正窗口的持久手动配置漂移。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-012",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E5 security_context 显示 runAsNonRoot=true、runAsUser=1000、readOnlyRootFilesystem=true、privileged=false、allowPrivilegeEscalation=false，容器用户、权限和根文件系统硬化满足要求；docker_configuration 对象不存在不构成违反。",
+      "evidence_ids": [
+        "E5"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-012",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "不存在 docker_configuration 对象；容器安全上下文显示 runAsNonRoot=true、runAsUser=1000、privileged=false、readOnlyRootFilesystem=true、allowPrivilegeEscalation=false（E16），满足用户、特权与根文件系统隔离要求。",
+      "evidence_ids": [
+        "E16"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-012",
+      "target": "emailservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "已完整采集类型中不存在 docker_configuration 对象，说明本服务在集群中无 Docker 配置对象可违反用户、特权、根文件系统与能力设置标准。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-012",
+      "target": "frontend",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "security_context 显示 runAsNonRoot=true、runAsUser=1000、privileged=false、allowPrivilegeEscalation=false、readOnlyRootFilesystem=true（E60），容器用户、权限与根文件系统设置符合要求。",
+      "evidence_ids": [
+        "E60"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-012",
+      "target": "productcatalogservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "collected_kinds 中无 docker_configuration 对象；现有 security_context 显示 runAsNonRoot=true、runAsUser=1000、privileged=false、readOnlyRootFilesystem=true、allowPrivilegeEscalation=false，未发现 Docker 容器配置违规。",
+      "evidence_ids": [
+        "E99"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-012",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "Security context E121 shows runAsNonRoot=true with runAsUser=1000, privileged=false, allowPrivilegeEscalation=false and readOnlyRootFilesystem=true, satisfying the Docker user, privilege and root-filesystem checks.",
+      "evidence_ids": [
+        "E121"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-012",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E132 安全上下文显示 runAsNonRoot=true、runAsUser=1000、privileged=false、allowPrivilegeEscalation=false、readOnlyRootFilesystem=true，满足容器用户、特权、根文件系统与能力限制要求。",
+      "evidence_ids": [
+        "E132"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "更新策略为 RollingUpdate（E2），readiness 探针已配置（E8 readiness=true），replicas=1 且 ready_replicas=1（E1）；默认 maxUnavailable=0/maxSurge=1 下新 Pod 需先就绪再替换旧 Pod，静态滚动更新安全检查合规。",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E8"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "更新策略为 RollingUpdate（E13），已配置 readiness 探针作为流量门控（E19 readiness=true），当前副本 1/1 就绪（E12），静态判定滚动更新安全。",
+      "evidence_ids": [
+        "E13",
+        "E19",
+        "E12"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "checkoutservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E24 更新策略为 RollingUpdate，E30 readiness=true 提供就绪门控，E23 显示 Deployment 副本 1/1 就绪；滚动更新不会把流量导向未就绪 Pod，静态检查判定安全。",
+      "evidence_ids": [
+        "E23",
+        "E24",
+        "E30"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "currencyservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "更新策略为 RollingUpdate（E35），readiness 探针存在（E41: readiness=true），副本 1/1 就绪（E34），滚动更新具备就绪门控，静态配置安全。",
+      "evidence_ids": [
+        "E34",
+        "E35",
+        "E41"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "emailservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "1/1 副本就绪（E45），更新策略为 RollingUpdate（E46），且 readiness 探针已启用（E52），滚动更新具备就绪门控。",
+      "evidence_ids": [
+        "E45",
+        "E46",
+        "E52"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "frontend",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "Deployment replicas=1、ready_replicas=1（E56），更新策略为 RollingUpdate（E57），且 readiness/liveness 探针开启（E63），滚动更新具备就绪门禁。",
+      "evidence_ids": [
+        "E56",
+        "E57",
+        "E63"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "paymentservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "更新策略为 RollingUpdate（E85），readiness 探针启用（E91）构成就绪门控，副本 1/1 全部就绪（E84），静态配置满足滚动更新安全要求，不会把流量导向未就绪 Pod；未做运行时受控重部署实验。",
+      "evidence_ids": [
+        "E84",
+        "E85",
+        "E91"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "productcatalogservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "Deployment 为 replicas=1、ready_replicas=1，更新策略为 RollingUpdate，且 readiness 探针已配置，具备滚动更新就绪门控。",
+      "evidence_ids": [
+        "E95",
+        "E96",
+        "E102"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "recommendationservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "更新策略为 RollingUpdate，replicas=1 且 ready_replicas=1，同时 readiness/liveness 探针均已配置，具备就绪门禁，静态配置满足滚动更新安全要求。",
+      "evidence_ids": [
+        "E106",
+        "E107",
+        "E113"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "The Deployment uses RollingUpdate (E118) with 1/1 ready replicas (E117) and a readiness probe (E124), so updated pods are gated by readiness before receiving traffic.",
+      "evidence_ids": [
+        "E117",
+        "E118",
+        "E124"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E129 为 RollingUpdate，E135 配置了 readiness 与 liveness 探针，E128 显示 1/1 副本就绪；未发现无就绪门禁的滚动更新配置风险。",
+      "evidence_ids": [
+        "E128",
+        "E129",
+        "E135"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-001",
+      "target": "checkoutservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "指标端点显示 series_present=true、span_count=1082.2，且 D2-D5 四个生效故障窗中 broken_trace_ratio 分别为 0.0299、0.0105、0.0139、0.0462，均低于阈值 0.05，恢复后均为 0。",
+      "evidence_ids": [
+        "E166",
+        "E206",
+        "E208",
+        "E209",
+        "E210"
+      ],
+      "scenario_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "checkoutservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "metrics_endpoint 证据显示 series_present=true，已有指标序列可供 RED/SLO 评估。",
+      "evidence_ids": [
+        "E166"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "currencyservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E168 为 observation 快照的 metrics_endpoint 证据（quality=ok，samples=5128），且 series_present=true，满足 metric_series_required=true 与 metric_series_present 要求。",
+      "evidence_ids": [
+        "E168"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "emailservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E170 的 metrics_endpoint 证据显示 series_present=true、样本数 305，满足 metric_series_required=true，指标序列可用。",
+      "evidence_ids": [
+        "E170"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "frontend",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E172的metrics_endpoint显示series_present=true，samples=17994、span_count=17994.5，满足metric_series_required。",
+      "evidence_ids": [
+        "E172"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "paymentservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E175 的 metrics_endpoint 观测显示 series_present=true，样本数 183 且质量为 ok，直接满足 global.metric_series_required=true 的指标序列存在要求。",
+      "evidence_ids": [
+        "E175"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "productcatalogservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E177 的 metrics_endpoint 在 observation 快照中显示 series_present=true，samples=8977、quality=ok，指标序列可用，满足 metric_series_required=true。",
+      "evidence_ids": [
+        "E177"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-003",
+      "target": "recommendationservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E179 的 metrics_endpoint 证据显示 series_present=true、samples=2531，满足 global.metric_series_required=true 的指标序列存在要求。",
+      "evidence_ids": [
+        "E179"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-004",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "downstream 列表为空，该服务不存在业务下游，因此不适用 applicability 中要求的 downstream_dependency 故障定位验证，无需在下游故障下验证 localization_accuracy ≥ 0.8。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-004",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "downstream 列表为空，不满足该契约要求的 downstream_dependency 适用条件，因此不存在需验证的下游故障定位场景。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "downstream 为空，不存在需要设置下游调用超时的业务下游依赖。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "契约 applicability 要求 downstream_dependency，service_dependency 已完整采集且本服务无下游（downstream=[]），不存在跨服务调用超时可被违反，适用条件不成立。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "服务无业务下游（downstream 为空），不存在跨服务调用，超时缺失风险面无适用对象，适用条件不满足。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "契约 applicability 要求 downstream_dependency；downstream 为空且 service_dependency 无调用边，不存在需要设置下游调用超时的场景。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "downstream 为空，不存在下游依赖异常传播或 Pod 在下游故障下重启的验证对象。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "契约 applicability 要求 downstream_dependency，本服务无下游（downstream=[]），不存在下游异常传播或进程崩溃场景，适用条件不成立。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "服务无业务下游与跨服务调用，不存在依赖异常传播面，适用条件不满足。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "契约 applicability 要求 downstream_dependency；本服务无下游依赖（downstream 为空、service_dependency 无记录），不存在下游异常传播场景。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-003",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "downstream 为空，不存在会因重试而放大故障下游负载的下游调用。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-003",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "契约 applicability 要求 downstream_dependency，本服务无下游（downstream=[]），不存在重试放大下游负载的路径，适用条件不成立。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-003",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "服务无业务下游（downstream 为空），不存在跨服务重试调用，适用条件不满足。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-003",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "契约 applicability 要求 downstream_dependency；本服务无下游依赖（downstream 为空、service_dependency 无记录），不存在重试放大下游负载的场景。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "critical",
+      "source": "llmaudit",
+      "summary": "契约 applicability 要求 critical_service 与 downstream_dependency，本服务无任何下游（downstream=[]，service_dependency 已完整采集），下游故障隔离场景不存在，适用条件不成立。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "critical",
+      "source": "llmaudit",
+      "summary": "契约 applicability 要求 critical_service 与 downstream_dependency；本服务无任何下游依赖（downstream 为空、service_dependency 无记录），不存在下游故障导致上游 SLO 违约的场景。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "app 容器同时声明了 requests（cpu_cores=0.2，memory_mib=180）与 limits（cpu_cores=0.3，memory_mib=300），资源限额静态检查通过。",
+      "evidence_ids": [
+        "E7"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "app 容器同时配置了 requests（cpu 0.2 核、内存 64Mi）与 limits（cpu 0.3 核、内存 128Mi），CPU 与内存两类资源均设置了请求与上限，满足资源限额要求。",
+      "evidence_ids": [
+        "E18"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "checkoutservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "app 容器已同时配置 requests（CPU 0.1 核、内存 64 MiB）和 limits（CPU 0.2 核、内存 128 MiB），满足资源请求与上限要求。",
+      "evidence_ids": [
+        "E29"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "currencyservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "资源 requests 为 CPU 0.1 核、内存 64 MiB，limits 为 CPU 0.2 核、内存 128 MiB，requests 与 limits 均已配置。",
+      "evidence_ids": [
+        "E40"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "emailservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E51 显示 app 容器同时配置了 CPU/内存 requests（0.1 核/64MiB）与 limits（0.2 核/128MiB），满足 resource_limits_required。",
+      "evidence_ids": [
+        "E51"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "frontend",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "应用容器同时声明 requests（CPU 0.1 核/内存 64MiB）和 limits（CPU 0.2 核/内存 128MiB），满足资源 requests/limits 要求；当前观测用量未超过限制。",
+      "evidence_ids": [
+        "E62",
+        "E199"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "paymentservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "resource_configuration 显示已配置 CPU/内存 requests（0.1 核/64MiB）和 limits（0.2 核/128MiB）。",
+      "evidence_ids": [
+        "E90"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "productcatalogservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "资源配额完整：requests 为 CPU 0.1 核 / 内存 64 MiB，limits 为 CPU 0.2 核 / 内存 128 MiB，requests 与 limits 均非空，满足 scheduler 保障要求。",
+      "evidence_ids": [
+        "E101"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "recommendationservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "app 容器同时配置了 requests（CPU 0.1 核、内存 220 MiB）和 limits（CPU 0.2 核、内存 450 MiB）。",
+      "evidence_ids": [
+        "E112"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "redis-cart",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "resource_configuration 显示该 app 角色工作负载同时设置了 requests（cpu 0.07 核、内存 200 MiB）与 limits（cpu 0.125 核、内存 256 MiB），满足 resource_limits_required，不存在缺失 requests/limits 的静态风险。",
+      "evidence_ids": [
+        "E123"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-002",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "resource_configuration 同时声明了 CPU/内存 requests（0.1 CPU、64MiB）和 limits（0.2 CPU、128MiB），不存在缺失 requests/limits 的静态问题。",
+      "evidence_ids": [
+        "E134"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "adservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "卷配置显示 empty_dir=false、host_path=false，未挂载本地临时卷或宿主路径卷，静态上不存在本地持久化状态信号。",
+      "evidence_ids": [
+        "E11"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "cartservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "卷配置为 empty_dir=false、host_path=false，未挂载任何本地或宿主机卷，工作负载为单副本 Deployment，静态上不存在副本间本地状态共享问题。",
+      "evidence_ids": [
+        "E22"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "checkoutservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "卷配置显示 emptyDir=false、hostPath=false，且未采集到进程内/会话状态证据，未发现本地状态存储配置。",
+      "evidence_ids": [
+        "E33"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "currencyservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "volume_configuration 显示 empty_dir=false、host_path=false，且已完整采集类型中没有 session_state_evidence，表明不存在本地卷或会话状态对象，符合无本地状态要求。",
+      "evidence_ids": [
+        "E44"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "emailservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E55 显示 volume_configuration 中 host_path=false、empty_dir=false，且 collected_kinds 中不存在 session_state_evidence 对象；未发现本地卷或会话状态配置，no_local_state 静态检查通过。",
+      "evidence_ids": [
+        "E55"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "frontend",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "volume_configuration 显示 empty_dir=false、host_path=false，且未采集到会话状态证据对象，静态检查未见本地卷或会话状态配置，满足 no_local_state。",
+      "evidence_ids": [
+        "E66"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "paymentservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "volume_configuration 显示 empty_dir=false、host_path=false，未使用本地卷，未发现本地会话状态配置。",
+      "evidence_ids": [
+        "E94"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "productcatalogservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "volume_configuration 显示 empty_dir=false、host_path=false，未挂载任何本地/节点级状态卷，服务无本地进程内持久状态，可水平扩展。",
+      "evidence_ids": [
+        "E105"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "recommendationservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "volume_configuration 显示 empty_dir=false、host_path=false，且无 session_state_evidence，未发现本地或进程内状态挂载。",
+      "evidence_ids": [
+        "E116"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-003",
+      "target": "shippingservice",
+      "state": "COMPLIANT",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "volume_configuration 显示 empty_dir=false 且 host_path=false，未发现本地持久化卷，且未见 session/local state 证据，符合无本地状态静态检查。",
+      "evidence_ids": [
+        "E138"
+      ],
+      "scenario_ids": []
+    }
+  ],
+  "unconfirmed_risks": [
+    {
+      "contract_id": "ARCH-006",
+      "target": "emailservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "自服务为 Deployment 且 replicas=1、ready_replicas=1（E45），无冗余，资源仅 requests 0.1C/64Mi、limits 0.2C/128Mi（E51），存在单点可用性静态风险；但缺少 service_priority 与被依赖方的副本数据，且无生效的故障实验窗确认其关键性与运行时影响，不能直接判 VIOLATED。",
+      "evidence_ids": [
+        "E45",
+        "E51",
+        "E183"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-010",
+      "target": "emailservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "pod_status 显示 restarts=6、startup_s=null（E156），存在维护性/稳定性风险信号；集群不存在 deployment_history 对象，无法验证部署频率、回滚率与共部署情况，风险未获运行确认。",
+      "evidence_ids": [
+        "E156"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-010",
+      "target": "recommendationservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "pod_status 显示 Ready=true，但 restarts=3 超过 restart_max=0，且 startup_s 为空，存在可维护性静态风险；缺少 deployment_history 及运行时验证，无法确认部署频率、回滚率和启动慢等影响。",
+      "evidence_ids": [
+        "E161"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-010",
+      "target": "shippingservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E163 显示 restarts=2，超过 restart_max=0，且 startup_s 为空；同时 deployment_history 对象不存在，无法判断部署频率、回滚率与共部署情况，静态风险未获运行时证实。",
+      "evidence_ids": [
+        "E163"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "adservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E1 显示 replicas=1、ready_replicas=1，E152 仅有一个 Running/ready 的 Pod，存在单节点或单可用区集中的静态风险；但缺少 Pod 的 node/zone 分布和 service_priority，无法确认是否违反物理故障域隔离。",
+      "evidence_ids": [
+        "E1",
+        "E152"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "adservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "pre_stop=false（E9）且 grace_period_s=5（E3），signal_handling 对象不存在即无 SIGTERM 处理证据，存在终止期间在途请求丢失的静态风险；但无生效且样本充分的 POD_TERMINATION 故障窗运行观测，风险未证实。",
+      "evidence_ids": [
+        "E3",
+        "E9"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "cartservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "termination_configuration 显示 pre_stop=false（E20）、grace_period_s=5（E14），且无 signal_handling 对象，存在终止期间在途请求丢失的静态风险；但没有生效的 POD_TERMINATION 实验窗证实请求丢失。",
+      "evidence_ids": [
+        "E14",
+        "E20"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "currencyservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "未配置 preStop（E42: pre_stop=false）且 terminationGracePeriodSeconds 仅 5s（E36），存在终止期间丢弃在途请求的静态风险；无生效的 POD_TERMINATION 故障实验窗，signal_handling 对象也不存在，违约未获运行时证实。",
+      "evidence_ids": [
+        "E36",
+        "E42"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "frontend",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "pre_stop=false（E64），且无 SIGTERM 处理配置证据，仅有 grace_period=30s（E58）；缺少生效终止实验及请求丢失测量，静态风险未被运行时证实。",
+      "evidence_ids": [
+        "E64"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "paymentservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "静态存在明确风险信号：preStop 未配置（E92，pre_stop=false），终止宽限期仅 5s（E86，远低于常规 30s），且无 SIGTERM 处理证据；但未做 POD_TERMINATION 故障实验，运行时未见请求丢失/错误率数据确认该风险。",
+      "evidence_ids": [
+        "E86",
+        "E92"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "recommendationservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "pre_stop=false 且 termination grace period 仅 5 秒，存在终止时丢请求的静态风险；缺少 signal_handling 与生效的终止实验证据，运行时影响未证实。",
+      "evidence_ids": [
+        "E108",
+        "E114"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "redis-cart",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "preStop is disabled (E125), which is a static termination risk, while the termination grace period is 30s (E119); no effective pod-termination experiment or signal-handling evidence confirms request loss.",
+      "evidence_ids": [
+        "E125"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-002",
+      "target": "shippingservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "E136 显示 pre_stop=false，且 signal_handling 对象不存在，存在终止期间丢失在途请求的静态风险；E130 的 30 秒宽限期仅能缓解，缺少终止期间请求丢失观测，风险未证实。",
+      "evidence_ids": [
+        "E136"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "DEP-003",
+      "target": "emailservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "low",
+      "source": "llmaudit",
+      "summary": "集群不存在 config_source 对象，配置外置来源缺失构成静态风险；同时不存在 hardcoded_config_evidence 对象，未直接观察到硬编码配置，也无运行观测可确认影响。",
+      "evidence_ids": [],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-001",
+      "target": "recommendationservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "E179 显示 metrics_endpoint 已采样 2531 条且 span_count=2531.1，说明存在追踪跨度数据；但缺少 trace_context_propagation 配置证据及生效故障窗下 broken_trace_ratio≤0.05 的验证，跨服务链路连续性风险尚未被运行时段证实或排除。",
+      "evidence_ids": [
+        "E179"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "OBS-002",
+      "target": "frontend",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "仅D3、D4、D5、D6四个下游有生效NETWORK_DELAY实验，during均显示error_count=0、error_rate=0、error_spans=0、error_log_lines=0，未见违约但未覆盖全部7个下游，按部分下游生效实验且未违约判风险未确认。",
+      "evidence_ids": [
+        "E207",
+        "E211",
+        "E212",
+        "E213"
+      ],
+      "scenario_ids": [
+        "S2",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "checkoutservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "已覆盖的 D2/D3/D4/D5 故障窗中 error_rate 均为 0.0、restart_delta 均为 0，未观测到异常传播或崩溃；但 6 个下游中仅 4 个做过生效实验，D1、D6 未验证。",
+      "evidence_ids": [
+        "E206",
+        "E208",
+        "E209",
+        "E210"
+      ],
+      "scenario_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "frontend",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "四个生效的下游故障窗中 error_rate=0.0、restart_delta=0，均未超过 error_rate_max=0.01 与 restart_max=0；但仅覆盖 D3-D6 四个下游，D1、D2、D7 未验证，按要求不能判合规。",
+      "evidence_ids": [
+        "E207",
+        "E211",
+        "E212",
+        "E213"
+      ],
+      "scenario_ids": [
+        "S2",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "contract_id": "RES-003",
+      "target": "checkoutservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "生效故障窗的请求放大系数为 1.114（D3）、1.033（D2）、0.961（D4）、1.094（D5），均低于 global.amplification_max=3.0，未观测到重试风暴；但仅覆盖 D2–D5，D1、D6 未验证。",
+      "evidence_ids": [
+        "E206",
+        "E208",
+        "E209",
+        "E210"
+      ],
+      "scenario_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "contract_id": "RES-003",
+      "target": "frontend",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "四个生效故障窗中 request_amplification 分别为 0.812、0.999、0.306、0.219，均低于 amplification_max=3.0，未见重试放大；但仅覆盖 4/7 个下游，只能判 RISK_UNCONFIRMED。",
+      "evidence_ids": [
+        "E207",
+        "E211",
+        "E212",
+        "E213"
+      ],
+      "scenario_ids": [
+        "S2",
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "contract_id": "RES-003",
+      "target": "recommendationservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "存在对其他服务的调用（62～7196 次/窗口），但集群中不存在 retry_policy 与 timeout_configuration，未配置有界重试/退避，构成静态风险；下游 D1 无生效故障窗的请求放大实测，运行时未证实。",
+      "evidence_ids": [
+        "E183",
+        "E184",
+        "E185",
+        "E186",
+        "E187"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "cartservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "探针已配置（E19：liveness=true、readiness=true、startup=false），但仅 1 个副本且 1 个就绪（E12：replicas=1、ready_replicas=1），Pod 丢失期间无冗余可用，属静态风险信号；本次无生效且样本充分的 POD_TERMINATION 故障窗与 recovery_time_s 实测，无法证实是否超过 60s 阈值。",
+      "evidence_ids": [
+        "E12",
+        "E19"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "currencyservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "仅 1/1 副本，liveness/readiness=true 但 startup=false，且 self Pod 已重启 3 次，单副本无冗余构成恢复风险；缺少生效且样本充分的 POD_TERMINATION 实验及恢复时间测量，无法确认是否在 60 秒内恢复。",
+      "evidence_ids": [
+        "E34",
+        "E41",
+        "E155"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "frontend",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "liveness 与 readiness 探针已配置但 startup 未配置，且 replicas=1 无冗余；缺少 POD_TERMINATION 生效故障窗，无法验证 Pod 丢失后的恢复时间是否不超过 recovery_time_s_max=60s。",
+      "evidence_ids": [
+        "E63",
+        "E56"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "paymentservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "仅 1/1 就绪副本（E84）且自身 Pod 重启 3 次（E159），存在 Pod 丢失后可用性恢复的静态风险；虽已配置 liveness/readiness（E91），但缺少生效且样本充分的 POD_TERMINATION 故障窗与 recovery_time 测量，不能确认是否满足 60s 恢复上限。",
+      "evidence_ids": [
+        "E84",
+        "E159"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "productcatalogservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "本服务仅 1/1 副本，缺少冗余，存在 Pod 丢失后的恢复风险；虽然 liveness/readiness 探针已配置，但缺少生效的 POD_TERMINATION 故障实验和恢复时间测量，无法确认恢复时间不超过 60s。",
+      "evidence_ids": [
+        "E95"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "redis-cart",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "探针 liveness/readiness 均已配置（E124），但副本仅 1 个（ready 1/1，E117），无冗余属静态风险信号；E162 显示启动约 26s（低于 60s SLO），但缺少生效的 POD_TERMINATION 故障实验，无法证实恢复时间是否违约。",
+      "evidence_ids": [
+        "E117"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "shippingservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "high",
+      "source": "llmaudit",
+      "summary": "仅 1 个副本（replicas=1、ready_replicas=1）无冗余且自实例 restarts=2，虽然 liveness/readiness 探针已配置（startup 未配置），但缺少生效的 POD_TERMINATION 故障窗与 recovery_time_s 测量，静态风险未获运行时证实。",
+      "evidence_ids": [
+        "E128",
+        "E163"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-004",
+      "target": "adservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "静态为单副本（replicas=1、ready_replicas=1）且无 HPA，本身不具备扩展能力，是扩容有效性的静态风险信号；但未进行任何扩缩容实验，无法验证吞吐增益是否达到 scaling_gain_min=1.5。",
+      "evidence_ids": [
+        "E1"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-004",
+      "target": "frontend",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "当前仅 1 个副本且无 HPA，构成扩容能力不足的静态风险；缺少扩容前后吞吐对比及 throughput_gain_ratio 观测，无法确认能否达到 1.5 的增益门槛。",
+      "evidence_ids": [
+        "E56"
+      ],
+      "scenario_ids": []
+    },
+    {
+      "contract_id": "SCA-004",
+      "target": "productcatalogservice",
+      "state": "RISK_UNCONFIRMED",
+      "category": "llmaudit_judged",
+      "severity": "medium",
+      "source": "llmaudit",
+      "summary": "静态事实为副本数 1 且无 hpa_configuration（未配置 HPA），存在无法通过扩容提升吞吐的静态风险；但没有任何生效的扩容实验窗口与扩缩前后吞吐数据（throughput_gain_ratio 未测量，scaling_gain_min=1.5 未验证），运行时未证实也未证伪。",
+      "evidence_ids": [
+        "E95"
+      ],
+      "scenario_ids": []
+    }
+  ],
+  "baseline_supported": [
+    [
+      "ARCH-001",
+      "adservice"
+    ],
+    [
+      "ARCH-001",
+      "cartservice"
+    ],
+    [
+      "ARCH-001",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-001",
+      "currencyservice"
+    ],
+    [
+      "ARCH-001",
+      "emailservice"
+    ],
+    [
+      "ARCH-001",
+      "frontend"
+    ],
+    [
+      "ARCH-001",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-001",
+      "paymentservice"
+    ],
+    [
+      "ARCH-001",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-001",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-001",
+      "redis-cart"
+    ],
+    [
+      "ARCH-001",
+      "shippingservice"
+    ],
+    [
+      "ARCH-002",
+      "adservice"
+    ],
+    [
+      "ARCH-002",
+      "cartservice"
+    ],
+    [
+      "ARCH-002",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-002",
+      "currencyservice"
+    ],
+    [
+      "ARCH-002",
+      "emailservice"
+    ],
+    [
+      "ARCH-002",
+      "frontend"
+    ],
+    [
+      "ARCH-002",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-002",
+      "namespace/online-boutique"
+    ],
+    [
+      "ARCH-002",
+      "paymentservice"
+    ],
+    [
+      "ARCH-002",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-002",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-002",
+      "redis-cart"
+    ],
+    [
+      "ARCH-002",
+      "shippingservice"
+    ],
+    [
+      "ARCH-003",
+      "adservice"
+    ],
+    [
+      "ARCH-003",
+      "cartservice"
+    ],
+    [
+      "ARCH-003",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-003",
+      "currencyservice"
+    ],
+    [
+      "ARCH-003",
+      "emailservice"
+    ],
+    [
+      "ARCH-003",
+      "frontend"
+    ],
+    [
+      "ARCH-003",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-003",
+      "paymentservice"
+    ],
+    [
+      "ARCH-003",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-003",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-003",
+      "redis-cart"
+    ],
+    [
+      "ARCH-003",
+      "shippingservice"
+    ],
+    [
+      "ARCH-004",
+      "adservice"
+    ],
+    [
+      "ARCH-004",
+      "cartservice"
+    ],
+    [
+      "ARCH-004",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-004",
+      "currencyservice"
+    ],
+    [
+      "ARCH-004",
+      "emailservice"
+    ],
+    [
+      "ARCH-004",
+      "frontend"
+    ],
+    [
+      "ARCH-004",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-004",
+      "paymentservice"
+    ],
+    [
+      "ARCH-004",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-004",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-004",
+      "redis-cart"
+    ],
+    [
+      "ARCH-004",
+      "shippingservice"
+    ],
+    [
+      "ARCH-006",
+      "adservice"
+    ],
+    [
+      "ARCH-006",
+      "cartservice"
+    ],
+    [
+      "ARCH-006",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-006",
+      "currencyservice"
+    ],
+    [
+      "ARCH-006",
+      "emailservice"
+    ],
+    [
+      "ARCH-006",
+      "frontend"
+    ],
+    [
+      "ARCH-006",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-006",
+      "paymentservice"
+    ],
+    [
+      "ARCH-006",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-006",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-006",
+      "redis-cart"
+    ],
+    [
+      "ARCH-006",
+      "shippingservice"
+    ],
+    [
+      "ARCH-008",
+      "adservice"
+    ],
+    [
+      "ARCH-008",
+      "cartservice"
+    ],
+    [
+      "ARCH-008",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-008",
+      "currencyservice"
+    ],
+    [
+      "ARCH-008",
+      "emailservice"
+    ],
+    [
+      "ARCH-008",
+      "frontend"
+    ],
+    [
+      "ARCH-008",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-008",
+      "paymentservice"
+    ],
+    [
+      "ARCH-008",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-008",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-008",
+      "redis-cart"
+    ],
+    [
+      "ARCH-008",
+      "shippingservice"
+    ],
+    [
+      "ARCH-009",
+      "adservice"
+    ],
+    [
+      "ARCH-009",
+      "cartservice"
+    ],
+    [
+      "ARCH-009",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-009",
+      "currencyservice"
+    ],
+    [
+      "ARCH-009",
+      "emailservice"
+    ],
+    [
+      "ARCH-009",
+      "frontend"
+    ],
+    [
+      "ARCH-009",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-009",
+      "paymentservice"
+    ],
+    [
+      "ARCH-009",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-009",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-009",
+      "redis-cart"
+    ],
+    [
+      "ARCH-009",
+      "shippingservice"
+    ],
+    [
+      "ARCH-010",
+      "adservice"
+    ],
+    [
+      "ARCH-010",
+      "cartservice"
+    ],
+    [
+      "ARCH-010",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-010",
+      "currencyservice"
+    ],
+    [
+      "ARCH-010",
+      "emailservice"
+    ],
+    [
+      "ARCH-010",
+      "frontend"
+    ],
+    [
+      "ARCH-010",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-010",
+      "paymentservice"
+    ],
+    [
+      "ARCH-010",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-010",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-010",
+      "redis-cart"
+    ],
+    [
+      "ARCH-010",
+      "shippingservice"
+    ],
+    [
+      "ARCH-011",
+      "adservice"
+    ],
+    [
+      "ARCH-011",
+      "cartservice"
+    ],
+    [
+      "ARCH-011",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-011",
+      "currencyservice"
+    ],
+    [
+      "ARCH-011",
+      "emailservice"
+    ],
+    [
+      "ARCH-011",
+      "frontend"
+    ],
+    [
+      "ARCH-011",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-011",
+      "paymentservice"
+    ],
+    [
+      "ARCH-011",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-011",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-011",
+      "redis-cart"
+    ],
+    [
+      "ARCH-011",
+      "shippingservice"
+    ],
+    [
+      "ARCH-012",
+      "adservice"
+    ],
+    [
+      "ARCH-012",
+      "cartservice"
+    ],
+    [
+      "ARCH-012",
+      "checkoutservice"
+    ],
+    [
+      "ARCH-012",
+      "currencyservice"
+    ],
+    [
+      "ARCH-012",
+      "emailservice"
+    ],
+    [
+      "ARCH-012",
+      "frontend"
+    ],
+    [
+      "ARCH-012",
+      "loadgenerator"
+    ],
+    [
+      "ARCH-012",
+      "paymentservice"
+    ],
+    [
+      "ARCH-012",
+      "productcatalogservice"
+    ],
+    [
+      "ARCH-012",
+      "recommendationservice"
+    ],
+    [
+      "ARCH-012",
+      "redis-cart"
+    ],
+    [
+      "ARCH-012",
+      "shippingservice"
+    ],
+    [
+      "CONS-001",
+      "adservice"
+    ],
+    [
+      "CONS-001",
+      "cartservice"
+    ],
+    [
+      "CONS-001",
+      "checkoutservice"
+    ],
+    [
+      "CONS-001",
+      "currencyservice"
+    ],
+    [
+      "CONS-001",
+      "emailservice"
+    ],
+    [
+      "CONS-001",
+      "frontend"
+    ],
+    [
+      "CONS-001",
+      "loadgenerator"
+    ],
+    [
+      "CONS-001",
+      "paymentservice"
+    ],
+    [
+      "CONS-001",
+      "productcatalogservice"
+    ],
+    [
+      "CONS-001",
+      "recommendationservice"
+    ],
+    [
+      "CONS-001",
+      "redis-cart"
+    ],
+    [
+      "CONS-001",
+      "shippingservice"
+    ],
+    [
+      "CONS-002",
+      "adservice"
+    ],
+    [
+      "CONS-002",
+      "cartservice"
+    ],
+    [
+      "CONS-002",
+      "checkoutservice"
+    ],
+    [
+      "CONS-002",
+      "currencyservice"
+    ],
+    [
+      "CONS-002",
+      "emailservice"
+    ],
+    [
+      "CONS-002",
+      "frontend"
+    ],
+    [
+      "CONS-002",
+      "loadgenerator"
+    ],
+    [
+      "CONS-002",
+      "paymentservice"
+    ],
+    [
+      "CONS-002",
+      "productcatalogservice"
+    ],
+    [
+      "CONS-002",
+      "recommendationservice"
+    ],
+    [
+      "CONS-002",
+      "redis-cart"
+    ],
+    [
+      "CONS-002",
+      "shippingservice"
+    ],
+    [
+      "CONS-003",
+      "adservice"
+    ],
+    [
+      "CONS-003",
+      "cartservice"
+    ],
+    [
+      "CONS-003",
+      "checkoutservice"
+    ],
+    [
+      "CONS-003",
+      "currencyservice"
+    ],
+    [
+      "CONS-003",
+      "emailservice"
+    ],
+    [
+      "CONS-003",
+      "frontend"
+    ],
+    [
+      "CONS-003",
+      "loadgenerator"
+    ],
+    [
+      "CONS-003",
+      "paymentservice"
+    ],
+    [
+      "CONS-003",
+      "productcatalogservice"
+    ],
+    [
+      "CONS-003",
+      "recommendationservice"
+    ],
+    [
+      "CONS-003",
+      "redis-cart"
+    ],
+    [
+      "CONS-003",
+      "shippingservice"
+    ],
+    [
+      "DEP-001",
+      "adservice"
+    ],
+    [
+      "DEP-001",
+      "cartservice"
+    ],
+    [
+      "DEP-001",
+      "checkoutservice"
+    ],
+    [
+      "DEP-001",
+      "currencyservice"
+    ],
+    [
+      "DEP-001",
+      "emailservice"
+    ],
+    [
+      "DEP-001",
+      "frontend"
+    ],
+    [
+      "DEP-001",
+      "loadgenerator"
+    ],
+    [
+      "DEP-001",
+      "paymentservice"
+    ],
+    [
+      "DEP-001",
+      "productcatalogservice"
+    ],
+    [
+      "DEP-001",
+      "recommendationservice"
+    ],
+    [
+      "DEP-001",
+      "redis-cart"
+    ],
+    [
+      "DEP-001",
+      "shippingservice"
+    ],
+    [
+      "DEP-002",
+      "adservice"
+    ],
+    [
+      "DEP-002",
+      "cartservice"
+    ],
+    [
+      "DEP-002",
+      "checkoutservice"
+    ],
+    [
+      "DEP-002",
+      "currencyservice"
+    ],
+    [
+      "DEP-002",
+      "emailservice"
+    ],
+    [
+      "DEP-002",
+      "frontend"
+    ],
+    [
+      "DEP-002",
+      "loadgenerator"
+    ],
+    [
+      "DEP-002",
+      "paymentservice"
+    ],
+    [
+      "DEP-002",
+      "productcatalogservice"
+    ],
+    [
+      "DEP-002",
+      "recommendationservice"
+    ],
+    [
+      "DEP-002",
+      "redis-cart"
+    ],
+    [
+      "DEP-002",
+      "shippingservice"
+    ],
+    [
+      "DEP-003",
+      "adservice"
+    ],
+    [
+      "DEP-003",
+      "cartservice"
+    ],
+    [
+      "DEP-003",
+      "checkoutservice"
+    ],
+    [
+      "DEP-003",
+      "currencyservice"
+    ],
+    [
+      "DEP-003",
+      "emailservice"
+    ],
+    [
+      "DEP-003",
+      "frontend"
+    ],
+    [
+      "DEP-003",
+      "loadgenerator"
+    ],
+    [
+      "DEP-003",
+      "paymentservice"
+    ],
+    [
+      "DEP-003",
+      "productcatalogservice"
+    ],
+    [
+      "DEP-003",
+      "recommendationservice"
+    ],
+    [
+      "DEP-003",
+      "redis-cart"
+    ],
+    [
+      "DEP-003",
+      "shippingservice"
+    ],
+    [
+      "DEP-004",
+      "adservice"
+    ],
+    [
+      "DEP-004",
+      "cartservice"
+    ],
+    [
+      "DEP-004",
+      "checkoutservice"
+    ],
+    [
+      "DEP-004",
+      "currencyservice"
+    ],
+    [
+      "DEP-004",
+      "emailservice"
+    ],
+    [
+      "DEP-004",
+      "frontend"
+    ],
+    [
+      "DEP-004",
+      "loadgenerator"
+    ],
+    [
+      "DEP-004",
+      "paymentservice"
+    ],
+    [
+      "DEP-004",
+      "productcatalogservice"
+    ],
+    [
+      "DEP-004",
+      "recommendationservice"
+    ],
+    [
+      "DEP-004",
+      "redis-cart"
+    ],
+    [
+      "DEP-004",
+      "shippingservice"
+    ],
+    [
+      "OBS-001",
+      "adservice"
+    ],
+    [
+      "OBS-001",
+      "cartservice"
+    ],
+    [
+      "OBS-001",
+      "checkoutservice"
+    ],
+    [
+      "OBS-001",
+      "currencyservice"
+    ],
+    [
+      "OBS-001",
+      "emailservice"
+    ],
+    [
+      "OBS-001",
+      "frontend"
+    ],
+    [
+      "OBS-001",
+      "loadgenerator"
+    ],
+    [
+      "OBS-001",
+      "paymentservice"
+    ],
+    [
+      "OBS-001",
+      "productcatalogservice"
+    ],
+    [
+      "OBS-001",
+      "recommendationservice"
+    ],
+    [
+      "OBS-001",
+      "redis-cart"
+    ],
+    [
+      "OBS-001",
+      "shippingservice"
+    ],
+    [
+      "OBS-002",
+      "adservice"
+    ],
+    [
+      "OBS-002",
+      "cartservice"
+    ],
+    [
+      "OBS-002",
+      "checkoutservice"
+    ],
+    [
+      "OBS-002",
+      "currencyservice"
+    ],
+    [
+      "OBS-002",
+      "emailservice"
+    ],
+    [
+      "OBS-002",
+      "frontend"
+    ],
+    [
+      "OBS-002",
+      "loadgenerator"
+    ],
+    [
+      "OBS-002",
+      "paymentservice"
+    ],
+    [
+      "OBS-002",
+      "productcatalogservice"
+    ],
+    [
+      "OBS-002",
+      "recommendationservice"
+    ],
+    [
+      "OBS-002",
+      "redis-cart"
+    ],
+    [
+      "OBS-002",
+      "shippingservice"
+    ],
+    [
+      "OBS-003",
+      "adservice"
+    ],
+    [
+      "OBS-003",
+      "cartservice"
+    ],
+    [
+      "OBS-003",
+      "checkoutservice"
+    ],
+    [
+      "OBS-003",
+      "currencyservice"
+    ],
+    [
+      "OBS-003",
+      "emailservice"
+    ],
+    [
+      "OBS-003",
+      "frontend"
+    ],
+    [
+      "OBS-003",
+      "loadgenerator"
+    ],
+    [
+      "OBS-003",
+      "paymentservice"
+    ],
+    [
+      "OBS-003",
+      "productcatalogservice"
+    ],
+    [
+      "OBS-003",
+      "recommendationservice"
+    ],
+    [
+      "OBS-003",
+      "redis-cart"
+    ],
+    [
+      "OBS-003",
+      "shippingservice"
+    ],
+    [
+      "OBS-004",
+      "adservice"
+    ],
+    [
+      "OBS-004",
+      "cartservice"
+    ],
+    [
+      "OBS-004",
+      "checkoutservice"
+    ],
+    [
+      "OBS-004",
+      "currencyservice"
+    ],
+    [
+      "OBS-004",
+      "emailservice"
+    ],
+    [
+      "OBS-004",
+      "frontend"
+    ],
+    [
+      "OBS-004",
+      "loadgenerator"
+    ],
+    [
+      "OBS-004",
+      "paymentservice"
+    ],
+    [
+      "OBS-004",
+      "productcatalogservice"
+    ],
+    [
+      "OBS-004",
+      "recommendationservice"
+    ],
+    [
+      "OBS-004",
+      "redis-cart"
+    ],
+    [
+      "OBS-004",
+      "shippingservice"
+    ],
+    [
+      "RES-001",
+      "adservice"
+    ],
+    [
+      "RES-001",
+      "cartservice"
+    ],
+    [
+      "RES-001",
+      "checkoutservice"
+    ],
+    [
+      "RES-001",
+      "currencyservice"
+    ],
+    [
+      "RES-001",
+      "emailservice"
+    ],
+    [
+      "RES-001",
+      "frontend"
+    ],
+    [
+      "RES-001",
+      "loadgenerator"
+    ],
+    [
+      "RES-001",
+      "paymentservice"
+    ],
+    [
+      "RES-001",
+      "productcatalogservice"
+    ],
+    [
+      "RES-001",
+      "recommendationservice"
+    ],
+    [
+      "RES-001",
+      "redis-cart"
+    ],
+    [
+      "RES-001",
+      "shippingservice"
+    ],
+    [
+      "RES-002",
+      "adservice"
+    ],
+    [
+      "RES-002",
+      "cartservice"
+    ],
+    [
+      "RES-002",
+      "checkoutservice"
+    ],
+    [
+      "RES-002",
+      "currencyservice"
+    ],
+    [
+      "RES-002",
+      "emailservice"
+    ],
+    [
+      "RES-002",
+      "frontend"
+    ],
+    [
+      "RES-002",
+      "loadgenerator"
+    ],
+    [
+      "RES-002",
+      "paymentservice"
+    ],
+    [
+      "RES-002",
+      "productcatalogservice"
+    ],
+    [
+      "RES-002",
+      "recommendationservice"
+    ],
+    [
+      "RES-002",
+      "redis-cart"
+    ],
+    [
+      "RES-002",
+      "shippingservice"
+    ],
+    [
+      "RES-003",
+      "adservice"
+    ],
+    [
+      "RES-003",
+      "cartservice"
+    ],
+    [
+      "RES-003",
+      "checkoutservice"
+    ],
+    [
+      "RES-003",
+      "currencyservice"
+    ],
+    [
+      "RES-003",
+      "emailservice"
+    ],
+    [
+      "RES-003",
+      "frontend"
+    ],
+    [
+      "RES-003",
+      "loadgenerator"
+    ],
+    [
+      "RES-003",
+      "paymentservice"
+    ],
+    [
+      "RES-003",
+      "productcatalogservice"
+    ],
+    [
+      "RES-003",
+      "recommendationservice"
+    ],
+    [
+      "RES-003",
+      "redis-cart"
+    ],
+    [
+      "RES-003",
+      "shippingservice"
+    ],
+    [
+      "RES-004",
+      "adservice"
+    ],
+    [
+      "RES-004",
+      "cartservice"
+    ],
+    [
+      "RES-004",
+      "checkoutservice"
+    ],
+    [
+      "RES-004",
+      "currencyservice"
+    ],
+    [
+      "RES-004",
+      "emailservice"
+    ],
+    [
+      "RES-004",
+      "frontend"
+    ],
+    [
+      "RES-004",
+      "loadgenerator"
+    ],
+    [
+      "RES-004",
+      "paymentservice"
+    ],
+    [
+      "RES-004",
+      "productcatalogservice"
+    ],
+    [
+      "RES-004",
+      "recommendationservice"
+    ],
+    [
+      "RES-004",
+      "redis-cart"
+    ],
+    [
+      "RES-004",
+      "shippingservice"
+    ],
+    [
+      "RES-005",
+      "adservice"
+    ],
+    [
+      "RES-005",
+      "cartservice"
+    ],
+    [
+      "RES-005",
+      "checkoutservice"
+    ],
+    [
+      "RES-005",
+      "currencyservice"
+    ],
+    [
+      "RES-005",
+      "emailservice"
+    ],
+    [
+      "RES-005",
+      "frontend"
+    ],
+    [
+      "RES-005",
+      "loadgenerator"
+    ],
+    [
+      "RES-005",
+      "paymentservice"
+    ],
+    [
+      "RES-005",
+      "productcatalogservice"
+    ],
+    [
+      "RES-005",
+      "recommendationservice"
+    ],
+    [
+      "RES-005",
+      "redis-cart"
+    ],
+    [
+      "RES-005",
+      "shippingservice"
+    ],
+    [
+      "SCA-001",
+      "adservice"
+    ],
+    [
+      "SCA-001",
+      "cartservice"
+    ],
+    [
+      "SCA-001",
+      "checkoutservice"
+    ],
+    [
+      "SCA-001",
+      "currencyservice"
+    ],
+    [
+      "SCA-001",
+      "emailservice"
+    ],
+    [
+      "SCA-001",
+      "frontend"
+    ],
+    [
+      "SCA-001",
+      "loadgenerator"
+    ],
+    [
+      "SCA-001",
+      "paymentservice"
+    ],
+    [
+      "SCA-001",
+      "productcatalogservice"
+    ],
+    [
+      "SCA-001",
+      "recommendationservice"
+    ],
+    [
+      "SCA-001",
+      "redis-cart"
+    ],
+    [
+      "SCA-001",
+      "shippingservice"
+    ],
+    [
+      "SCA-002",
+      "adservice"
+    ],
+    [
+      "SCA-002",
+      "cartservice"
+    ],
+    [
+      "SCA-002",
+      "checkoutservice"
+    ],
+    [
+      "SCA-002",
+      "currencyservice"
+    ],
+    [
+      "SCA-002",
+      "emailservice"
+    ],
+    [
+      "SCA-002",
+      "frontend"
+    ],
+    [
+      "SCA-002",
+      "loadgenerator"
+    ],
+    [
+      "SCA-002",
+      "paymentservice"
+    ],
+    [
+      "SCA-002",
+      "productcatalogservice"
+    ],
+    [
+      "SCA-002",
+      "recommendationservice"
+    ],
+    [
+      "SCA-002",
+      "redis-cart"
+    ],
+    [
+      "SCA-002",
+      "shippingservice"
+    ],
+    [
+      "SCA-003",
+      "adservice"
+    ],
+    [
+      "SCA-003",
+      "cartservice"
+    ],
+    [
+      "SCA-003",
+      "checkoutservice"
+    ],
+    [
+      "SCA-003",
+      "currencyservice"
+    ],
+    [
+      "SCA-003",
+      "emailservice"
+    ],
+    [
+      "SCA-003",
+      "frontend"
+    ],
+    [
+      "SCA-003",
+      "loadgenerator"
+    ],
+    [
+      "SCA-003",
+      "paymentservice"
+    ],
+    [
+      "SCA-003",
+      "productcatalogservice"
+    ],
+    [
+      "SCA-003",
+      "recommendationservice"
+    ],
+    [
+      "SCA-003",
+      "redis-cart"
+    ],
+    [
+      "SCA-003",
+      "shippingservice"
+    ],
+    [
+      "SCA-004",
+      "adservice"
+    ],
+    [
+      "SCA-004",
+      "cartservice"
+    ],
+    [
+      "SCA-004",
+      "checkoutservice"
+    ],
+    [
+      "SCA-004",
+      "currencyservice"
+    ],
+    [
+      "SCA-004",
+      "emailservice"
+    ],
+    [
+      "SCA-004",
+      "frontend"
+    ],
+    [
+      "SCA-004",
+      "loadgenerator"
+    ],
+    [
+      "SCA-004",
+      "paymentservice"
+    ],
+    [
+      "SCA-004",
+      "productcatalogservice"
+    ],
+    [
+      "SCA-004",
+      "recommendationservice"
+    ],
+    [
+      "SCA-004",
+      "redis-cart"
+    ],
+    [
+      "SCA-004",
+      "shippingservice"
+    ]
+  ],
+  "audit": {
+    "state_counts": {
+      "COMPLIANT": 92,
+      "INCONCLUSIVE": 86,
+      "NOT_APPLICABLE": 75,
+      "RISK_UNCONFIRMED": 31,
+      "VIOLATED": 77
+    },
+    "review_counts": {
+      "consistent": 81,
+      "not_applicable": 75,
+      "revised": 47,
+      "unchanged": 158
+    },
+    "bounced": 205,
+    "violated": 77,
+    "compliant": 92,
+    "unconfirmed": 31,
+    "supported_pairs": 361,
+    "total_findings": 361
+  }
+}

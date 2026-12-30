@@ -1,0 +1,2950 @@
+{
+  "context": {
+    "assessment_id": "qwen38-local-2",
+    "run_id": "tt-live-2",
+    "system_id": "train-ticket",
+    "system_version": "live-3d98b410403f"
+  },
+  "model": "qwen3.8-27b",
+  "bucket_counts": {
+    "judgment_gap": 9,
+    "evidence_kind_absent": 70,
+    "no_effective_window": 27
+  },
+  "judgment_gap_by_state": {
+    "RISK_UNCONFIRMED": 8,
+    "INCONCLUSIVE": 1
+  },
+  "by_contract": {
+    "ARCH-002": 5,
+    "ARCH-006": 15,
+    "ARCH-008": 2,
+    "ARCH-011": 17,
+    "DEP-001": 2,
+    "RES-001": 8,
+    "RES-002": 1,
+    "RES-004": 29,
+    "RES-005": 5,
+    "SCA-001": 22
+  },
+  "excluded_contracts": [
+    "ARCH-006",
+    "ARCH-008",
+    "ARCH-011",
+    "RES-001",
+    "RES-002",
+    "RES-005",
+    "SCA-001"
+  ],
+  "full_gt": {
+    "ours": {
+      "ground_truth_entries": 521,
+      "tp": 212,
+      "fp": 2,
+      "fn": 41,
+      "precision": 0.9907,
+      "recall": 0.8379,
+      "f1": 0.9079,
+      "false_compliant": 1,
+      "na_claims": 0,
+      "coverage_of_gt": 0.8676,
+      "missed_defects": [
+        [
+          "ARCH-006",
+          "ts-admin-order-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-wait-order-service"
+        ],
+        [
+          "ARCH-008",
+          "rabbitmq"
+        ],
+        [
+          "DEP-002",
+          "ts-order-service"
+        ],
+        [
+          "OBS-002",
+          "ts-seat-service"
+        ],
+        [
+          "OBS-002",
+          "ts-travel-service"
+        ],
+        [
+          "RES-001",
+          "ts-basic-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-order-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-route-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-assurance-service"
+        ],
+        [
+          "RES-004",
+          "ts-basic-service"
+        ],
+        [
+          "RES-004",
+          "ts-cancel-service"
+        ],
+        [
+          "RES-004",
+          "ts-config-service"
+        ],
+        [
+          "RES-004",
+          "ts-consign-price-service"
+        ],
+        [
+          "RES-004",
+          "ts-consign-service"
+        ],
+        [
+          "RES-004",
+          "ts-delivery-service"
+        ],
+        [
+          "RES-004",
+          "ts-execute-service"
+        ],
+        [
+          "RES-004",
+          "ts-food-delivery-service"
+        ],
+        [
+          "RES-004",
+          "ts-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-notification-service"
+        ],
+        [
+          "RES-004",
+          "ts-order-other-service"
+        ],
+        [
+          "RES-004",
+          "ts-order-service"
+        ],
+        [
+          "RES-004",
+          "ts-preserve-other-service"
+        ],
+        [
+          "RES-004",
+          "ts-price-service"
+        ],
+        [
+          "RES-004",
+          "ts-rebook-service"
+        ],
+        [
+          "RES-004",
+          "ts-route-plan-service"
+        ],
+        [
+          "RES-004",
+          "ts-route-service"
+        ],
+        [
+          "RES-004",
+          "ts-security-service"
+        ],
+        [
+          "RES-004",
+          "ts-station-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-station-service"
+        ],
+        [
+          "RES-004",
+          "ts-train-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-train-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel-plan-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel2-service"
+        ],
+        [
+          "RES-004",
+          "ts-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-verification-code-service"
+        ],
+        [
+          "RES-004",
+          "ts-wait-order-service"
+        ]
+      ],
+      "false_positives": [
+        [
+          "OBS-004",
+          "ts-seat-service"
+        ],
+        [
+          "OBS-004",
+          "ts-travel-service"
+        ]
+      ],
+      "distinct_issues": 214
+    },
+    "baseline": {
+      "ground_truth_entries": 521,
+      "tp": 147,
+      "fp": 156,
+      "fn": 106,
+      "precision": 0.4851,
+      "recall": 0.581,
+      "f1": 0.5288,
+      "false_compliant": 19,
+      "na_claims": 0,
+      "coverage_of_gt": 0.6065,
+      "missed_defects": [
+        [
+          "ARCH-002",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "ARCH-002",
+          "ts-admin-route-service"
+        ],
+        [
+          "ARCH-002",
+          "ts-notification-service"
+        ],
+        [
+          "ARCH-002",
+          "ts-travel-plan-service"
+        ],
+        [
+          "ARCH-002",
+          "ts-user-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-admin-order-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-auth-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-basic-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-config-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-contacts-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-inside-payment-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-order-other-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-order-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-payment-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-preserve-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-seat-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-travel-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-travel2-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-user-service"
+        ],
+        [
+          "ARCH-006",
+          "ts-wait-order-service"
+        ],
+        [
+          "ARCH-008",
+          "rabbitmq"
+        ],
+        [
+          "ARCH-008",
+          "ts-consign-price-service"
+        ],
+        [
+          "ARCH-011",
+          "nacos"
+        ],
+        [
+          "ARCH-011",
+          "nacosdb-mysql"
+        ],
+        [
+          "ARCH-011",
+          "ts-admin-order-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-auth-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-contacts-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-gateway-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-inside-payment-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-order-other-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-order-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-payment-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-preserve-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-seat-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-travel-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-travel2-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-user-service"
+        ],
+        [
+          "ARCH-011",
+          "ts-wait-order-service"
+        ],
+        [
+          "ARCH-011",
+          "tsdb-mysql"
+        ],
+        [
+          "DEP-001",
+          "nacos"
+        ],
+        [
+          "DEP-001",
+          "ts-ui-dashboard"
+        ],
+        [
+          "RES-001",
+          "ts-basic-service"
+        ],
+        [
+          "RES-001",
+          "ts-gateway-service"
+        ],
+        [
+          "RES-001",
+          "ts-preserve-service"
+        ],
+        [
+          "RES-001",
+          "ts-route-plan-service"
+        ],
+        [
+          "RES-001",
+          "ts-seat-service"
+        ],
+        [
+          "RES-001",
+          "ts-security-service"
+        ],
+        [
+          "RES-001",
+          "ts-travel-service"
+        ],
+        [
+          "RES-001",
+          "ts-travel2-service"
+        ],
+        [
+          "RES-002",
+          "ts-gateway-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-assurance-service"
+        ],
+        [
+          "RES-004",
+          "ts-basic-service"
+        ],
+        [
+          "RES-004",
+          "ts-cancel-service"
+        ],
+        [
+          "RES-004",
+          "ts-config-service"
+        ],
+        [
+          "RES-004",
+          "ts-consign-price-service"
+        ],
+        [
+          "RES-004",
+          "ts-consign-service"
+        ],
+        [
+          "RES-004",
+          "ts-delivery-service"
+        ],
+        [
+          "RES-004",
+          "ts-execute-service"
+        ],
+        [
+          "RES-004",
+          "ts-food-delivery-service"
+        ],
+        [
+          "RES-004",
+          "ts-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-inside-payment-service"
+        ],
+        [
+          "RES-004",
+          "ts-notification-service"
+        ],
+        [
+          "RES-004",
+          "ts-preserve-other-service"
+        ],
+        [
+          "RES-004",
+          "ts-preserve-service"
+        ],
+        [
+          "RES-004",
+          "ts-price-service"
+        ],
+        [
+          "RES-004",
+          "ts-rebook-service"
+        ],
+        [
+          "RES-004",
+          "ts-route-plan-service"
+        ],
+        [
+          "RES-004",
+          "ts-route-service"
+        ],
+        [
+          "RES-004",
+          "ts-security-service"
+        ],
+        [
+          "RES-004",
+          "ts-station-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-station-service"
+        ],
+        [
+          "RES-004",
+          "ts-train-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-train-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel-plan-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-verification-code-service"
+        ],
+        [
+          "RES-005",
+          "ts-gateway-service"
+        ],
+        [
+          "RES-005",
+          "ts-preserve-service"
+        ],
+        [
+          "RES-005",
+          "ts-seat-service"
+        ],
+        [
+          "RES-005",
+          "ts-travel-service"
+        ],
+        [
+          "RES-005",
+          "ts-travel2-service"
+        ],
+        [
+          "SCA-001",
+          "ts-admin-travel-service"
+        ],
+        [
+          "SCA-001",
+          "ts-admin-user-service"
+        ],
+        [
+          "SCA-001",
+          "ts-assurance-service"
+        ],
+        [
+          "SCA-001",
+          "ts-auth-service"
+        ],
+        [
+          "SCA-001",
+          "ts-basic-service"
+        ],
+        [
+          "SCA-001",
+          "ts-cancel-service"
+        ],
+        [
+          "SCA-001",
+          "ts-config-service"
+        ],
+        [
+          "SCA-001",
+          "ts-consign-service"
+        ],
+        [
+          "SCA-001",
+          "ts-contacts-service"
+        ],
+        [
+          "SCA-001",
+          "ts-delivery-service"
+        ],
+        [
+          "SCA-001",
+          "ts-food-delivery-service"
+        ],
+        [
+          "SCA-001",
+          "ts-inside-payment-service"
+        ],
+        [
+          "SCA-001",
+          "ts-preserve-service"
+        ],
+        [
+          "SCA-001",
+          "ts-price-service"
+        ],
+        [
+          "SCA-001",
+          "ts-rebook-service"
+        ],
+        [
+          "SCA-001",
+          "ts-route-service"
+        ],
+        [
+          "SCA-001",
+          "ts-seat-service"
+        ],
+        [
+          "SCA-001",
+          "ts-security-service"
+        ],
+        [
+          "SCA-001",
+          "ts-station-food-service"
+        ],
+        [
+          "SCA-001",
+          "ts-station-service"
+        ],
+        [
+          "SCA-001",
+          "ts-user-service"
+        ],
+        [
+          "SCA-001",
+          "ts-voucher-service"
+        ]
+      ],
+      "false_positives": [
+        [
+          "ARCH-010",
+          "nacos"
+        ],
+        [
+          "ARCH-010",
+          "nacosdb-mysql"
+        ],
+        [
+          "ARCH-010",
+          "ts-admin-user-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-assurance-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-config-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-consign-price-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-consign-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-food-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-order-other-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-payment-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-preserve-other-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-route-plan-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-seat-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-station-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-ticket-office-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-train-service"
+        ],
+        [
+          "ARCH-010",
+          "ts-user-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-assurance-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-avatar-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-cancel-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-config-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-contacts-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-food-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-order-other-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-payment-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-preserve-other-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-security-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-station-service"
+        ],
+        [
+          "ARCH-012",
+          "ts-ui-dashboard"
+        ],
+        [
+          "DEP-002",
+          "rabbitmq"
+        ],
+        [
+          "DEP-002",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "DEP-002",
+          "ts-contacts-service"
+        ],
+        [
+          "DEP-002",
+          "ts-gateway-service"
+        ],
+        [
+          "DEP-002",
+          "ts-news-service"
+        ],
+        [
+          "DEP-002",
+          "ts-notification-service"
+        ],
+        [
+          "DEP-002",
+          "ts-order-other-service"
+        ],
+        [
+          "DEP-002",
+          "ts-payment-service"
+        ],
+        [
+          "DEP-002",
+          "ts-seat-service"
+        ],
+        [
+          "DEP-002",
+          "ts-train-service"
+        ],
+        [
+          "DEP-002",
+          "ts-travel2-service"
+        ],
+        [
+          "DEP-002",
+          "ts-voucher-service"
+        ],
+        [
+          "DEP-003",
+          "ts-order-other-service"
+        ],
+        [
+          "DEP-004",
+          "ts-config-service"
+        ],
+        [
+          "DEP-004",
+          "ts-order-other-service"
+        ],
+        [
+          "OBS-001",
+          "nacosdb-mysql"
+        ],
+        [
+          "OBS-001",
+          "rabbitmq"
+        ],
+        [
+          "OBS-001",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "OBS-001",
+          "ts-admin-order-service"
+        ],
+        [
+          "OBS-001",
+          "ts-admin-route-service"
+        ],
+        [
+          "OBS-001",
+          "ts-admin-user-service"
+        ],
+        [
+          "OBS-001",
+          "ts-assurance-service"
+        ],
+        [
+          "OBS-001",
+          "ts-avatar-service"
+        ],
+        [
+          "OBS-001",
+          "ts-basic-service"
+        ],
+        [
+          "OBS-001",
+          "ts-cancel-service"
+        ],
+        [
+          "OBS-001",
+          "ts-consign-price-service"
+        ],
+        [
+          "OBS-001",
+          "ts-contacts-service"
+        ],
+        [
+          "OBS-001",
+          "ts-execute-service"
+        ],
+        [
+          "OBS-001",
+          "ts-food-delivery-service"
+        ],
+        [
+          "OBS-001",
+          "ts-food-service"
+        ],
+        [
+          "OBS-001",
+          "ts-gateway-service"
+        ],
+        [
+          "OBS-001",
+          "ts-news-service"
+        ],
+        [
+          "OBS-001",
+          "ts-notification-service"
+        ],
+        [
+          "OBS-001",
+          "ts-order-other-service"
+        ],
+        [
+          "OBS-001",
+          "ts-order-service"
+        ],
+        [
+          "OBS-001",
+          "ts-payment-service"
+        ],
+        [
+          "OBS-001",
+          "ts-preserve-other-service"
+        ],
+        [
+          "OBS-001",
+          "ts-price-service"
+        ],
+        [
+          "OBS-001",
+          "ts-route-plan-service"
+        ],
+        [
+          "OBS-001",
+          "ts-route-service"
+        ],
+        [
+          "OBS-001",
+          "ts-seat-service"
+        ],
+        [
+          "OBS-001",
+          "ts-security-service"
+        ],
+        [
+          "OBS-001",
+          "ts-station-food-service"
+        ],
+        [
+          "OBS-001",
+          "ts-station-service"
+        ],
+        [
+          "OBS-001",
+          "ts-train-food-service"
+        ],
+        [
+          "OBS-001",
+          "ts-train-service"
+        ],
+        [
+          "OBS-001",
+          "ts-travel-service"
+        ],
+        [
+          "OBS-001",
+          "ts-ui-dashboard"
+        ],
+        [
+          "OBS-001",
+          "ts-user-service"
+        ],
+        [
+          "OBS-001",
+          "ts-verification-code-service"
+        ],
+        [
+          "OBS-001",
+          "ts-voucher-service"
+        ],
+        [
+          "OBS-001",
+          "tsdb-mysql"
+        ],
+        [
+          "OBS-002",
+          "nacosdb-mysql"
+        ],
+        [
+          "OBS-002",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "OBS-002",
+          "ts-admin-order-service"
+        ],
+        [
+          "OBS-002",
+          "ts-admin-route-service"
+        ],
+        [
+          "OBS-002",
+          "ts-admin-user-service"
+        ],
+        [
+          "OBS-002",
+          "ts-assurance-service"
+        ],
+        [
+          "OBS-002",
+          "ts-basic-service"
+        ],
+        [
+          "OBS-002",
+          "ts-cancel-service"
+        ],
+        [
+          "OBS-002",
+          "ts-consign-price-service"
+        ],
+        [
+          "OBS-002",
+          "ts-contacts-service"
+        ],
+        [
+          "OBS-002",
+          "ts-execute-service"
+        ],
+        [
+          "OBS-002",
+          "ts-food-delivery-service"
+        ],
+        [
+          "OBS-002",
+          "ts-food-service"
+        ],
+        [
+          "OBS-002",
+          "ts-notification-service"
+        ],
+        [
+          "OBS-002",
+          "ts-order-other-service"
+        ],
+        [
+          "OBS-002",
+          "ts-order-service"
+        ],
+        [
+          "OBS-002",
+          "ts-payment-service"
+        ],
+        [
+          "OBS-002",
+          "ts-preserve-other-service"
+        ],
+        [
+          "OBS-002",
+          "ts-price-service"
+        ],
+        [
+          "OBS-002",
+          "ts-route-plan-service"
+        ],
+        [
+          "OBS-002",
+          "ts-route-service"
+        ],
+        [
+          "OBS-002",
+          "ts-security-service"
+        ],
+        [
+          "OBS-002",
+          "ts-station-food-service"
+        ],
+        [
+          "OBS-002",
+          "ts-station-service"
+        ],
+        [
+          "OBS-002",
+          "ts-train-food-service"
+        ],
+        [
+          "OBS-002",
+          "ts-train-service"
+        ],
+        [
+          "OBS-002",
+          "ts-user-service"
+        ],
+        [
+          "OBS-002",
+          "ts-verification-code-service"
+        ],
+        [
+          "OBS-003",
+          "ts-admin-order-service"
+        ],
+        [
+          "OBS-003",
+          "ts-cancel-service"
+        ],
+        [
+          "OBS-003",
+          "ts-consign-price-service"
+        ],
+        [
+          "OBS-003",
+          "ts-contacts-service"
+        ],
+        [
+          "OBS-003",
+          "ts-execute-service"
+        ],
+        [
+          "OBS-003",
+          "ts-notification-service"
+        ],
+        [
+          "OBS-003",
+          "ts-order-service"
+        ],
+        [
+          "OBS-003",
+          "ts-payment-service"
+        ],
+        [
+          "OBS-003",
+          "ts-route-service"
+        ],
+        [
+          "OBS-003",
+          "ts-station-food-service"
+        ],
+        [
+          "OBS-003",
+          "ts-station-service"
+        ],
+        [
+          "OBS-003",
+          "ts-train-food-service"
+        ],
+        [
+          "OBS-003",
+          "ts-user-service"
+        ],
+        [
+          "RES-004",
+          "rabbitmq"
+        ],
+        [
+          "RES-004",
+          "ts-news-service"
+        ],
+        [
+          "RES-004",
+          "ts-ui-dashboard"
+        ],
+        [
+          "SCA-002",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "SCA-002",
+          "ts-admin-order-service"
+        ],
+        [
+          "SCA-002",
+          "ts-admin-route-service"
+        ],
+        [
+          "SCA-002",
+          "ts-admin-user-service"
+        ],
+        [
+          "SCA-002",
+          "ts-assurance-service"
+        ],
+        [
+          "SCA-002",
+          "ts-auth-service"
+        ],
+        [
+          "SCA-002",
+          "ts-basic-service"
+        ],
+        [
+          "SCA-002",
+          "ts-config-service"
+        ],
+        [
+          "SCA-002",
+          "ts-consign-price-service"
+        ],
+        [
+          "SCA-002",
+          "ts-execute-service"
+        ],
+        [
+          "SCA-002",
+          "ts-food-service"
+        ],
+        [
+          "SCA-002",
+          "ts-inside-payment-service"
+        ],
+        [
+          "SCA-002",
+          "ts-notification-service"
+        ],
+        [
+          "SCA-002",
+          "ts-order-other-service"
+        ],
+        [
+          "SCA-002",
+          "ts-order-service"
+        ],
+        [
+          "SCA-002",
+          "ts-payment-service"
+        ],
+        [
+          "SCA-002",
+          "ts-preserve-other-service"
+        ],
+        [
+          "SCA-002",
+          "ts-preserve-service"
+        ],
+        [
+          "SCA-002",
+          "ts-rebook-service"
+        ],
+        [
+          "SCA-002",
+          "ts-route-plan-service"
+        ],
+        [
+          "SCA-002",
+          "ts-station-service"
+        ],
+        [
+          "SCA-002",
+          "ts-train-food-service"
+        ],
+        [
+          "SCA-002",
+          "ts-travel-plan-service"
+        ],
+        [
+          "SCA-002",
+          "ts-travel-service"
+        ],
+        [
+          "SCA-002",
+          "ts-travel2-service"
+        ],
+        [
+          "SCA-002",
+          "ts-user-service"
+        ],
+        [
+          "SCA-002",
+          "ts-verification-code-service"
+        ],
+        [
+          "SCA-002",
+          "ts-wait-order-service"
+        ],
+        [
+          "SCA-003",
+          "ts-consign-price-service"
+        ],
+        [
+          "SCA-003",
+          "ts-notification-service"
+        ],
+        [
+          "SCA-003",
+          "ts-preserve-other-service"
+        ]
+      ],
+      "distinct_issues": 303
+    }
+  },
+  "common_evidence_subset": {
+    "gt_entries": 348,
+    "ours": {
+      "ground_truth_entries": 348,
+      "tp": 73,
+      "fp": 0,
+      "fn": 37,
+      "precision": 1.0,
+      "recall": 0.6636,
+      "f1": 0.7978,
+      "false_compliant": 0,
+      "na_claims": 0,
+      "coverage_of_gt": 0.8764,
+      "missed_defects": [
+        [
+          "DEP-002",
+          "ts-order-service"
+        ],
+        [
+          "OBS-002",
+          "ts-seat-service"
+        ],
+        [
+          "OBS-002",
+          "ts-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-order-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-route-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-assurance-service"
+        ],
+        [
+          "RES-004",
+          "ts-basic-service"
+        ],
+        [
+          "RES-004",
+          "ts-cancel-service"
+        ],
+        [
+          "RES-004",
+          "ts-config-service"
+        ],
+        [
+          "RES-004",
+          "ts-consign-price-service"
+        ],
+        [
+          "RES-004",
+          "ts-consign-service"
+        ],
+        [
+          "RES-004",
+          "ts-delivery-service"
+        ],
+        [
+          "RES-004",
+          "ts-execute-service"
+        ],
+        [
+          "RES-004",
+          "ts-food-delivery-service"
+        ],
+        [
+          "RES-004",
+          "ts-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-notification-service"
+        ],
+        [
+          "RES-004",
+          "ts-order-other-service"
+        ],
+        [
+          "RES-004",
+          "ts-order-service"
+        ],
+        [
+          "RES-004",
+          "ts-preserve-other-service"
+        ],
+        [
+          "RES-004",
+          "ts-price-service"
+        ],
+        [
+          "RES-004",
+          "ts-rebook-service"
+        ],
+        [
+          "RES-004",
+          "ts-route-plan-service"
+        ],
+        [
+          "RES-004",
+          "ts-route-service"
+        ],
+        [
+          "RES-004",
+          "ts-security-service"
+        ],
+        [
+          "RES-004",
+          "ts-station-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-station-service"
+        ],
+        [
+          "RES-004",
+          "ts-train-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-train-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel-plan-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel2-service"
+        ],
+        [
+          "RES-004",
+          "ts-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-verification-code-service"
+        ],
+        [
+          "RES-004",
+          "ts-wait-order-service"
+        ]
+      ],
+      "false_positives": [],
+      "distinct_issues": 73
+    },
+    "baseline": {
+      "ground_truth_entries": 348,
+      "tp": 74,
+      "fp": 45,
+      "fn": 36,
+      "precision": 0.6218,
+      "recall": 0.6727,
+      "f1": 0.6463,
+      "false_compliant": 0,
+      "na_claims": 0,
+      "coverage_of_gt": 0.5776,
+      "missed_defects": [
+        [
+          "ARCH-002",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "ARCH-002",
+          "ts-admin-route-service"
+        ],
+        [
+          "ARCH-002",
+          "ts-notification-service"
+        ],
+        [
+          "ARCH-002",
+          "ts-travel-plan-service"
+        ],
+        [
+          "ARCH-002",
+          "ts-user-service"
+        ],
+        [
+          "DEP-001",
+          "nacos"
+        ],
+        [
+          "DEP-001",
+          "ts-ui-dashboard"
+        ],
+        [
+          "RES-004",
+          "ts-admin-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-admin-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-assurance-service"
+        ],
+        [
+          "RES-004",
+          "ts-basic-service"
+        ],
+        [
+          "RES-004",
+          "ts-cancel-service"
+        ],
+        [
+          "RES-004",
+          "ts-config-service"
+        ],
+        [
+          "RES-004",
+          "ts-consign-price-service"
+        ],
+        [
+          "RES-004",
+          "ts-consign-service"
+        ],
+        [
+          "RES-004",
+          "ts-delivery-service"
+        ],
+        [
+          "RES-004",
+          "ts-execute-service"
+        ],
+        [
+          "RES-004",
+          "ts-food-delivery-service"
+        ],
+        [
+          "RES-004",
+          "ts-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-inside-payment-service"
+        ],
+        [
+          "RES-004",
+          "ts-notification-service"
+        ],
+        [
+          "RES-004",
+          "ts-preserve-other-service"
+        ],
+        [
+          "RES-004",
+          "ts-preserve-service"
+        ],
+        [
+          "RES-004",
+          "ts-price-service"
+        ],
+        [
+          "RES-004",
+          "ts-rebook-service"
+        ],
+        [
+          "RES-004",
+          "ts-route-plan-service"
+        ],
+        [
+          "RES-004",
+          "ts-route-service"
+        ],
+        [
+          "RES-004",
+          "ts-security-service"
+        ],
+        [
+          "RES-004",
+          "ts-station-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-station-service"
+        ],
+        [
+          "RES-004",
+          "ts-train-food-service"
+        ],
+        [
+          "RES-004",
+          "ts-train-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel-plan-service"
+        ],
+        [
+          "RES-004",
+          "ts-travel-service"
+        ],
+        [
+          "RES-004",
+          "ts-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-verification-code-service"
+        ]
+      ],
+      "false_positives": [
+        [
+          "DEP-004",
+          "ts-config-service"
+        ],
+        [
+          "DEP-004",
+          "ts-order-other-service"
+        ],
+        [
+          "OBS-003",
+          "ts-admin-order-service"
+        ],
+        [
+          "OBS-003",
+          "ts-cancel-service"
+        ],
+        [
+          "OBS-003",
+          "ts-consign-price-service"
+        ],
+        [
+          "OBS-003",
+          "ts-contacts-service"
+        ],
+        [
+          "OBS-003",
+          "ts-execute-service"
+        ],
+        [
+          "OBS-003",
+          "ts-notification-service"
+        ],
+        [
+          "OBS-003",
+          "ts-order-service"
+        ],
+        [
+          "OBS-003",
+          "ts-payment-service"
+        ],
+        [
+          "OBS-003",
+          "ts-route-service"
+        ],
+        [
+          "OBS-003",
+          "ts-station-food-service"
+        ],
+        [
+          "OBS-003",
+          "ts-station-service"
+        ],
+        [
+          "OBS-003",
+          "ts-train-food-service"
+        ],
+        [
+          "OBS-003",
+          "ts-user-service"
+        ],
+        [
+          "RES-004",
+          "ts-news-service"
+        ],
+        [
+          "RES-004",
+          "ts-ui-dashboard"
+        ],
+        [
+          "SCA-002",
+          "ts-admin-basic-info-service"
+        ],
+        [
+          "SCA-002",
+          "ts-admin-order-service"
+        ],
+        [
+          "SCA-002",
+          "ts-admin-route-service"
+        ],
+        [
+          "SCA-002",
+          "ts-admin-user-service"
+        ],
+        [
+          "SCA-002",
+          "ts-assurance-service"
+        ],
+        [
+          "SCA-002",
+          "ts-auth-service"
+        ],
+        [
+          "SCA-002",
+          "ts-basic-service"
+        ],
+        [
+          "SCA-002",
+          "ts-config-service"
+        ],
+        [
+          "SCA-002",
+          "ts-consign-price-service"
+        ],
+        [
+          "SCA-002",
+          "ts-execute-service"
+        ],
+        [
+          "SCA-002",
+          "ts-food-service"
+        ],
+        [
+          "SCA-002",
+          "ts-inside-payment-service"
+        ],
+        [
+          "SCA-002",
+          "ts-notification-service"
+        ],
+        [
+          "SCA-002",
+          "ts-order-other-service"
+        ],
+        [
+          "SCA-002",
+          "ts-order-service"
+        ],
+        [
+          "SCA-002",
+          "ts-payment-service"
+        ],
+        [
+          "SCA-002",
+          "ts-preserve-other-service"
+        ],
+        [
+          "SCA-002",
+          "ts-preserve-service"
+        ],
+        [
+          "SCA-002",
+          "ts-rebook-service"
+        ],
+        [
+          "SCA-002",
+          "ts-route-plan-service"
+        ],
+        [
+          "SCA-002",
+          "ts-station-service"
+        ],
+        [
+          "SCA-002",
+          "ts-train-food-service"
+        ],
+        [
+          "SCA-002",
+          "ts-travel-plan-service"
+        ],
+        [
+          "SCA-002",
+          "ts-travel-service"
+        ],
+        [
+          "SCA-002",
+          "ts-travel2-service"
+        ],
+        [
+          "SCA-002",
+          "ts-user-service"
+        ],
+        [
+          "SCA-002",
+          "ts-verification-code-service"
+        ],
+        [
+          "SCA-002",
+          "ts-wait-order-service"
+        ]
+      ],
+      "distinct_issues": 119
+    }
+  },
+  "rows": [
+    {
+      "contract_id": "ARCH-002",
+      "target": "ts-admin-basic-info-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [
+        "namespace_quotas"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "ts-admin-route-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [
+        "namespace_quotas"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "ts-notification-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [
+        "namespace_quotas"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "ts-travel-plan-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [
+        "namespace_quotas"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-002",
+      "target": "ts-user-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [
+        "namespace_quotas"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "rabbitmq",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-008",
+      "target": "ts-consign-price-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency"
+      ],
+      "missing_kinds_target": [
+        "container_usage"
+      ],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-admin-order-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-auth-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-basic-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-config-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-contacts-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-inside-payment-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-order-other-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-order-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-payment-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-preserve-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-seat-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-travel-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-travel2-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-user-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-006",
+      "target": "ts-wait-order-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "nacos",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "nacos",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "DEP-001",
+      "target": "ts-ui-dashboard",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-admin-travel-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-admin-user-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-assurance-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-auth-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-basic-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-cancel-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-config-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-consign-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-contacts-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-delivery-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-food-delivery-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-inside-payment-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-preserve-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-price-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-rebook-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-route-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-seat-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-security-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-station-food-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-station-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-user-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "SCA-001",
+      "target": "ts-voucher-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "hpa_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-admin-travel-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-admin-user-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-assurance-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-basic-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-cancel-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-config-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-consign-price-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-consign-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-delivery-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-execute-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-food-delivery-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-food-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-inside-payment-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-notification-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-preserve-other-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-preserve-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-price-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-rebook-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-route-plan-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-route-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-security-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-station-food-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-station-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-train-food-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-train-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-travel-plan-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-travel-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-user-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "judgment_gap",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-004",
+      "target": "ts-verification-code-service",
+      "predicted_state": "RISK_UNCONFIRMED",
+      "bucket": "no_effective_window",
+      "missing_kinds_global": [],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "ts-travel-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "ts-preserve-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "ts-travel2-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "ts-seat-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "ts-security-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "ts-seat-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration",
+        "retry_policy",
+        "resource_isolation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "ts-gateway-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration",
+        "retry_policy",
+        "resource_isolation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-admin-order-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-auth-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-contacts-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-gateway-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-inside-payment-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-order-other-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-order-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-payment-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-preserve-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-seat-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-travel-service",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-travel2-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-user-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "ts-wait-order-service",
+      "predicted_state": "COMPLIANT",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": true
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "nacosdb-mysql",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "ARCH-011",
+      "target": "tsdb-mysql",
+      "predicted_state": "INCONCLUSIVE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_priority"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "ts-basic-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "ts-route-plan-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "ts-travel-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration",
+        "retry_policy",
+        "resource_isolation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "ts-preserve-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration",
+        "retry_policy",
+        "resource_isolation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-005",
+      "target": "ts-travel2-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration",
+        "retry_policy",
+        "resource_isolation"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-001",
+      "target": "ts-gateway-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "service_dependency",
+        "timeout_configuration"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    },
+    {
+      "contract_id": "RES-002",
+      "target": "ts-gateway-service",
+      "predicted_state": "NOT_APPLICABLE",
+      "bucket": "evidence_kind_absent",
+      "missing_kinds_global": [
+        "exception_handling",
+        "service_dependency"
+      ],
+      "missing_kinds_target": [],
+      "false_compliant": false
+    }
+  ]
+}

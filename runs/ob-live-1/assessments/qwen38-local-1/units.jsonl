@@ -1,0 +1,361 @@
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U1"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U2"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U3"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U4"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U5"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U6"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U7"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "namespace/online-boutique", "target_kind": "namespace", "unit_id": "U8"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U9"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U10"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U11"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U12"}
+{"contract_id": "ARCH-002", "dimension": "deployability", "requires": [], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U13"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U14"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U15"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U16"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U17"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U18"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U19"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U20"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U21"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U22"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U23"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U24"}
+{"contract_id": "ARCH-003", "dimension": "resilience", "requires": [], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U25"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U26"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U27"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U28"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U29"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U30"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U31"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U32"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U33"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U34"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U35"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U36"}
+{"contract_id": "ARCH-004", "dimension": "resilience", "requires": [], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U37"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U38"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U39"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U40"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U41"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U42"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U43"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U44"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U45"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U46"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U47"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U48"}
+{"contract_id": "ARCH-006", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U49"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U50"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U51"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U52"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U53"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U54"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U55"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U56"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U57"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U58"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U59"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U60"}
+{"contract_id": "ARCH-008", "dimension": "scalability", "requires": [], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U61"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U62"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U63"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U64"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U65"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U66"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U67"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U68"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U69"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U70"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U71"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U72"}
+{"contract_id": "ARCH-009", "dimension": "deployability", "requires": [], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U73"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U74"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U75"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U76"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U77"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U78"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U79"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U80"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U81"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U82"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U83"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U84"}
+{"contract_id": "ARCH-010", "dimension": "deployability", "requires": [], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U85"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U86"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U87"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U88"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U89"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U90"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U91"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U92"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U93"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U94"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U95"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U96"}
+{"contract_id": "ARCH-011", "dimension": "resilience", "requires": [], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U97"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U98"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U99"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U100"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U101"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U102"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U103"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U104"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U105"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U106"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U107"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U108"}
+{"contract_id": "ARCH-012", "dimension": "deployability", "requires": [], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U109"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U110"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U111"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U112"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U113"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U114"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U115"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U116"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U117"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U118"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U119"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U120"}
+{"contract_id": "ARCH-001", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U121"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U122"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U123"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U124"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U125"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U126"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U127"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U128"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U129"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U130"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U131"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U132"}
+{"contract_id": "CONS-001", "dimension": "consistency", "requires": ["write_operations"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U133"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "adservice", "target_kind": "service", "unit_id": "U134"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "cartservice", "target_kind": "service", "unit_id": "U135"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "checkoutservice", "target_kind": "service", "unit_id": "U136"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "currencyservice", "target_kind": "service", "unit_id": "U137"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "emailservice", "target_kind": "service", "unit_id": "U138"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "frontend", "target_kind": "service", "unit_id": "U139"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "loadgenerator", "target_kind": "service", "unit_id": "U140"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "paymentservice", "target_kind": "service", "unit_id": "U141"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U142"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "recommendationservice", "target_kind": "service", "unit_id": "U143"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "redis-cart", "target_kind": "service", "unit_id": "U144"}
+{"contract_id": "CONS-002", "dimension": "consistency", "requires": ["write_operations", "retry_policy_present"], "severity": "critical", "target": "shippingservice", "target_kind": "service", "unit_id": "U145"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U146"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U147"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U148"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U149"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U150"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U151"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U152"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U153"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U154"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U155"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U156"}
+{"contract_id": "CONS-003", "dimension": "consistency", "requires": ["critical_service", "write_operations"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U157"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U158"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U159"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U160"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U161"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U162"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U163"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U164"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U165"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U166"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U167"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U168"}
+{"contract_id": "DEP-001", "dimension": "deployability", "requires": ["deployed_service"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U169"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U170"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U171"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U172"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U173"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U174"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U175"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U176"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U177"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U178"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U179"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U180"}
+{"contract_id": "DEP-002", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U181"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "adservice", "target_kind": "service", "unit_id": "U182"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "cartservice", "target_kind": "service", "unit_id": "U183"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "checkoutservice", "target_kind": "service", "unit_id": "U184"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "currencyservice", "target_kind": "service", "unit_id": "U185"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "emailservice", "target_kind": "service", "unit_id": "U186"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "frontend", "target_kind": "service", "unit_id": "U187"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "loadgenerator", "target_kind": "service", "unit_id": "U188"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "paymentservice", "target_kind": "service", "unit_id": "U189"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U190"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "recommendationservice", "target_kind": "service", "unit_id": "U191"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "redis-cart", "target_kind": "service", "unit_id": "U192"}
+{"contract_id": "DEP-003", "dimension": "deployability", "requires": ["deployed_service"], "severity": "low", "target": "shippingservice", "target_kind": "service", "unit_id": "U193"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U194"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U195"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U196"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U197"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U198"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U199"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U200"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U201"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U202"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U203"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U204"}
+{"contract_id": "DEP-004", "dimension": "deployability", "requires": ["deployed_service"], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U205"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U206"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U207"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U208"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U209"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U210"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U211"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U212"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U213"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U214"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U215"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U216"}
+{"contract_id": "OBS-001", "dimension": "observability", "requires": ["deployed_service"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U217"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U218"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U219"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U220"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U221"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U222"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U223"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U224"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U225"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U226"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U227"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U228"}
+{"contract_id": "OBS-002", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U229"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U230"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U231"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U232"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U233"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U234"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U235"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U236"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U237"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U238"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U239"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U240"}
+{"contract_id": "OBS-003", "dimension": "observability", "requires": ["deployed_service"], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U241"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U242"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U243"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U244"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U245"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U246"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U247"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U248"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U249"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U250"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U251"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U252"}
+{"contract_id": "OBS-004", "dimension": "observability", "requires": ["critical_service", "downstream_dependency"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U253"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U254"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U255"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U256"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U257"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U258"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U259"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U260"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U261"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U262"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U263"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U264"}
+{"contract_id": "RES-001", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U265"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U266"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U267"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U268"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U269"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U270"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U271"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U272"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U273"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U274"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U275"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U276"}
+{"contract_id": "RES-002", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U277"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U278"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U279"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U280"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U281"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U282"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U283"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U284"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U285"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U286"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U287"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U288"}
+{"contract_id": "RES-003", "dimension": "resilience", "requires": ["downstream_dependency"], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U289"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U290"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U291"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U292"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U293"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U294"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U295"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U296"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U297"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U298"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U299"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U300"}
+{"contract_id": "RES-004", "dimension": "resilience", "requires": ["deployed_service"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U301"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "adservice", "target_kind": "service", "unit_id": "U302"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "cartservice", "target_kind": "service", "unit_id": "U303"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "checkoutservice", "target_kind": "service", "unit_id": "U304"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "currencyservice", "target_kind": "service", "unit_id": "U305"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "emailservice", "target_kind": "service", "unit_id": "U306"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "frontend", "target_kind": "service", "unit_id": "U307"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "loadgenerator", "target_kind": "service", "unit_id": "U308"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "paymentservice", "target_kind": "service", "unit_id": "U309"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U310"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "recommendationservice", "target_kind": "service", "unit_id": "U311"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "redis-cart", "target_kind": "service", "unit_id": "U312"}
+{"contract_id": "RES-005", "dimension": "resilience", "requires": ["critical_service", "downstream_dependency"], "severity": "critical", "target": "shippingservice", "target_kind": "service", "unit_id": "U313"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U314"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U315"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U316"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U317"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U318"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U319"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U320"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U321"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U322"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U323"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U324"}
+{"contract_id": "SCA-001", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U325"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U326"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U327"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U328"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U329"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U330"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U331"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U332"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U333"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U334"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U335"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U336"}
+{"contract_id": "SCA-002", "dimension": "scalability", "requires": ["deployed_service"], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U337"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "adservice", "target_kind": "service", "unit_id": "U338"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "cartservice", "target_kind": "service", "unit_id": "U339"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "checkoutservice", "target_kind": "service", "unit_id": "U340"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "currencyservice", "target_kind": "service", "unit_id": "U341"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "emailservice", "target_kind": "service", "unit_id": "U342"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "frontend", "target_kind": "service", "unit_id": "U343"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "loadgenerator", "target_kind": "service", "unit_id": "U344"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "paymentservice", "target_kind": "service", "unit_id": "U345"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U346"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "recommendationservice", "target_kind": "service", "unit_id": "U347"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "redis-cart", "target_kind": "service", "unit_id": "U348"}
+{"contract_id": "SCA-003", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "high", "target": "shippingservice", "target_kind": "service", "unit_id": "U349"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "adservice", "target_kind": "service", "unit_id": "U350"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "cartservice", "target_kind": "service", "unit_id": "U351"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "checkoutservice", "target_kind": "service", "unit_id": "U352"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "currencyservice", "target_kind": "service", "unit_id": "U353"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "emailservice", "target_kind": "service", "unit_id": "U354"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "frontend", "target_kind": "service", "unit_id": "U355"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "loadgenerator", "target_kind": "service", "unit_id": "U356"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "paymentservice", "target_kind": "service", "unit_id": "U357"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "productcatalogservice", "target_kind": "service", "unit_id": "U358"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "recommendationservice", "target_kind": "service", "unit_id": "U359"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "redis-cart", "target_kind": "service", "unit_id": "U360"}
+{"contract_id": "SCA-004", "dimension": "scalability", "requires": ["deployed_service", "stateless_expected"], "severity": "medium", "target": "shippingservice", "target_kind": "service", "unit_id": "U361"}
