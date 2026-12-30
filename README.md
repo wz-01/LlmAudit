@@ -2,7 +2,7 @@
 
 LlmAudit 是一个**基于 LLM-as-a-Judge 的微服务成熟度评估**原型：先在真实 Kubernetes 集群上用 Chaos Mesh 注入受控故障并封存观测，再由大模型（DeepSeek）按契约对每个"服务 × 维度"给出成熟度判定，程序复核（Validator）只负责发现可疑结论并打回一次，最终结论以模型输出为准，最后与冻结的 Ground Truth（GT）逐条对照计分。
 
-本目录只包含最新一版实验（评估号 `deepseek-review2`，模型 `deepseek-flash`）的代码与数据，已从开发仓库中移除模拟后端、变体套件、旧版判定方案和旧运行结果。另保留了上一版判定方案 `deepseek-review`（`task-review`：Validator 复算为准、issues 反馈修正 2 轮、双方缺证补证 1 轮）的代码实现与三系统实验结果，通过 `assess --judge-mode task-review` 启用；默认仍为 `task-judge-bounce`（`deepseek-review2`）。
+本目录只包含最新一版实验（评估号 `deepseek-review2`，模型 `deepseek-flash`）的代码与数据，已从开发仓库中移除模拟后端、变体套件、旧版判定方案和旧运行结果。另保留了上一版判定方案 `deepseek-review`（`task-review`：Validator 复算为准、issues 反馈修正 2 轮、双方缺证补证 1 轮）的代码实现与三系统实验结果，通过 `assess --judge-mode task-review` 启用；默认仍为 `task-judge-bounce`（`deepseek-review2`）。分支 `deepseek-review-r2e1-local` 在此基础之上支持本地 OpenAI 兼容端点（`CHAOSAUDIT_LLM_BASE_URL`），不设该变量时仍使用 DeepSeek 官方 API。
 
 | 系统 | 运行 ID | 故障类型 | 场景数 / 生效数 |
 |---|---|---|---|
@@ -130,6 +130,23 @@ llmaudit recover --run tt-live-2
 ```
 
 写集群的硬性边界（见 `experiment/chaos.py`、`profiles/live.yaml`）：只允许写 `online-boutique`、`otel-demo-full`、`train-ticket` 三个命名空间；`mode: one`；NetworkChaos 时长不超过 180 秒；每个对象写入前先存本地副本并记账，实验结束后用 `recover` 核对并恢复。
+
+本地 OpenAI 兼容端点（如 vLLM / MLX / Ollama / LM Studio）：
+
+```bash
+export CHAOSAUDIT_LLM_BASE_URL=http://127.0.0.1:8000/v1
+export CHAOSAUDIT_LLM_API_KEY=local          # 可省略，默认 local
+export CHAOSAUDIT_LLM_TEMPERATURE=0.1        # 本地默认 0.1；DeepSeek 固定 0
+export CHAOSAUDIT_LLM_ENABLE_THINKING=true   # 写入 chat_template_kwargs.enable_thinking
+export CHAOSAUDIT_LLM_TIMEOUT=1200           # 本地默认 1200s；DeepSeek 180s
+# 可选：CHAOSAUDIT_LLM_MAX_TOKENS=...
+unset DEEPSEEK_API_KEY KUBECONFIG
+
+python -m cli assess --run ob-live-1 --profile five-v1 \
+  --online-model qwen3.8-27b --assessment-id qwen38-local --judge-mode task-review
+```
+
+设置 `CHAOSAUDIT_LLM_BASE_URL` 后 `assessment.json` 的 `provider` 记为 `local-vllm` 并写入 `llm_endpoint`；`task-review` 与 `task-judge-bounce` 两种模式均可用。
 
 ### 用已有封存证据重新计分（离线，不需要密钥）
 

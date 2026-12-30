@@ -1,4 +1,9 @@
-"""任务级 DeepSeek Judge：输入脱敏、输出解析与网络重试。"""
+"""任务级 Judge：输入脱敏、输出解析与网络重试。
+
+默认端点为 DeepSeek 官方 API；设置 CHAOSAUDIT_LLM_BASE_URL 可指向任意
+OpenAI 兼容服务（如本地 vLLM / MLX / Ollama / LM Studio 的 http://127.0.0.1:8000/v1），
+此时密钥取 CHAOSAUDIT_LLM_API_KEY（缺省 local，本地服务通常不校验密钥）。
+"""
 import json
 import os
 import time
@@ -94,19 +99,40 @@ def task_payload(target, contracts, evidence, config, levels, issues=None, previ
     return payload
 
 
+def endpoint():
+    """返回 (chat/completions URL, 密钥, 是否本地/自定义端点)。"""
+    base = os.getenv("CHAOSAUDIT_LLM_BASE_URL", "").rstrip("/")
+    if base:
+        return base + "/chat/completions", os.getenv("CHAOSAUDIT_LLM_API_KEY", "local"), True
+    return "https://api.deepseek.com/chat/completions", os.environ["DEEPSEEK_API_KEY"], False
+
+
 def online_task(model, target, contracts, evidence, config, levels, issues=None, previous=None, downstream=(),
                 prompt=PROMPT_TASK):
     """返回 (解析后的答案, 格式问题列表)。格式问题与复核 issues 一样交回 Judge 修正。"""
-    body = dict(model=model, temperature=0, response_format={"type": "json_object"},
+    url, key, custom = endpoint()
+    # 本地端点与 CNAA 对齐：temperature=0.1、开启 thinking（服务端分离思考与答案）；
+    # 在线 DeepSeek 保持 temp=0 不变。
+    temperature = float(os.getenv("CHAOSAUDIT_LLM_TEMPERATURE", "0.1")) if custom else 0
+    body = dict(model=model, temperature=temperature, response_format={"type": "json_object"},
                 messages=[dict(role="system", content=prompt),
                           dict(role="user", content=encode(task_payload(target, contracts, evidence, config,
                                                                          levels, issues, previous, downstream)))])
-    req = Request("https://api.deepseek.com/chat/completions", data=encode(body).encode(),
+    if custom:
+        # 与 CNAA 一致：默认开启思考段且不设 max_tokens 上限；思考段计入上下文且长度波动大，
+        # 任务 payload 最大 ≈8.8k，服务端上下文需 ≥49152；可用环境变量覆盖。
+        if os.getenv("CHAOSAUDIT_LLM_MAX_TOKENS"):
+            body["max_tokens"] = int(os.environ["CHAOSAUDIT_LLM_MAX_TOKENS"])
+        body["chat_template_kwargs"] = dict(
+            enable_thinking=os.getenv("CHAOSAUDIT_LLM_ENABLE_THINKING", "true").lower() == "true")
+    req = Request(url, data=encode(body).encode(),
                   headers={"Content-Type": "application/json",
-                           "Authorization": "Bearer " + os.environ["DEEPSEEK_API_KEY"]})
+                           "Authorization": "Bearer " + key})
+    # 本地思考段单任务耗时远高于在线模型，默认放宽到 1200s。
+    timeout = int(os.getenv("CHAOSAUDIT_LLM_TIMEOUT", "1200" if custom else "180"))
     for attempt in range(3):
         try:
-            with urlopen(req, timeout=180) as response:
+            with urlopen(req, timeout=timeout) as response:
                 reply = json.load(response)
             break
         except (TimeoutError, URLError):
@@ -116,7 +142,8 @@ def online_task(model, target, contracts, evidence, config, levels, issues=None,
     USAGE.append(reply.get("usage") or {})
     try:
         answer = json.loads(reply["choices"][0]["message"]["content"])
-    except (KeyError, IndexError, ValueError):
+    except (KeyError, IndexError, ValueError, TypeError):
+        # content 为 None：思考段吃满上下文致答案段被截断，按格式问题打回重做。
         return None, ["输出不是合法 JSON"]
     problems = []
     checks = answer.get("checks")

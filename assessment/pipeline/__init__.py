@@ -13,7 +13,7 @@ from uuid import uuid4
 from profiles import RUNS, PREDICTIONS, CONTRACTS, identifier, save, write_rows, seal, digest
 from profiles.evidence import EvidenceGraph
 from profiles.rules import evaluate
-from assessment.judge import PROMPT_TASK, PROMPT_TASK_REVIEW, USAGE, KINDS
+from assessment.judge import PROMPT_TASK, PROMPT_TASK_REVIEW, USAGE, KINDS, endpoint
 from .initiator import initiate, units
 from .live import LiveExplorer
 from .report import report
@@ -30,14 +30,16 @@ def assess(run_id, profile, online_model, assessment_id, static_only=False, judg
     manifest, cfg, data = initiate(run / "public")
     if manifest["backend"] != "live":
         raise ValueError("仅支持真实集群封存的证据（backend=live）")
-    if not os.getenv("DEEPSEEK_API_KEY"):
-        raise ValueError("在线判定需要环境变量 DEEPSEEK_API_KEY")
+    llm_url, _, custom = endpoint()
+    if not custom and not os.getenv("DEEPSEEK_API_KEY"):
+        raise ValueError("在线判定需要环境变量 DEEPSEEK_API_KEY（或设 CHAOSAUDIT_LLM_BASE_URL 使用本地端点）")
     aid = identifier(assessment_id or uuid4().hex[:12])
     folder = run / "assessments" / aid
     folder.mkdir(parents=True)
     context = dict(run_id=run_id, assessment_id=aid, system_id=manifest["system_id"],
                    system_version=manifest["system_version"])
-    meta = dict(context=context, suite=manifest["suite"], profile=profile, provider="deepseek",
+    meta = dict(context=context, suite=manifest["suite"], profile=profile,
+                provider="local-vllm" if custom else "deepseek", llm_endpoint=llm_url,
                 config_hash=manifest["config_hash"], public_hash=digest(run / "public/seal.json"),
                 model=online_model, prompt_hash=hashlib.sha256(
                     (PROMPT_TASK if judge_mode == "task-judge-bounce" else PROMPT_TASK_REVIEW).encode()).hexdigest(),
@@ -121,5 +123,6 @@ def assess(run_id, profile, online_model, assessment_id, static_only=False, judg
     seal(folder, PREDICTIONS)
     # 计分子进程不继承模型密钥与 kubeconfig。
     subprocess.run([sys.executable, "-m", "assessment.scoring", str(folder)], check=True,
-                   env={k: v for k, v in os.environ.items() if k not in ("DEEPSEEK_API_KEY", "KUBECONFIG")})
+                   env={k: v for k, v in os.environ.items()
+                        if k not in ("DEEPSEEK_API_KEY", "CHAOSAUDIT_LLM_API_KEY", "KUBECONFIG")})
     return folder
